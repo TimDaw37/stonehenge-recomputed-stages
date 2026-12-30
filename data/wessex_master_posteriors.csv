@@ -1,0 +1,42 @@
+﻿epoch,monument,phase,region,model_basis,start_95_hi_bc,start_95_lo_bc,start_med_bc,end_95_hi_bc,end_95_lo_bc,end_med_bc,a_overall_pct,status_note
+I. Early Neo,Hambledon Hill,South Long Barrow,Dorset,11 audited dates (HMB-C02),3875,3650,3729,3490,3175,3369,98.1,Audited clean
+I. Early Neo,Fussells Lodge,Mortuary to Barrow (Model 3),Wiltshire,3 ancestral femurs as TPQ + Mortuary + Barrow,3710,3645,3663,3645,3565,3626,139.0,Barrow build 3655-3630 (med 3641)
+I. Early Neo,Windmill Hill,Primary Causewayed Enclosure,Avebury,43 audited dates (excl. 21 Not reliable),3690,3535,3648,3510,3350,3393,91.2,Bimodal start 3690-3630 (67%) / 3580-3535 (27%)
+I. Early Neo,Hambledon Hill,Main Causewayed Enclosure,Dorset,17 primary articulated (excl. 19 Not reliable),3655,3540,3610,3615,3460,3511,76.3,Synchronous start with Windmill Hill
+I. Early Neo,Hambledon Hill,Stepleton Enclosure,Dorset,20 audited dates,3760,3575,3660,3500,3340,3425,91.1,Audited clean
+I. Early Neo,Stonehenge Cursuses,Greater & Lesser Cursus,Stonehenge,R_Combine Sound SF17 + Lesser Ph1->Ph2,3640,3340,3483,3505,3335,3375,78.1,Greater Cursus SF17 med 3434
+I. Early Neo,Craig Rhos-y-felin,Neolithic Quarry + Hollow-Way TAQ,Preseli (Wales),5 v4.3 dates (OxA-30502/46205 + 35412/35151/35152),3520,3370,3474,3315,2915,3045,91.1,+464 yr > SH St1 Ditch (99.9%); hollow-way silts seal ~3045 BC
+II. Mid Neo,Waun Mawn,Stone Circle Erection & Removal,Preseli (Wales),OxA-38433 & 38436 + rev. OSL 3520-2940/3490-2870 (v4.3),3500,3345,3456,3340,3090,3224,NA,SEVERE CAVEAT: 31 stonehole C14 dates span 7600 yr (7595 BC-AD 20); Darvill & Bevins critiques
+II. Mid Neo,West Kennet Palisades,Bayliss 2017 Sapwood Model,Avebury,21 oak sapwood dates (Encl. 1 & 2),3510,3375,3406,3315,3025,3180,71.3,Disputed 900-yr split vs Pollard 2020
+II. Mid Neo,Carn Goedog,Peak Platform -> Closing Ditch Fill,Preseli (Wales),v4.3 CG-Seq: 4 platform (31820-22/35183) -> 35182+35154 hazel,3345,3110,3242,3005,2880,2907,118.3,Peak 3242->3160 (+232 yr > SH St1; coeval w/ SH Welsh cow jaw); Ditch closes 2919->2907
+II. Mid Neo,Flagstones,Circular Ditch Build,Dorset,5 ditch antlers + ETH-95255 TAQ,3330,3120,3194,3330,3120,3194,83.4,Unitary build; +229 yr older than SH Ditch (100%)
+II. Mid Neo,Flagstones,Funerary Activity,Dorset,Clean burials & cremations,3295,3110,3185,3235,3045,3125,94.5,Ended +160 yr before SH Ditch (99.6%)
+II. Mid Neo,Bulford South,Woodlands Grooved Ware Pits,Stonehenge,18 audited dates (15 Sound),3120,2940,3040,2905,2850,2884,65.4,83.1% before SH Ditch
+II. Mid Neo,Stonehenge,Stage 1 Ditch (Curated Model),Stonehenge,5 Sound UB antlers + 3 TAQ (4 bones TPQ),3010,2925,2969,3010,2925,2969,118.7,Cremation cemetery 3003->2825 (A=105.7%); Zero-Cur Dig1=3239->3110
+II. Mid Neo,Longstones Enclosure,Primary Ditch,Avebury,8 audited dates,3120,2785,2931,2860,2425,2669,87.4,Audited clean
+II. Mid Neo,Cuckoo Stone,Erection / Primary Context,Stonehenge,2 audited dates,2915,2855,2889,2915,2855,2889,113.7,Audited clean
+III. Mega-Henge,Woodhenge,Timber Circles A-C,Stonehenge,6 paired oak sapwood posts (Marshall 2024),2755,2555,2666,2665,2530,2615,103.8,97.2% older than SH Sarsens
+III. Mega-Henge,Durrington Walls,MoD Post Alignments,Stonehenge,9 audited dates (Barclay 2018),2705,2575,2633,2495,2340,2438,110.5,Coeval with Woodhenge Timber
+III. Mega-Henge,Bulford South,Double Henge & Late Pits,Stonehenge,Audited Late Neo phase,2800,2500,2633,2460,2235,2374,65.4,Broad Late Neo phase
+III. Mega-Henge,Mount Pleasant,Henge Ditch,Dorset,Clean AMS antlers (OLS TPQ separated),2645,2545,2595,2610,2545,2574,78.7,Leads mega-henge wave (89.0% > SH Sarsens)
+III. Mega-Henge,Mount Pleasant,Palisade & Site IV Ditch,Dorset,Clean AMS antlers,2600,2500,2558,2555,2460,2495,78.7,Palisade med 2529; Site IV med 2495
+III. Mega-Henge,Avebury,Henge Ditch,Avebury,2 primary shed antlers (Gray 136 + OxA-12557) + OLS TPQ,2630,2485,2561,2585,2470,2514,109.8,Primary antlers med 2532-2527
+III. Mega-Henge,Stonehenge,Stage 2 Sarsens (Option B1),Stonehenge,UB-3821 + OxA-4840 (Q/R moved to St 3a),2760,2470,2564,2480,2300,2387,117.0,Sarsen Circle med 2521
+III. Mega-Henge,Durrington Walls,Grooved Ware Village (SRP),Stonehenge,35 SRP core dates,2575,2475,2507,2560,2455,2480,77.1,Synchronous with SH Sarsens (53-66%)
+III. Mega-Henge,Marden & Hatfield,Henge & Hatfield Barrow,Pewsey,5 Marden + 5 Hatfield dates,2585,2465,2505,2560,2445,2469,145.4,Henge 2505->2490; Hatfield 2479->2469
+III. Mega-Henge,Silbury Hill,Model B (Preferred),Avebury,OLS Hearth -> Organic -> Banks -> Chalk,2505,2420,2466,2440,2275,2344,143.0,Duration 119 yr (27-206); 96.8% after SH Sarsens
+IV. Chalcolithic,Wessex Bell Beakers,Beaker Arrival Horizon,Wessex,16 dated individuals (Archer/Bowmen/SH Archer),2535,2345,2434,2205,2020,2142,95.5,94.4% after SH Sarsens; 89.4% before BSH
+IV. Chalcolithic,West Kennet Palisades,Pollard 2020 Packing Model,Avebury,7 primary packing bone/antler dates,2705,2325,2491,2335,1975,2197,87.0,Aligns with WKP Grooved Ware (2444->2217)
+IV. Chalcolithic,Mount Pleasant,Layer 5 Beaker Burning,Dorset,3 short-lived charcoal (ETH-92535..92537),2495,2340,2443,2460,2285,2401,78.7,Beaker sarsen destruction horizon
+IV. Chalcolithic,Bluestonehenge,Dismantling & Henge Ditch,Stonehenge,SF491 comb + Stoneholes A/C/J (SUERC-26460 TPQ),2460,2310,2394,2375,2210,2316,109.6,SF491 med 2327; synchronous w/ SH Ave & Silbury B end
+IV. Chalcolithic,Stonehenge,Stage 3a Q/R + Ave + BSH (Opt B1),Stonehenge,Q/R + Avenue + WA 2448 + Stonehole E + BSH,2480,2300,2387,2345,2200,2291,117.0,Resolves BSH dismantling alignment cleanly
+IV. Chalcolithic,Woodhenge,Henge Ditch (Curated Pile),Stonehenge,ETH-103635 youngest of 6 antlers (T'=31.8),2515,2345,2426,2455,2210,2347,97.4,90.1% after Durrington Village; All-Fresh reverses to 2602->2400
+IV. Chalcolithic,Durrington Walls,Pit Circle 8A,Stonehenge,SUERC-92470 (Gaffney 2020),2455,2205,2380,2455,2205,2260,100.0,Med 2322; 99.9% after Durrington Village
+IV. Chalcolithic,Stonehenge,Stage 3b Q-Hole Slighting,Stonehenge,OxA-4901 pig humerus in top fill,2310,2140,2242,2310,2140,2242,117.0,Forces OxA-4900 to fail if not residual
+V. EBA-MBA,Carn Menyn,Standing Stone F2 & Dolerite C7,Preseli (Wales),v4.3 PRE-CM-C02: 5 UBA dates (UBA-22345 TPQ),2295,2065,2192,2035,1875,1941,94.7,EBA Preseli dolerite pulse synchronous w/ Stonehenge St 4!
+V. EBA-MBA,Craig Rhos-y-felin,EBA Prone-Monolith Terrace (L115),Preseli (Wales),v4.3 PRE-CR-C03: OxA-31779/31780 + SUERC-46206,2200,2040,2114,2130,1970,2051,108.6,Synchronous w/ Stonehenge Stage 4 Final Bluestones (-36 yr)!
+V. EBA-MBA,Stonehenge,Stage 4 Final Bluestones,Stonehenge,OxA-4878 + OxA-4877 (OxA-4900 residual TPQ),2285,2055,2181,2195,1975,2054,117.0,Circle med 2112; Horseshoe med 2095
+V. EBA-MBA,Silbury Hill,Model A Late Antlers End,Avebury,Retaining Sample 2 + GrA-27331,2505,2415,2465,2130,1905,2053,122.5,Implies 415 yr span or EBA modification
+V. EBA-MBA,Durrington Walls,EBA Reuse (PH79 & Hearths),Stonehenge,4 EBA skulls & ditch hearths,2135,1800,1895,1860,1690,1787,107.7,Overlaps Stonehenge Z Holes
+V. EBA-MBA,Stonehenge,Stage 5a Z Holes,Stonehenge,OxA-4836 (Z Hole 29),2090,1780,1927,1975,1595,1780,114.3,OxA-4836 med 1843; +301 yr older than Y Hole 30
+V. EBA-MBA,Stonehenge,Stage 5b Y Holes,Stonehenge,UB-3823 youngest (UB-3824/3822 TPQs T'=24.1),1765,1520,1610,1615,1295,1508,114.3,UB-3823 med 1566

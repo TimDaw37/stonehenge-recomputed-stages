@@ -1,0 +1,37 @@
+﻿site,lab_code,context,species,bp,sd,intcal20_95_hpd_bc,sarsen_v43_claim_verdict,role_in_synthesis
+Craig Rhos-y-felin,OxA-30502,Occupation layer / hearth (ctx 59=159),Corylus avellana,4667,30,3520-3370,PRE-CR-C01 [Usable w/ caveat],Neolithic quarry start (med 3467)
+Craig Rhos-y-felin,SUERC-46205,Occupation layer / hearth (ctx 59=159),Corylus avellana,4590,30,3500-3110 (peak 3380-3325),PRE-CR-C01 [Usable w/ caveat],Neolithic quarry occupation
+Craig Rhos-y-felin,OxA-35412,Alluvium filling hollow way vs revetment,Corylus avellana,4627,34,3515-3350,PRE-CR-C02 [Usable w/ caveat],Hollow-way silting TAQ (early)
+Craig Rhos-y-felin,OxA-35151,Alluvium filling hollow way vs revetment,Corylus avellana,4434,31,3330-2925,PRE-CR-C02 [Usable w/ caveat],Hollow-way silting TAQ (mid)
+Craig Rhos-y-felin,OxA-35152,Alluvium filling hollow way vs revetment,Corylus avellana,4404,31,3315-2910 (90% 3105-2910),PRE-CR-C02 [Usable w/ caveat],Hollow-way seals ~3045 BC just pre-SH St1
+Craig Rhos-y-felin,SUERC-46206,Sediment ctx 40 overlying Neo layer 059,Pomoideae,3717,27,2200-2030,PRE-CR-C05 [Usable w/ caveat],EBA terrace/monolith pulse (med 2085)
+Craig Rhos-y-felin,OxA-31780,Platform under prone monolith (ctx 115),Corylus avellana,3700,30,2200-1980,PRE-CR-C03 [Usable w/ caveat],EBA terrace pulse synchronous w/ SH St4
+Craig Rhos-y-felin,OxA-31779,Platform under prone monolith (ctx 115),Corylus avellana,3665,28,2140-1950,PRE-CR-C03 [Usable w/ caveat],EBA terrace pulse synchronous w/ SH St4
+Craig Rhos-y-felin,SUERC-46483,Lower fill of Iron Age pit 047 (ctx 43),Corylus avellana,4400,23,3093-2923,PRE-CR-C05 [Not reliable],Residual Neolithic nutshell in IA pit
+Carn Goedog,OxA-31820,Platform sediment (ctx 113),Pomoideae,4502,31,3355-3095,PRE-CG-C01 [Usable w/ caveat],Peak platform extraction (med 3197)
+Carn Goedog,OxA-31821,Platform sediment (ctx 113),Pomoideae,4490,31,3350-3035,PRE-CG-C01 [Usable w/ caveat],Peak platform extraction (med 3198)
+Carn Goedog,OxA-31822,Platform sediment (ctx 113),Corylus avellana,4491,31,3350-3035,PRE-CG-C01 [Usable w/ caveat],Peak platform extraction (med 3198)
+Carn Goedog,OxA-35183,Platform sediment (ctx 145),Quercus sp.,4466,32,3340-3020,PRE-CG-C01 [Usable w/ caveat],Peak platform extraction (med 3201)
+Carn Goedog,OxA-35182,Platform sediment (ctx 145),Quercus sp.,4316,32,3015-2885,PRE-CG-C01 [Usable w/ caveat],Closing phase (med 2914)
+Carn Goedog,OxA-35154,Middle ditch fill west end (ctx 135),Corylus avellana,4307,30,3010-2880,PRE-CG-C01 [Usable w/ caveat],Short-lived hazel seals ditch right after SH St1!
+Carn Goedog,OxA-31824,Central hearth overlying platform (ctx 106),Quercus sp.,4164,30,2880-2630,PRE-CG-C02 [Usable w/ caveat],Post-quarry hearth TAQ
+Carn Goedog,OxA-31681,Deposit at base of pillar recess (ctx 119),Corylus avellana,3629,29,2130-1895,PRE-CG-C02 [Usable w/ caveat],EBA activity pulse at pillar recess
+Waun Mawn,OSL-Rev2022,Stonehole packing & removal sediments,Quartz grains,NA,NA,Erect 3520-2940 / Remov 3490-2870,PRE-WM-C01/C02 [PP 2022 rev.],Revised OSL (earlier 2021 removal 2120+-520 BC)
+Waun Mawn,OxA-38690,Stonehole 37 erection (ctx 39),Corylus avellana,8514,35,7595-7525,PRE-WM-C01 [Not reliable],Oldest Mesolithic residual charcoal in stonehole!
+Waun Mawn,OxA-38433,Stonehole 21 erection (ctx 23),Quercus sp.,4607,24,3497-3346,PRE-WM-C01 [Usable w/ caveat],Key erection oak anchor (med 3456)
+Waun Mawn,OxA-38436,Stonehole 37 removal (ctx 38),Quercus sp.,4480,25,3340-3030,PRE-WM-C01/C02 [Usable w/ caveat],Key removal oak anchor (med 3224)
+Waun Mawn,OxA-39634,Non-stonehole Pit 45 primary fill (ctx 54),Quercus sp.,4376,23,3085-2913,PRE-WM-C04 [Usable w/ caveat],Synchronous with SH Stage 1 Ditch (-27 yr)!
+Waun Mawn,OxA-38428,Stonehole 3 erection (ctx 19),Quercus sp.,3646,23,2132-1939,PRE-WM-C01 [Not reliable] / C03,EBA TPQ in Darvill re-appraisal
+Waun Mawn,SUERC-82810,Stonehole 37 erection (ctx 39),Corylus avellana,2171,20,354-125,PRE-WM-C01 [Not reliable] / C03,Iron Age charcoal inside SH37 'erection' fill!
+Waun Mawn,OxA-38670,Stonehole 9 removal (ctx 10),Quercus sp.,2058,28,160 BC-20 AD,PRE-WM-C01/C02 [Not reliable] / C03,Youngest stonehole date (>7600-yr scatter!)
+Carn Menyn,UBA-22341,Early meta-mudstone working F1 C10,Charcoal,7987,50,7055-6695,PRE-CM-C01 [Usable w/ caveat],Mesolithic quarry Phase 1 start
+Carn Menyn,UBA-22345,Standing stone socket F2 C11,Quercus sp.,4188,34,2895-2630,PRE-CM-C02 [Not reliable],Residual charcoal TPQ in socket F2
+Carn Menyn,UBA-23208,Standing stone socket F2 C11,Quercus sp.,3795,34,2400-2060,PRE-CM-C02 [Usable w/ caveat],EBA standing stone erection (med 2183)
+Carn Menyn,UBA-22342,Standing stone socket F2 C11,Quercus sp.,3724,32,2275-1985,PRE-CM-C02 [Usable w/ caveat],EBA standing stone erection (med 2100)
+Carn Menyn,UBA-22344,Dolerite working old ground surface C7,Quercus sp.,3685,32,2195-1955,PRE-CM-C02 [Usable w/ caveat],EBA dolerite working synchronous w/ SH St4
+Carn Menyn,UBA-21357,Dolerite working old ground surface C7,Quercus sp.,3672,45,2200-1925,PRE-CM-C02 [Usable w/ caveat],EBA dolerite working synchronous w/ SH St4
+Carn Menyn,UBA-22343,Dolerite working old ground surface C7,Quercus sp.,3567,32,2025-1775,PRE-CM-C02 [Usable w/ caveat],Late EBA dolerite working (med 1942)
+Castell Mawr,OxA-30510,Early layer cut by palisade slots (ctx 168),Quercus sp.,3765,28,2290-2045,PRE-CW-C02 [Usable w/ caveat],Pre-hillfort Beaker/EBA activity (NOT a Neo henge)
+Castell Mawr,SUERC-50774,Fill of palisade slot 126 (ctx 125),Quercus sp.,2476,20,766-490,PRE-CW-C01 [Usable w/ caveat],Early-Middle Iron Age hillfort (775-105 cal BC)
+Bayvil Farm,OxA-31813,Lower/primary ditch fill (ctx 134),Corylus avellana,2948,27,1260-1050,PRE-BY-C01 [Usable w/ caveat],Late Bronze Age ring-fort (NOT a Neo henge)
+Bayvil Farm,OxA-31814,Lowest secondary ditch fill (ctx 113),Acer campestre,2807,28,1050-855,PRE-BY-C01 [Usable w/ caveat],Late Bronze Age ring-fort (11th-10th c. BC)

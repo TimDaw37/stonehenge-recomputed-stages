@@ -1,0 +1,8 @@
+﻿model_id,model_name,a_overall_pct,stage1_ditch_med,stage2_sarsens_med,stage3_bluestone_ave_med,stage3b_qslight_med,stage4_final_blue_med,stage5a_z_med,stage5b_y_med,key_diagnostic
+M1,Cleal/Bayliss 1995-97 (IntCal20),114.3,2969,2521,2344,2242,2112,1843,1566,Classic baseline; Q/R undated inside St 2
+M2,Case 1997 Residual Sarsens (Opt B2),115.8,2969,2322,2322,2247,2114,1843,1566,UB-3821 & OxA-4840 as TPQs; fuses Sarsens+Q/R+BSH into Chalcolithic surge
+M3,Parker Pearson 2020-22 (Opt A),115.4,2969,2501,2319,NA,2117,1843,1566,BSH dismantled -> St 3 Central Setting; OxA-4900 TPQ
+Opt_B1,Audited Preferred (Option B1),117.0,2969,2521,2327,2242,2112,1843,1566,Highest complete stratigraphic fit; Q/R built St 3a from BSH -> slighted 2242 -> St 4
+Opt_C1,OxA-4900 Dates Circle w/ BSH,118.8,2969,2501,2324,OMITTED,2120,1843,1566,Highest raw A only by omitting Q-slighting OxA-4901 constraint
+Opt_C2,Stratigraphic Stress Test (C2),98.1,2969,2501,2294,2266,2157,1843,1566,Enforcing OxA-4901 before OxA-4900 causes OxA-4900 to fail (A=54%)
+Test_2,Zero-Curation All Fresh (Test 2),76.6,3244/2970,2492,2305,2276,2164,1897,1643,No TPQs anywhere: Dig 1 bones=3244->3116 (coeval w/ Carn Goedog!); OxA-4900 fails (A=47%); Y30 open 137 yr

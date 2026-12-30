@@ -1,0 +1,870 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Stonehenge &amp; Landscape Chronology Explorer (IntCal20)</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root {
+      --background: #f8f9fa;
+      --content: #ffffff;
+      --card: #ffffff;
+      --sidebar: #f1f3f5;
+      --border: #d8dee6;
+      --card-border: #e2e8f0;
+      --foreground: #181e26;
+      --muted-foreground: #5b6776;
+      --primary: #0f766e;
+      --primary-foreground: #ffffff;
+      --secondary: #e2e8f0;
+      --secondary-foreground: #1e293b;
+      --accent: #0f766e;
+      --link: #0f766e;
+      --success: #15803d;
+      --warning: #b45309;
+      --error: #b91c1c;
+      --chart-1: #2563a6;
+      --chart-2: #0f8a7a;
+      --chart-3: #d97724;
+      --chart-4: #c43d3d;
+      --chart-5: #2e7d52;
+      --chart-6: #7c4d98;
+    }
+    [data-theme="dark"] {
+      --background: #0f141b;
+      --content: #161d27;
+      --card: #161d27;
+      --sidebar: #111720;
+      --border: #2a3444;
+      --card-border: #253040;
+      --foreground: #edf2f7;
+      --muted-foreground: #94a3b8;
+      --primary: #2dd4bf;
+      --primary-foreground: #0f172a;
+      --secondary: #1e293b;
+      --secondary-foreground: #e2e8f0;
+      --accent: #2dd4bf;
+      --link: #38bdf8;
+      --success: #4ade80;
+      --warning: #fbbf24;
+      --error: #f87171;
+      --chart-1: #60a5fa;
+      --chart-2: #2dd4bf;
+      --chart-3: #fb923c;
+      --chart-4: #f87171;
+      --chart-5: #4ade80;
+      --chart-6: #c084fc;
+    }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      background: var(--background);
+      color: var(--foreground);
+      font-size: 14px;
+    }
+    .site-nav {
+      background: var(--card);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 40;
+    }
+    .site-nav-inner {
+      max-width: 80rem;
+      margin: 0 auto;
+      padding: 0.65rem 1rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      font-size: 13px;
+    }
+    .site-nav a {
+      color: var(--muted-foreground);
+      text-decoration: none;
+      padding: 0.3rem 0.65rem;
+      border-radius: 6px;
+      font-weight: 500;
+    }
+    .site-nav a:hover { color: var(--foreground); background: var(--background); }
+    .site-nav a.active { color: var(--primary-foreground); background: var(--primary); font-weight: 600; }
+    .theme-btn {
+      border: 1px solid var(--border);
+      background: var(--background);
+      color: var(--foreground);
+      padding: 0.25rem 0.65rem;
+      border-radius: 6px;
+      font-size: 12px;
+      cursor: pointer;
+    }
+  </style>
+  <style>
+    .tab-btn[aria-selected="true"] {
+      background: var(--primary);
+      color: var(--primary-foreground);
+      border-color: var(--primary);
+    }
+    .preset-btn[aria-pressed="true"] {
+      background: var(--secondary);
+      color: var(--secondary-foreground);
+      border-color: var(--primary);
+      font-weight: 600;
+    }
+    svg text {
+      font-size: 12px;
+      user-select: none;
+    }
+    .bar-hit {
+      cursor: pointer;
+      transition: opacity 0.15s ease;
+    }
+    .bar-hit:hover {
+      opacity: 0.85;
+    }
+  </style>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased m-0 p-0">
+  <nav class="site-nav">
+    <div class="site-nav-inner">
+      <div style="display:flex;align-items:center;gap:0.5rem;font-weight:700;color:var(--foreground);">
+        <span style="color:var(--primary);">●</span> The Recomputed Stages of Stonehenge <span style="font-weight:400;color:var(--muted-foreground);font-size:12px;">(IntCal20 · v4.3)</span>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;align-items:center;gap:0.35rem;">
+        <a href="index.html" class="">Narrative Paper</a>
+        <a href="explorer.html" class="">20-Monument Explorer</a>
+        <a href="stonehenge-models.html" class="active">Stonehenge Models &amp; SPDs</a>
+        <a href="index.html#open-data">Open CSVs &amp; Code</a>
+        <button type="button" id="theme-toggle" class="theme-btn">☾ Dark</button>
+      </div>
+    </div>
+  </nav>
+  <div class="max-w-7xl mx-auto px-4 py-5 space-y-4">
+
+    <!-- Header -->
+    <header class="flex flex-col md:flex-row md:items-end justify-between gap-3 pb-3 border-b border-[var(--border)]">
+      <div class="space-y-1">
+        <p class="text-xs uppercase tracking-wider text-[var(--muted-foreground)] font-semibold">IntCal20 Bayesian MCMC Recomputation &middot; chronology.sarsen.org v4.2</p>
+        <h1 class="text-xl font-bold tracking-tight">Stonehenge Stages &amp; Landscape Synchronization</h1>
+      </div>
+      <div class="flex flex-wrap items-center gap-2 text-xs">
+        <span class="px-2.5 py-1 rounded-full bg-[var(--card)] border border-[var(--border)] font-mono">131 Stonehenge</span>
+        <span class="px-2.5 py-1 rounded-full bg-[var(--card)] border border-[var(--border)] font-mono">111 Durrington</span>
+        <span class="px-2.5 py-1 rounded-full bg-[var(--card)] border border-[var(--border)] font-mono">23 Woodhenge</span>
+        <span class="px-2.5 py-1 rounded-full bg-[var(--card)] border border-[var(--border)] font-mono">7 Bluestonehenge</span>
+        <span class="px-2.5 py-1 rounded-full bg-[var(--card)] border border-[var(--border)] font-mono">10 Cursus / Cuckoo</span>
+      </div>
+    </header>
+
+    <!-- Primary Tabs & Time Window Presets -->
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+      <nav class="flex items-center gap-2 overflow-x-auto whitespace-nowrap pb-1 sm:pb-0" role="tablist" aria-label="Explorer views">
+        <button type="button" role="tab" aria-selected="true" data-tab="models" class="tab-btn px-3.5 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--card)] text-xs font-medium transition">
+          1. Stonehenge Model Comparison
+        </button>
+        <button type="button" role="tab" aria-selected="false" data-tab="landscape" class="tab-btn px-3.5 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--card)] text-xs font-medium transition">
+          2. Landscape Synchronization
+        </button>
+        <button type="button" role="tab" aria-selected="false" data-tab="gaps" class="tab-btn px-3.5 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--card)] text-xs font-medium transition">
+          3. Gaps, Ordering &amp; Taphonomy
+        </button>
+      </nav>
+
+      <div class="flex items-center gap-1.5 overflow-x-auto whitespace-nowrap text-xs" role="group" aria-label="Time zoom">
+        <span class="text-[var(--muted-foreground)] mr-1">Zoom:</span>
+        <button type="button" data-range="3700,1300" aria-pressed="false" class="preset-btn px-2.5 py-1 rounded border border-[var(--border)] bg-[var(--card)]">Full (3700â€“1300)</button>
+        <button type="button" data-range="3150,1450" aria-pressed="true" class="preset-btn px-2.5 py-1 rounded border border-[var(--border)] bg-[var(--card)]">Stonehenge (3150â€“1450)</button>
+        <button type="button" data-range="2750,2000" aria-pressed="false" class="preset-btn px-2.5 py-1 rounded border border-[var(--border)] bg-[var(--card)]">Megalithic (2750â€“2000)</button>
+      </div>
+    </div>
+
+    <!-- ==================== TAB 1: STONEHENGE MODELS ==================== -->
+    <section id="panel-models" class="space-y-4">
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div>
+            <h2 class="text-sm font-semibold">Published Researcher Models vs. IntCal20 Recomputations</h2>
+            <p class="text-xs text-[var(--muted-foreground)]">Hover any bar or move across the chart for exact cal BC ranges and caveats. Dashed vertical guides mark our Strict Audit (M6) stage medians.</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-3 text-xs">
+            <label class="flex items-center gap-1.5 cursor-pointer">
+              <input id="toggle-spd-overlay" type="checkbox" checked class="accent-[var(--primary)]" />
+              <span>Show Unconstrained SPD</span>
+            </label>
+            <label class="flex items-center gap-1.5 cursor-pointer">
+              <input id="toggle-show-published" type="checkbox" checked class="accent-[var(--primary)]" />
+              <span>Show Historical Models</span>
+            </label>
+          </div>
+        </div>
+
+        <!-- Legend -->
+        <div class="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-xs pt-1 border-t border-[var(--border)]">
+          <span class="flex items-center gap-1.5"><span class="inline-block w-3 h-3 rounded-sm" style="background:var(--chart-1)"></span>Stage 1 / Ditch &amp; Cremations</span>
+          <span class="flex items-center gap-1.5"><span class="inline-block w-3 h-3 rounded-sm" style="background:var(--chart-2)"></span>Stage 2 / Sarsen Circle &amp; Trilithons</span>
+          <span class="flex items-center gap-1.5"><span class="inline-block w-3 h-3 rounded-sm" style="background:var(--chart-3)"></span>Stage 3 / Avenue, WA 2448, E</span>
+          <span class="flex items-center gap-1.5"><span class="inline-block w-3 h-3 rounded-sm" style="background:var(--chart-4)"></span>Stage 4 / Final Bluestones</span>
+          <span class="flex items-center gap-1.5"><span class="inline-block w-3 h-3 rounded-sm" style="background:var(--chart-5)"></span>Stage 5 / Z &amp; Y Holes</span>
+          <span class="ml-auto font-mono text-[var(--muted-foreground)]" id="models-cursor-readout">Hover timeline to inspect</span>
+        </div>
+
+        <div id="models-svg-host" class="w-full overflow-x-auto"></div>
+      </div>
+
+      <!-- Inspector Card -->
+      <div id="models-inspector" class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">
+        <div class="space-y-1">
+          <div class="text-[var(--muted-foreground)] uppercase tracking-wider font-semibold">Selected Phase / Model</div>
+          <div id="insp-title" class="text-sm font-bold">Model M6: Strict Taphonomic Audit (IntCal20)</div>
+          <div id="insp-range" class="font-mono text-[var(--primary)] font-semibold">A_overall = 114.3% &middot; 6 stages (Z &amp; Y split)</div>
+        </div>
+        <div class="md:col-span-2 space-y-1">
+          <div class="text-[var(--muted-foreground)] uppercase tracking-wider font-semibold">Archaeological &amp; Statistical Note</div>
+          <p id="insp-desc" class="leading-relaxed text-[var(--foreground)]">Click or hover any stage bar above to inspect exact 95% HPD boundaries, Agreement Index, key radiocarbon samples, and how chronology.sarsen.org caveats affect the phase.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: LANDSCAPE SYNCHRONIZATION ==================== -->
+    <section id="panel-landscape" class="hidden space-y-4">
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div>
+            <h2 class="text-sm font-semibold">Synchronized Stonehenge Landscape (IntCal20 Posteriors &amp; SPDs)</h2>
+            <p class="text-xs text-[var(--muted-foreground)]">Co-modelled IntCal20 posteriors across Stonehenge, Woodhenge, Durrington Walls, Bluestonehenge, Cursuses, and Cuckoo Stone.</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-3 text-xs">
+            <label class="flex items-center gap-1.5 cursor-pointer">
+              <input id="toggle-post-curves" type="checkbox" checked class="accent-[var(--primary)]" />
+              <span>Show Boundary Density Curves</span>
+            </label>
+            <span class="font-mono text-[var(--muted-foreground)]" id="land-cursor-readout">Hover timeline</span>
+          </div>
+        </div>
+
+        <div id="landscape-svg-host" class="w-full overflow-x-auto"></div>
+      </div>
+
+      <!-- Landscape Key Findings Cards -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3.5 space-y-1.5">
+          <div class="font-semibold text-[var(--chart-2)]">1. Timber Prelude (2665â€“2570 cal BC)</div>
+          <p class="text-[var(--muted-foreground)] leading-relaxed">Woodhenge Rings Aâ€“C (med <strong>2615 cal BC</strong>) and Durrington MoD Posts (first med <strong>2633</strong>) pre-date both Stonehenge's Sarsen Circle (<strong>97.2%</strong>) and Durrington Walls Settlement (<strong>96.5%</strong>), arising during Stonehenge's 400-year structural hiatus.</p>
+        </div>
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3.5 space-y-1.5">
+          <div class="font-semibold text-[var(--chart-1)]">2. Great Synchronization (2575â€“2455 cal BC)</div>
+          <p class="text-[var(--muted-foreground)] leading-relaxed">Durrington Walls Settlement (bimodal <strong>2575â€“2540 / 2510â€“2475</strong> to <strong>2560â€“2525 / 2490â€“2455</strong>, med 2507â†’2480) overlaps directly with Stonehenge Stage 2 Sarsens (med <strong>2521</strong>; 53â€“66% synchronicity) and Woodhenge C14 cremation (med <strong>2529</strong>).</p>
+        </div>
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3.5 space-y-1.5">
+          <div class="font-semibold text-[var(--chart-3)]">3. Chalcolithic Remodelling (2450â€“2250 cal BC)</div>
+          <p class="text-[var(--muted-foreground)] leading-relaxed">After Durrington Settlement closes, four events fire together: Woodhenge Henge Ditch (med <strong>2388</strong>, 90% later), Bluestonehenge Dismantling (med <strong>2394â†’2316</strong>, 81% later), Stonehenge Stage 3 &amp; Avenue (med <strong>2347â†’2260</strong>), and Durrington Pit Circle 8A (med <strong>2322</strong>, 99.9% later).</p>
+        </div>
+      </div>
+
+      <!-- Landscape Multi-Monument SPD Chart -->
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-2">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h3 class="text-sm font-semibold">Unconstrained Multi-Monument Summed Probability Distributions (IntCal20, 20-yr bins)</h3>
+          <div class="flex flex-wrap items-center gap-3 text-xs">
+            <span class="flex items-center gap-1.5"><span class="inline-block w-3 h-1.5 rounded" style="background:var(--chart-1)"></span>Stonehenge (All)</span>
+            <span class="flex items-center gap-1.5"><span class="inline-block w-3 h-1.5 rounded" style="background:var(--chart-2)"></span>Durrington Walls</span>
+            <span class="flex items-center gap-1.5"><span class="inline-block w-3 h-1.5 rounded" style="background:var(--chart-3)"></span>Woodhenge</span>
+            <span class="flex items-center gap-1.5"><span class="inline-block w-3 h-1.5 rounded" style="background:var(--chart-4)"></span>Bluestonehenge</span>
+          </div>
+        </div>
+        <div id="land-spd-svg-host" class="w-full overflow-x-auto"></div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: GAPS, ORDERING & TAPHONOMY ==================== -->
+    <section id="panel-gaps" class="hidden space-y-4">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+        <!-- Unconstrained Gap Tests -->
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3">
+          <div>
+            <h2 class="text-sm font-semibold">Unconstrained Inter-Stage Gap Tests (No Ordering Priors)</h2>
+            <p class="text-xs text-[var(--muted-foreground)]">Posterior difference (Last_i &minus; First_{i+1}) from independent IntCal20 phase models. Intervals crossing 0 yr permit continuous transition.</p>
+          </div>
+          <div id="gaps-svg-host" class="w-full overflow-x-auto"></div>
+        </div>
+
+        <!-- Cross-Monument Ordering Matrix -->
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3">
+          <div>
+            <h2 class="text-sm font-semibold">Cross-Monument &amp; Internal Ordering Probabilities</h2>
+            <p class="text-xs text-[var(--muted-foreground)]">Direct IntCal20 posterior probability P(Event A older than Event B).</p>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-xs border-collapse">
+              <thead>
+                <tr class="border-b border-[var(--border)] text-left text-[var(--muted-foreground)]">
+                  <th class="py-1.5 pr-2">Event A (Older?)</th>
+                  <th class="py-1.5 pr-2">Event B (Younger?)</th>
+                  <th class="py-1.5 text-right font-mono">P(A &gt; B)</th>
+                </tr>
+              </thead>
+              <tbody id="ordering-tbody" class="divide-y divide-[var(--border)]"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- Key Taphonomic Sensitivity Comparison -->
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3">
+        <h2 class="text-sm font-semibold">Critical Sensitivity Audit (chronology.sarsen.org Caveats)</h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
+          <div class="p-3 rounded-lg bg-[var(--background)] border border-[var(--border)] space-y-1">
+            <div class="font-semibold">Aubrey Holes vs. Ditch</div>
+            <div class="font-mono text-[var(--warning)]">98%/86% &rarr; 53%/40%</div>
+            <p class="text-[var(--muted-foreground)]">Adding OxA-27086 + IntCal20 eliminates evidence that AH32 or Burial 007 pre-dated the main ditch. A &minus;40 BP pyre-wood offset pulls cremation start to med 2955 BC.</p>
+          </div>
+          <div class="p-3 rounded-lg bg-[var(--background)] border border-[var(--border)] space-y-1">
+            <div class="font-semibold">Sarsen Residuality (M2 vs M3)</div>
+            <div class="font-mono text-[var(--primary)]">A=92.9% vs A=86.9%</div>
+            <p class="text-[var(--muted-foreground)]">Case's residuality model (M2, sarsens ~2380â€“2310 BC) achieves higher statistical agreement than Parker Pearson M3 (~2521 BC). Only taphonomy separates them.</p>
+          </div>
+          <div class="p-3 rounded-lg bg-[var(--background)] border border-[var(--border)] space-y-1">
+            <div class="font-semibold">Bluestonehenge Erection</div>
+            <div class="font-mono text-[var(--error)]">SUERC-26460 Rejected</div>
+            <p class="text-[var(--muted-foreground)]">Pig bone SUERC-26460 (4040&plusmn;35) is a TPQ for stone removal, not erection. Only dismantling / henge ditch is dated (2460â€“2275 cal BC, A=109.6%).</p>
+          </div>
+          <div class="p-3 rounded-lg bg-[var(--background)] border border-[var(--border)] space-y-1">
+            <div class="font-semibold">Z vs. Y Holes Paradox</div>
+            <div class="font-mono text-[var(--chart-5)]">301 yr Gap (100%)</div>
+            <p class="text-[var(--muted-foreground)]">Z Hole (OxA-4836, med 1843) and Y Hole 30 (UB-3823, med 1566) are 301 yr apartâ€”twice the Stage 2&rarr;3 gapâ€”unless OxA-4836 was curated like Y Hole's antlers (T'=24.1).</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    // Exact 20-year binned IntCal20 data exported from our C# MCMC engine (3700 to 1300 cal BC, 120 bins)
+    const VIZ = {"binStart":3700,"binEnd":1300,"binStep":20,"spds":{"bluestonehenge":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0.00028,0.00455,0.02373,0.00901,0.00008,0.00046,0.00278,0.0069,0.00069,0.00589,0.01462,0.02898,0.03912,0.10114,0.08077,0.13921,0.08855,0.13063,0.16654,0.11211,0.08199,0.32375,0.3854,0.3238,0.45299,0.33066,0.37523,0.47867,0.48371,0.3321,0.05305,0.13769,0.15149,0.12321,0.00174,0.00306,0.00536,0.00005,0,0,0.00003,0.00001,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"durrington":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0.00002,0.00003,0.00002,0.00002,0.00003,0.00029,0.00275,0.04194,0.21991,0.6058,0.3017,0.02552,0.06114,0.15962,0.28204,0.07549,0.26103,0.43328,0.67054,0.81123,1.69592,1.38225,4.1529,6.27566,5.62506,4.04127,5.84491,5.68189,1.94603,1.47022,1.91284,1.07064,1.85176,1.56902,0.65835,0.81065,0.47944,0.23787,0.31113,0.32746,0.30032,0.13314,0.14439,0.1548,0.10779,0.10185,0.10427,0.11035,0.10628,0.10184,0.10324,0.10204,0.10335,0.1071,0.12814,0.15008,0.20891,0.31002,0.29342,0.31663,0.33293,0.3367,0.30018,0.23161,0.051,0.10024,0.05695,0.02193,0.02433,0.0194,0.00868,0.00631,0.00788,0.00725,0.0041,0.00244,0.00062,0.00081,0.00057,0.00024,0.00007,0.00003,0.00001,0.00001,0.00003,0.00002],"sh_all":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0.00009,0.00634,0.06362,0.18923,0.18196,0.22114,0.31665,0.10833,0.03858,0.04634,0.14736,0.06886,0.05546,0.11182,0.80441,1.58839,0.86388,1.21101,2.78158,3.14036,2.83492,2.87994,3.05809,3.59476,3.81441,1.25105,0.64702,0.50675,0.63962,1.27259,0.89606,0.70027,0.61765,0.83681,0.61844,0.56059,0.48595,0.4511,0.29386,0.316,0.54627,0.89555,0.75914,0.49534,0.81004,0.89035,0.61458,0.60269,0.60954,0.63229,0.60621,0.61568,0.70941,0.66903,0.75548,0.56605,0.69005,0.73523,0.68364,0.41943,0.41748,0.4205,0.38457,0.33194,0.36856,0.40697,0.38893,0.29727,0.21918,0.24947,0.21672,0.20542,0.20387,0.20636,0.2062,0.28522,0.324,0.20577,0.26323,0.21303,0.31324,0.39564,0.23779,0.35056,0.25485,0.16112,0.1568,0.18742,0.37915,0.38962,0.39412,0.39509,0.26161,0.12907,0.21543,0.16191,0.23252,0.35958,0.24104,0.10757,0.10009,0.08877,0.11051,0.07642],"sh_struct":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0.00003,0.00593,0.03698,0.03422,0.04718,0.07968,0.0139,0.0018,0.00305,0.0245,0.00653,0.00366,0.01637,0.21871,0.44003,0.23693,0.3371,0.89752,1.02645,0.93325,0.95275,0.99514,0.66029,0.02803,0.00133,0.00695,0.02111,0.01002,0.0008,0.00198,0.00505,0.009,0.00242,0.00827,0.01469,0.02482,0.03338,0.09927,0.06984,0.36476,0.48657,0.50275,0.38676,0.48716,0.45531,0.50107,0.51864,0.5016,0.54451,0.50341,0.51825,0.59583,0.57001,0.62953,0.49147,0.58241,0.61617,0.57868,0.41293,0.40628,0.40299,0.38424,0.33193,0.36851,0.40667,0.38883,0.29727,0.21918,0.24947,0.21672,0.20542,0.20383,0.2062,0.20428,0.21658,0.23168,0.19076,0.20579,0.18861,0.22718,0.2546,0.12639,0.19113,0.13521,0.12077,0.10504,0.15854,0.37817,0.38955,0.39383,0.39492,0.26138,0.12484,0.07475,0.07432,0.07485,0.07199,0.05998,0.04759,0.03275,0.03446,0.04888,0.04096],"woodhenge":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0.00004,0.05252,0.38794,0.7951,0.45924,0.01815,0.08571,0.27901,0.48063,0.11579,0.4576,0.63419,0.80137,0.83575,0.92107,0.94222,0.7651,0.83131,0.73138,0.70413,0.77967,0.86402,0.27604,0.18336,0.26781,0.12715,0.2548,0.20855,0.09021,0.09871,0.10189,0.14018,0.12497,0.12111,0.12684,0.14193,0.14942,0.151,0.08981,0.05218,0.07497,0.1069,0.0893,0.0377,0.00914,0.01859,0.00841,0.00449,0.00127,0.00083,0.00038,0.00001,0.00001,0.00005,0.00001,0.00002,0.00001,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]},"keyPosteriors":{"sh_ditch":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0.00015,0.00017,0.00027,0.08052,0.23251,0.30926,0.26481,0.10691,0.0054,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"wdh_timber":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0.00029,0.04704,0.0704,0.00848,0.00168,0.00072,0.00324,0.00115,0.00149,0.01376,0.11406,0.18411,0.18435,0.17043,0.12226,0.04699,0.01728,0.00768,0.00367,0.00071,0.00009,0.00005,0.00003,0.00002,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"dur_start":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0.00004,0.00161,0.16406,0.3039,0.01312,0.06601,0.39646,0.05478,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"dur_end":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0.00046,0.20958,0.20525,0.00834,0.06582,0.43508,0.07431,0.00113,0.00002,0.00001,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"wdh_ditch":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0.00002,0.00004,0,0.00166,0.05263,0.10628,0.10551,0.19064,0.07964,0.21901,0.17837,0.01989,0.04033,0.00571,0.00001,0.00011,0.00009,0.00006,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"bsh_dism":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0.00013,0.00006,0.00001,0.00021,0.01219,0.13723,0.15783,0.13237,0.16682,0.0962,0.11972,0.10587,0.06193,0.00793,0.0001,0.00103,0.00029,0.00007,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"sh_s2_start":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0.00001,0.00015,0.00036,0.00092,0.00201,0.0029,0.00376,0.00432,0.00528,0.00594,0.00698,0.00801,0.00954,0.01085,0.01337,0.01662,0.02018,0.02558,0.03323,0.0456,0.06281,0.09319,0.13866,0.15479,0.14486,0.10454,0.07311,0.01241,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"sh_s3_start":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0.00003,0.00043,0.00215,0.00664,0.01935,0.03691,0.05305,0.07422,0.09478,0.11373,0.16353,0.18114,0.12697,0.04356,0.01145,0.0469,0.01807,0.00707,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"sh_s4_start":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0.00004,0.00013,0.00025,0.00083,0.0042,0.01321,0.0276,0.03814,0.05988,0.10001,0.1362,0.11848,0.12142,0.10144,0.08631,0.08728,0.06476,0.03097,0.00551,0.00165,0.00151,0.00015,0.00005,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"sh_z_hole":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0.00001,0.00018,0.00009,0.00002,0.00022,0.00263,0.0162,0.00964,0.02278,0.04324,0.08603,0.10759,0.12898,0.0781,0.06574,0.12908,0.08376,0.11323,0.06511,0.0335,0.00297,0.00769,0.00269,0.00028,0.00014,0.0001,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"sh_y_hole":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0.00004,0.00002,0.00001,0.00015,0.00011,0.00172,0.11918,0.21636,0.17592,0.21893,0.20092,0.06596,0.00005,0.00055,0.00008,0,0,0,0,0,0,0]}};
+
+    const STAGE_COLORS = {
+      1: 'var(--chart-1)',
+      2: 'var(--chart-2)',
+      3: 'var(--chart-3)',
+      4: 'var(--chart-4)',
+      5: 'var(--chart-5)',
+      6: 'var(--chart-6)'
+    };
+
+    const MODELS_DATA = [
+      {
+        id: 'atkinson', label: 'Atkinson (1956/79)', sub: 'Typology + early 14C', historical: true, agree: 'Pre-AMS',
+        bars: [
+          { stage: 1, name: 'Period I', s: 2800, e: 2100, note: 'Ditch, bank, Aubrey Holes, Heel Stone. Pre-calibration typology shifted ~500â€“1000 yr too late.' },
+          { stage: 2, name: 'Period II', s: 2100, e: 1700, note: 'Timber settings & refilling of Aubrey Holes.' },
+          { stage: 3, name: 'IIIa (Q/R)', s: 1700, e: 1600, note: 'Bluestones in Q & R holes.' },
+          { stage: 2, name: 'IIIb (Sarsens)', s: 1600, e: 1500, note: 'Sarsen Circle & Trilithons placed ~1000 yr later than IntCal20.' },
+          { stage: 4, name: 'IIIc', s: 1500, e: 1400, note: 'Final Bluestone Circle/Horseshoe & Y/Z holes.' }
+        ]
+      },
+      {
+        id: 'cleal95', label: 'Cleal 1995 / Bayliss 1997', sub: 'IntCal86/93/98 (Published)', historical: true, agree: 'Pub',
+        bars: [
+          { stage: 1, name: 'Ph 1 Ditch', s: 3015, e: 2935, note: 'First AMS Bayesian model of primary ditch antlers (Bayliss et al. 1997).' },
+          { stage: 2, name: '3ii Circle', s: 2620, e: 2480, note: 'Sarsen Circle (UB-3821) placed earlier than Trilithons.' },
+          { stage: 3, name: '3ii Trilithons', s: 2440, e: 2100, note: 'Included OxA-4839 & BM-46 in Great Trilithon ramp, pulling Trilithons younger.' },
+          { stage: 4, name: '3ivâ€“v Bluestones', s: 2280, e: 1930, note: 'Bluestone Circle (2280â€“2030) & Horseshoe (2270â€“1930).' },
+          { stage: 5, name: '3vi Z/Y', s: 2030, e: 1520, note: 'Z Holes (2030â€“1750); Y Holes (1640â€“1520).' }
+        ]
+      },
+      {
+        id: 'm1_i20', label: 'Recomputed M1 (Cleal)', sub: 'IntCal20 Â· A=68.5%', historical: false, agree: '68.5%',
+        bars: [
+          { stage: 1, name: 'Ditch', s: 3010, e: 2930, med: 2968, note: 'IntCal20 primary ditch digging (med 2968 cal BC).' },
+          { stage: 2, name: 'Circle', s: 2580, e: 2470, med: 2526, note: 'UB-3821 Sarsen Circle (med 2526 cal BC).' },
+          { stage: 3, name: 'Trilithons+E', s: 2540, e: 2260, med: 2397, note: 'Putting OxA-4839 & BM-46 with OxA-4840 drops OxA-4840 to A=70% and overall A to 68.5%.' },
+          { stage: 4, name: 'Bluestones', s: 2295, e: 1945, med: 2130, note: 'Bluestone Circle (OxA-4878 med 2194) & Horseshoe (OxA-4877 med 2069).' },
+          { stage: 5, name: 'Z Holes', s: 1975, e: 1740, med: 1843, note: 'Single antler OxA-4836 (med 1843).' },
+          { stage: 5, name: 'Y Holes', s: 1615, e: 1515, med: 1566, note: 'Youngest Y Hole 30 antler UB-3823 (med 1566).' }
+        ]
+      },
+      {
+        id: 'm2_i20', label: 'Recomputed M2 (Case)', sub: 'IntCal20 Â· Residual TPQs Â· A=92.9%', historical: false, agree: '92.9%',
+        bars: [
+          { stage: 1, name: 'Ditch', s: 3010, e: 2930, med: 2968, note: 'Primary ditch digging (med 2968 cal BC).' },
+          { stage: 2, name: 'Sarsens (TPQ)', s: 2545, e: 2205, med: 2313, note: 'Case (1997): treats UB-3821, OxA-4840, OxA-4837 as residual TPQs! Shifts sarsens ~190 yr younger (med 2380â€“2313) with HIGHER agreement (A=92.9%) than M3!' },
+          { stage: 4, name: 'Bluestones', s: 2235, e: 1935, med: 2110, note: 'OxA-4900 treated as residual TPQ; OxA-4878 med 2168, OxA-4877 med 2052.' },
+          { stage: 5, name: 'Z Holes', s: 1975, e: 1740, med: 1843, note: 'OxA-4836 (med 1843).' },
+          { stage: 5, name: 'Y Holes', s: 1615, e: 1515, med: 1566, note: 'UB-3823 (med 1566).' }
+        ]
+      },
+      {
+        id: 'darvill12', label: 'Darvill et al. (2012)', sub: 'IntCal09 (Published 5-Stage)', historical: true, agree: 'Pub',
+        bars: [
+          { stage: 1, name: 'Stage 1', s: 3100, e: 2755, note: 'Published STO-C85: 3100â€“2920 to 2965â€“2755 cal BC (ditch, bank, Aubrey Holes).' },
+          { stage: 2, name: 'Stage 2', s: 2760, e: 2300, note: 'Published STO-C86: 2760â€“2510 to 2470â€“2300 cal BC (Sarsen Circle, Trilithons, Q/R, Stonehole E).' },
+          { stage: 3, name: 'Stage 3', s: 2405, e: 2100, note: 'Published STO-C87: 2405â€“2225 to 2300â€“2100 cal BC (Avenue, WA 2448, Beaker burial).' },
+          { stage: 4, name: 'Stage 4', s: 2210, e: 1925, note: 'Published STO-C88: 2210â€“2030 to 2160â€“1925 cal BC (Bluestone Circle & Oval).' },
+          { stage: 5, name: 'Stage 5', s: 2010, e: 1450, note: 'Published STO-C89: 2010â€“1745 to 1620â€“1450 cal BC (Z & Y Holes).' }
+        ]
+      },
+      {
+        id: 'pp2020', label: 'Parker Pearson (2020/22)', sub: 'IntCal13 (Table 11.7 / 2.1)', historical: true, agree: 'Pub',
+        bars: [
+          { stage: 1, name: 'Stage 1', s: 3080, e: 2755, note: 'Published STO-C113 / PP2-C14: 3080â€“2950 to 2865â€“2755 cal BC (adds Willis 2016 cremations).' },
+          { stage: 2, name: 'Stage 2', s: 2740, e: 2300, note: 'Published STO-C114: 2740â€“2505 to 2470â€“2300 cal BC.' },
+          { stage: 3, name: 'Stage 3', s: 2400, e: 2100, note: 'Published STO-C115: 2400â€“2220 to 2300â€“2100 cal BC (contradicts book heading c. 2480â€“2280).' },
+          { stage: 4, name: 'Stage 4', s: 2210, e: 1920, note: 'Published STO-C116: 2210â€“2030 to 2155â€“1920 cal BC.' },
+          { stage: 5, name: 'Stage 5', s: 1980, e: 1465, note: 'Published STO-C117: 1980â€“1745 (94%) to 1620â€“1465 cal BC.' }
+        ]
+      },
+      {
+        id: 'm5b_i20', label: 'Recomputed M5b (PP+Willis)', sub: 'IntCal20 Â· A=85.5%', historical: false, agree: '85.5%',
+        bars: [
+          { stage: 1, name: 'St 1 (+Crem)', s: 3016, e: 2835, s95: 3065, e95: 2790, note: 'Start 3065â€“2965 (med 3016) to End 2860â€“2790 (med 2835). Uniform prior compresses plateau cremations onto 2860â€“2810 shoulder.' },
+          { stage: 2, name: 'Stage 2', s: 2570, e: 2414, s95: 2735, e95: 2300, note: 'Start 2735â€“2475 (med 2570) to End 2495â€“2300 (med 2414). Stonehole E OxA-4838 drags end younger.' },
+          { stage: 3, name: 'Stage 3', s: 2330, e: 2260, s95: 2435, e95: 2180, note: 'Start 2435â€“2230 (med 2330) to End 2335â€“2180 (med 2260). Confirms Table 2.1 over p. 108 heading.' },
+          { stage: 4, name: 'Stage 4', s: 2209, e: 2099, s95: 2310, e95: 1905, note: 'Start 2310â€“2135 (med 2209) to End 2205â€“1905 (med 2099). OxA-4900 fails agreement (A=43%).' },
+          { stage: 5, name: 'Stage 5', s: 1895, e: 1521, s95: 2090, e95: 1335, note: 'Start 2090â€“1750 (med 1895) to End 1615â€“1335 (med 1521). Merges Z & Y across 301 yr gap.' }
+        ]
+      },
+      {
+        id: 'm6_i20', label: 'Recomputed M6 (Strict Audit)', sub: 'IntCal20 Â· 6 Stages Â· A=114.3%', historical: false, agree: '114.3%',
+        bars: [
+          { stage: 1, name: 'St 1 Ditch', s: 2995, e: 2936, s95: 3070, e95: 2865, note: '5 Sound Belfast antlers only (Ditch digging 3010â€“2925, med 2969; A=118.7%). Cemetery runs 3003â€“2825.' },
+          { stage: 2, name: 'St 2 Sarsens', s: 2562, e: 2458, s95: 2775, e95: 2335, note: 'Sarsen Circle (UB-3821) + Trilithons (OxA-4840) only (Stonehole E moved to St 3). 68%: 2605â€“2410 cal BC!' },
+          { stage: 3, name: 'St 3 Ave/E', s: 2347, e: 2260, s95: 2470, e95: 2160, note: 'Avenue, Pit WA 2448, Stonehole E (OxA-4838), Beaker burial (OxA-only); OxA-4837 & Q-hole OxA-4901 as TPQs.' },
+          { stage: 4, name: 'St 4 Blue', s: 2161, e: 2053, s95: 2275, e95: 1910, note: 'OxA-4878 & OxA-4877 with OxA-4900 strictly as residual TPQ. Shifts ~50 yr younger and lifts A_overall to 114.3%!' },
+          { stage: 5, name: '5a Z Holes', s: 1927, e: 1780, s95: 2090, e95: 1595, note: 'Split from Y Holes: OxA-4836 med 1843 (1975â€“1740). 301 yr older than Y Hole 30 unless curated.' },
+          { stage: 5, name: '5b Y Holes', s: 1610, e: 1508, s95: 1765, e95: 1295, note: 'Youngest stacked antler UB-3823 (1615â€“1515, med 1566); curated UB-3824 & UB-3822 strictly TPQs.' }
+        ]
+      }
+    ];
+
+    const LANDSCAPE_ROWS = [
+      {
+        site: 'Greater & Lesser Cursus', sub: 'Earlyâ€“Mid Neolithic', color: 'var(--chart-6)',
+        bars: [
+          { name: 'Greater Cursus (SF17)', s: 3530, e: 3375, med: 3434, note: 'Sound antler pick R_Combine (4705.5Â±24 BP): 3620â€“3375 cal BC (med 3434).' },
+          { name: 'Lesser Cursus Ph1â€“2', s: 3530, e: 3335, med: 3375, note: 'Ph 1 OxA-1404 (med 3483) â†’ Ph 2 antler rake (med 3375).' },
+          { name: 'Embayment/Slighting', s: 2865, e: 2500, med: 2673, note: 'Late Neolithic return to Greater (OxA-1403) & Lesser Cursus (OxA-1406).' }
+        ]
+      },
+      {
+        site: 'Stonehenge (Model M6)', sub: '6-Stage Strict Audit', color: 'var(--chart-1)',
+        bars: [
+          { name: 'Ditch (Sound)', s: 3010, e: 2925, med: 2969, note: '5 Sound UB antlers + 3 TAQ: 3010â€“2925 cal BC (med 2969).' },
+          { name: 'Cremations', s: 3003, e: 2825, s95: 3070, e95: 2750, note: 'Uniform cemetery (excl. OxA-17958): 3070â€“2950 to 2860â€“2750 cal BC.' },
+          { name: 'St 2 Sarsens', s: 2562, e: 2458, s95: 2775, e95: 2335, note: 'Sarsen Circle & Trilithons (med 2521 cal BC).' },
+          { name: 'St 3 Avenue/E', s: 2347, e: 2260, s95: 2470, e95: 2160, note: 'Avenue (med 2376â†’2252), WA 2448, Stonehole E, Beaker burial.' },
+          { name: 'St 4 Bluestones', s: 2161, e: 2053, s95: 2275, e95: 1910, note: 'Final Bluestone Circle & Horseshoe (OxA-4900 TPQ).' },
+          { name: '5a Z', s: 1927, e: 1780, s95: 2090, e95: 1595, note: 'Z Holes (OxA-4836 med 1843).' },
+          { name: '5b Y', s: 1610, e: 1508, s95: 1765, e95: 1295, note: 'Y Hole 30 (UB-3823 med 1566).' }
+        ]
+      },
+      {
+        site: 'Cuckoo Stone Pits', sub: '2 dates (1 Sound)', color: 'var(--chart-6)',
+        bars: [
+          { name: 'Pits 135 & 180', s: 2915, e: 2855, med: 2883, note: '99.9% after Stonehenge Ditch; right at peak of Stonehenge cremation cemetery.' }
+        ]
+      },
+      {
+        site: 'Woodhenge (Marshall 2024)', sub: 'Timber â†’ Ditch (A=97.4%)', color: 'var(--chart-3)',
+        bars: [
+          { name: 'Timber Rings Aâ€“C', s: 2666, e: 2615, s95: 2755, e95: 2555, note: '6 oak sapwood posts (unitary med 2615 cal BC): 97.2% older than Stonehenge Sarsen Circle & 96.5% older than Durrington Settlement!' },
+          { name: 'C14 Crem', s: 2575, e: 2470, med: 2529, note: 'Posthole C14 cremation (OxA-19047, med 2529 cal BC) â€” synchronous with Stonehenge Sarsens.' },
+          { name: 'Henge Ditch', s: 2426, e: 2347, s95: 2515, e95: 2210, note: 'Dug ~200 yr after timber circle (ETH-103635 med 2388; 6 ditch antlers T\'=31.8 curated). 90.1% after Durrington Settlement end!' },
+          { name: 'Silt', s: 2290, e: 2135, s95: 2345, e95: 2035, note: 'Primary silting BM-678 (med 2201).' }
+        ]
+      },
+      {
+        site: 'Durrington Walls', sub: 'MoD Posts Â· Village Â· Pit Circle', color: 'var(--chart-2)',
+        bars: [
+          { name: 'MoD Posts', s: 2633, e: 2438, s95: 2705, e95: 2340, note: 'Pre-henge post alignments (Barclay 2018, 9 dates): begins ~2633 cal BC alongside Woodhenge.' },
+          { name: 'Village (SRP)', s: 2507, e: 2480, s95: 2575, e95: 2455, note: '35-date SRP core (bimodal 2575â€“2540 / 2510â€“2475 to 2560â€“2525 / 2490â€“2455, ~25â€“30 yr span). Synchronous with Stonehenge Sarsens (53â€“66%). Note: 31 dates await SRP Vol. 3.' },
+          { name: 'Pit Circle 8A', s: 2455, e: 2205, med: 2322, note: 'Gaffney 2020/25 Pit 8A bone SUERC-92470 (med 2322 cal BC): 99.9% after Durrington Settlement end; 96.8% before Stonehenge St 4.' },
+          { name: 'EBA Skulls', s: 1895, e: 1787, s95: 2135, e95: 1690, note: 'Southern Circle PH79 skulls & ditch hearths (med 1895â†’1787) â€” overlaps Stonehenge Z Holes (med 1843).' }
+        ]
+      },
+      {
+        site: 'Bluestonehenge', sub: 'Dismantling & Ditch (A=109.6%)', color: 'var(--chart-4)',
+        bars: [
+          { name: 'Dismantling & Henge Ditch', s: 2394, e: 2316, s95: 2460, e95: 2210, note: 'SF491 combined antler + Stoneholes A, C, J (SUERC-26460 rejected as erection date, used as TPQ). Synchronous with Stonehenge Avenue (53.6%) & 86.5% before Stage 4 Bluestones!' }
+        ]
+      }
+    ];
+
+    const GAP_TESTS = [
+      { label: 'St 1 Ditch â†’ St 2 Sarsens', med: 410, lo: 327, hi: 491, p0: 100.0, verdict: 'Definite ~410 yr hiatus' },
+      { label: 'St 1 Cremations â†’ St 2 Sarsens', med: 292, lo: 207, hi: 360, p0: 99.9, verdict: 'Definite hiatus (uniform)' },
+      { label: 'St 2 Sarsens â†’ St 3 Ave/WA2448', med: 134, lo: -27, hi: 265, p0: 95.7, verdict: 'Crosses 0 yr at 95%' },
+      { label: 'St 3 â†’ St 4 Final Bluestones', med: 114, lo: -40, hi: 251, p0: 93.7, verdict: 'Crosses 0 yr at 95%' },
+      { label: 'St 4 Bluestones â†’ 5a Z Holes', med: 211, lo: 25, hi: 391, p0: 98.6, verdict: 'Genuine ~210 yr hiatus' },
+      { label: '5a Z Holes â†’ 5b Y Holes', med: 301, lo: 163, hi: 453, p0: 100.0, verdict: 'Definite ~300 yr split' }
+    ];
+
+    const ORDERING_ROWS = [
+      ['Stonehenge Ditch (med 2969)', 'Cuckoo Stone First (med 2889)', 99.9],
+      ['AH32 Cremation (OxA-18036)', 'Stonehenge Ditch Digging', 40.1],
+      ['Burial 007 Combined (adj AH7)', 'Stonehenge Ditch Digging', 52.9],
+      ['Woodhenge Timber Circle (2615)', 'Stonehenge Sarsen Circle (2521)', 97.2],
+      ['Woodhenge Timber Circle (2615)', 'Durrington Settlement Start (2507)', 96.5],
+      ['Durrington Settlement Start', 'Stonehenge Sarsen Circle', 53.2],
+      ['Stonehenge Sarsen Circle', 'Durrington Settlement End', 66.0],
+      ['Stonehenge Trilithon (OxA-4840)', 'Pit WA 2448 (OxA-4839)', 95.3],
+      ['Stonehenge Sarsen Circle', 'Stonehole E (OxA-4838)', 99.5],
+      ['Durrington Settlement End', 'Woodhenge Henge Ditch Start', 90.1],
+      ['Durrington Settlement End', 'Bluestonehenge Dismantling Start', 80.7],
+      ['Durrington Settlement End', 'Durrington Pit Circle 8A (2322)', 99.9],
+      ['Bluestonehenge Dismantling First', 'Stonehenge Avenue Start', 53.6],
+      ['Bluestonehenge Dismantling End', 'Stonehenge St 4 Bluestones Start', 86.5],
+      ['Durrington Pit Circle 8A', 'Stonehenge St 4 Bluestones Start', 96.8],
+      ['Bluestone 40c Antler (OxA-4900)', 'Bluestone 40c Canid (OxA-4878)', 96.0],
+      ['Stonehenge Z Holes (OxA-4836)', 'Stonehenge Y Holes (UB-3823)', 100.0]
+    ];
+
+    let xMaxBC = 3150, xMinBC = 1450;
+    let activeTab = 'models';
+
+    function xScale(bc, left, width) {
+      return left + ((xMaxBC - bc) / (xMaxBC - xMinBC)) * width;
+    }
+    function bcFromX(px, left, width) {
+      return Math.round(xMaxBC - ((px - left) / width) * (xMaxBC - xMinBC));
+    }
+
+    function niceTicks(maxBC, minBC) {
+      const span = maxBC - minBC;
+      const step = span > 1800 ? 200 : span > 900 ? 100 : 50;
+      const ticks = [];
+      let t = Math.floor(maxBC / step) * step;
+      while (t >= minBC) { ticks.push(t); t -= step; }
+      return ticks;
+    }
+
+    function renderModelsChart() {
+      const host = document.getElementById('models-svg-host');
+      const showSpd = document.getElementById('toggle-spd-overlay').checked;
+      const showHist = document.getElementById('toggle-show-published').checked;
+      const rows = MODELS_DATA.filter(m => showHist || !m.historical);
+
+      const W = 940, left = 210, right = 24, plotW = W - left - right;
+      const rowH = 44, topPad = 28, spdH = showSpd ? 78 : 0, botPad = 32;
+      const H = topPad + rows.length * rowH + spdH + botPad;
+      const ticks = niceTicks(xMaxBC, xMinBC);
+
+      let svg = `<svg viewBox="0 0 ${W} ${H}" class="w-full min-w-[700px] h-auto" id="models-svg">`;
+      svg += `<defs><clipPath id="clip-m"><rect x="${left}" y="0" width="${plotW}" height="${H}"/></clipPath></defs>`;
+
+      // Vertical grid + top axis
+      ticks.forEach(t => {
+        const x = xScale(t, left, plotW);
+        svg += `<line x1="${x}" y1="${topPad}" x2="${x}" y2="${H - botPad}" stroke="var(--border)" stroke-dasharray="2,3" />`;
+        svg += `<text x="${x}" y="${topPad - 9}" text-anchor="middle" fill="var(--muted-foreground)">${t}</text>`;
+        svg += `<text x="${x}" y="${H - 10}" text-anchor="middle" fill="var(--muted-foreground)">${t} BC</text>`;
+      });
+
+      // M6 reference guides
+      [2969, 2521, 2347, 2161, 1843, 1566].forEach(m => {
+        if (m <= xMaxBC && m >= xMinBC) {
+          const x = xScale(m, left, plotW);
+          svg += `<line x1="${x}" y1="${topPad}" x2="${x}" y2="${topPad + rows.length * rowH}" stroke="var(--primary)" stroke-opacity="0.22" stroke-dasharray="4,4" />`;
+        }
+      });
+
+      // Model rows
+      rows.forEach((m, idx) => {
+        const y = topPad + idx * rowH;
+        const bg = idx % 2 === 1 ? 'var(--background)' : 'transparent';
+        if (bg !== 'transparent') svg += `<rect x="0" y="${y}" width="${W}" height="${rowH}" fill="${bg}" fill-opacity="0.45" />`;
+        svg += `<text x="6" y="${y + 18}" fill="var(--foreground)" font-weight="${m.id === 'm6_i20' ? '700' : '600'}">${m.label}</text>`;
+        svg += `<text x="6" y="${y + 34}" fill="var(--muted-foreground)">${m.sub}</text>`;
+
+        svg += `<g clip-path="url(#clip-m)">`;
+        m.bars.forEach((b, bi) => {
+          const col = STAGE_COLORS[b.stage] || 'var(--chart-1)';
+          // Outer 95% whisker if available
+          if (b.s95 && b.e95) {
+            const x1w = xScale(b.s95, left, plotW), x2w = xScale(b.e95, left, plotW);
+            svg += `<line x1="${x1w}" y1="${y + 22}" x2="${x2w}" y2="${y + 22}" stroke="${col}" stroke-width="3" stroke-opacity="0.45" />`;
+            svg += `<line x1="${x1w}" y1="${y + 17}" x2="${x1w}" y2="${y + 27}" stroke="${col}" stroke-width="1.5" stroke-opacity="0.6" />`;
+            svg += `<line x1="${x2w}" y1="${y + 17}" x2="${x2w}" y2="${y + 27}" stroke="${col}" stroke-width="1.5" stroke-opacity="0.6" />`;
+          }
+          const x1 = xScale(b.s, left, plotW), x2 = xScale(b.e, left, plotW);
+          const bw = Math.max(4, x2 - x1);
+          svg += `<rect class="bar-hit" data-mid="${m.id}" data-bi="${bi}" x="${x1}" y="${y + 11}" width="${bw}" height="22" rx="4" fill="${col}" fill-opacity="${m.historical ? '0.62' : '0.88'}" />`;
+          if (bw > 44) {
+            svg += `<text x="${x1 + bw / 2}" y="${y + 26}" text-anchor="middle" fill="var(--background)" font-weight="600" style="pointer-events:none">${b.name}</text>`;
+          }
+        });
+        svg += `</g>`;
+      });
+
+      // Unconstrained SPD strip at bottom
+      if (showSpd) {
+        const yTop = topPad + rows.length * rowH + 6;
+        const yBot = yTop + spdH - 12;
+        const maxAll = Math.max(...VIZ.spds.sh_all);
+        svg += `<line x1="${left}" y1="${yTop - 2}" x2="${left + plotW}" y2="${yTop - 2}" stroke="var(--border)" />`;
+        svg += `<text x="6" y="${yTop + 20}" fill="var(--foreground)" font-weight="600">Unconstrained SPD</text>`;
+        svg += `<text x="6" y="${yTop + 36}" fill="var(--muted-foreground)">Dark=Struct Â· Light=All</text>`;
+        svg += `<g clip-path="url(#clip-m)">`;
+        svg += buildAreaPath(VIZ.spds.sh_all, maxAll, left, plotW, yTop + 6, yBot, 'var(--chart-1)', 0.25, true);
+        svg += buildAreaPath(VIZ.spds.sh_struct, maxAll, left, plotW, yTop + 6, yBot, 'var(--chart-2)', 0.72, true);
+        svg += `</g>`;
+      }
+
+      svg += `<line id="models-crosshair" x1="-10" y1="${topPad}" x2="-10" y2="${H - botPad}" stroke="var(--foreground)" stroke-opacity="0.45" stroke-dasharray="3,2" style="pointer-events:none" />`;
+      svg += `</svg>`;
+      host.innerHTML = svg;
+
+      // Wire bar click/hover and crosshair
+      const svgEl = document.getElementById('models-svg');
+      const ch = document.getElementById('models-crosshair');
+      const readout = document.getElementById('models-cursor-readout');
+
+      svgEl.querySelectorAll('.bar-hit').forEach(el => {
+        const show = () => {
+          const m = MODELS_DATA.find(x => x.id === el.dataset.mid);
+          const b = m.bars[+el.dataset.bi];
+          document.getElementById('insp-title').textContent = `${m.label} â€” ${b.name}`;
+          const rStr = b.s95 ? `Medians: ${b.s}â†’${b.e} cal BC (95% outer bounds: ${b.s95}â€“${b.e95} cal BC)` : `${b.s}â€“${b.e} cal BC${b.med ? ` (med ${b.med})` : ''}`;
+          document.getElementById('insp-range').textContent = `${rStr} Â· Model Agreement: ${m.agree}`;
+          document.getElementById('insp-desc').textContent = b.note;
+        };
+        el.addEventListener('mouseenter', show);
+        el.addEventListener('click', show);
+      });
+
+      svgEl.addEventListener('mousemove', e => {
+        const rect = svgEl.getBoundingClientRect();
+        const px = ((e.clientX - rect.left) / rect.width) * W;
+        if (px >= left && px <= left + plotW) {
+          ch.setAttribute('x1', px); ch.setAttribute('x2', px);
+          readout.textContent = `${bcFromX(px, left, plotW)} cal BC`;
+        }
+      });
+      svgEl.addEventListener('mouseleave', () => {
+        ch.setAttribute('x1', -10); ch.setAttribute('x2', -10);
+        readout.textContent = 'Hover timeline to inspect';
+      });
+    }
+
+    function buildAreaPath(arr, maxV, left, plotW, yTop, yBot, color, opacity, filled) {
+      let d = '';
+      let pts = [];
+      for (let i = 0; i < arr.length; i++) {
+        const bc = VIZ.binStart - (i + 0.5) * VIZ.binStep;
+        const x = xScale(bc, left, plotW);
+        const y = yBot - (arr[i] / (maxV || 1)) * (yBot - yTop);
+        pts.push([x, y]);
+      }
+      if (!pts.length) return '';
+      d = `M ${pts[0][0].toFixed(1)} ${yBot.toFixed(1)} ` + pts.map(p => `L ${p[0].toFixed(1)} ${p[1].toFixed(1)}`).join(' ') + ` L ${pts[pts.length - 1][0].toFixed(1)} ${yBot.toFixed(1)} Z`;
+      const strokePath = `M ${pts[0][0].toFixed(1)} ${pts[0][1].toFixed(1)} ` + pts.slice(1).map(p => `L ${p[0].toFixed(1)} ${p[1].toFixed(1)}`).join(' ');
+      return (filled ? `<path d="${d}" fill="${color}" fill-opacity="${opacity}" />` : '') +
+             `<path d="${strokePath}" fill="none" stroke="${color}" stroke-width="1.6" />`;
+    }
+
+    function renderLandscapeChart() {
+      const host = document.getElementById('landscape-svg-host');
+      const showCurves = document.getElementById('toggle-post-curves').checked;
+      const W = 940, left = 210, right = 24, plotW = W - left - right;
+      const rowH = 62, topPad = 28, botPad = 32;
+      const H = topPad + LANDSCAPE_ROWS.length * rowH + botPad;
+      const ticks = niceTicks(xMaxBC, xMinBC);
+
+      let svg = `<svg viewBox="0 0 ${W} ${H}" class="w-full min-w-[700px] h-auto" id="land-svg">`;
+      svg += `<defs><clipPath id="clip-l"><rect x="${left}" y="0" width="${plotW}" height="${H}"/></clipPath></defs>`;
+
+      // Highlight the 3 major landscape horizons
+      const horizons = [
+        { s: 3010, e: 2825, col: 'var(--chart-1)', lbl: 'Horizon I' },
+        { s: 2575, e: 2455, col: 'var(--chart-2)', lbl: 'Sync: Sarsens+Durrington' },
+        { s: 2450, e: 2250, col: 'var(--chart-3)', lbl: 'Chalcolithic Remodel' }
+      ];
+      svg += `<g clip-path="url(#clip-l)">`;
+      horizons.forEach(h => {
+        const x1 = xScale(h.s, left, plotW), x2 = xScale(h.e, left, plotW);
+        svg += `<rect x="${x1}" y="${topPad}" width="${Math.max(2, x2 - x1)}" height="${H - topPad - botPad}" fill="${h.col}" fill-opacity="0.07" />`;
+      });
+      svg += `</g>`;
+
+      ticks.forEach(t => {
+        const x = xScale(t, left, plotW);
+        svg += `<line x1="${x}" y1="${topPad}" x2="${x}" y2="${H - botPad}" stroke="var(--border)" stroke-dasharray="2,3" />`;
+        svg += `<text x="${x}" y="${topPad - 9}" text-anchor="middle" fill="var(--muted-foreground)">${t}</text>`;
+        svg += `<text x="${x}" y="${H - 10}" text-anchor="middle" fill="var(--muted-foreground)">${t} BC</text>`;
+      });
+
+      const curveMap = {
+        'Stonehenge (Model M6)': ['sh_ditch', 'sh_s2_start', 'sh_s3_start', 'sh_s4_start', 'sh_z_hole', 'sh_y_hole'],
+        'Woodhenge (Marshall 2024)': ['wdh_timber', 'wdh_ditch'],
+        'Durrington Walls': ['dur_start', 'dur_end'],
+        'Bluestonehenge': ['bsh_dism']
+      };
+
+      LANDSCAPE_ROWS.forEach((r, idx) => {
+        const y = topPad + idx * rowH;
+        if (idx % 2 === 1) svg += `<rect x="0" y="${y}" width="${W}" height="${rowH}" fill="var(--background)" fill-opacity="0.45" />`;
+        svg += `<text x="6" y="${y + 24}" fill="var(--foreground)" font-weight="600">${r.site}</text>`;
+        svg += `<text x="6" y="${y + 40}" fill="var(--muted-foreground)">${r.sub}</text>`;
+
+        svg += `<g clip-path="url(#clip-l)">`;
+        if (showCurves && curveMap[r.site]) {
+          curveMap[r.site].forEach(k => {
+            const arr = VIZ.keyPosteriors[k];
+            const mx = Math.max(...arr);
+            svg += buildAreaPath(arr, mx, left, plotW, y + 6, y + rowH - 8, r.color, 0.22, true);
+          });
+        }
+        r.bars.forEach(b => {
+          if (b.s95 && b.e95) {
+            const x1w = xScale(b.s95, left, plotW), x2w = xScale(b.e95, left, plotW);
+            svg += `<line x1="${x1w}" y1="${y + 34}" x2="${x2w}" y2="${y + 34}" stroke="${r.color}" stroke-width="2.5" stroke-opacity="0.55" />`;
+          }
+          const x1 = xScale(b.s, left, plotW), x2 = xScale(b.e, left, plotW);
+          const bw = Math.max(5, x2 - x1);
+          svg += `<rect class="bar-hit" x="${x1}" y="${y + 24}" width="${bw}" height="20" rx="4" fill="${r.color}" fill-opacity="0.86"><title>${r.site} â€” ${b.name}: ${b.note}</title></rect>`;
+          if (bw > 48) {
+            svg += `<text x="${x1 + bw / 2}" y="${y + 38}" text-anchor="middle" fill="var(--background)" font-weight="600" style="pointer-events:none">${b.name}</text>`;
+          }
+        });
+        svg += `</g>`;
+      });
+
+      svg += `<line id="land-crosshair" x1="-10" y1="${topPad}" x2="-10" y2="${H - botPad}" stroke="var(--foreground)" stroke-opacity="0.45" stroke-dasharray="3,2" style="pointer-events:none" />`;
+      svg += `</svg>`;
+      host.innerHTML = svg;
+
+      const svgEl = document.getElementById('land-svg');
+      const ch = document.getElementById('land-crosshair');
+      const readout = document.getElementById('land-cursor-readout');
+      svgEl.addEventListener('mousemove', e => {
+        const rect = svgEl.getBoundingClientRect();
+        const px = ((e.clientX - rect.left) / rect.width) * W;
+        if (px >= left && px <= left + plotW) {
+          ch.setAttribute('x1', px); ch.setAttribute('x2', px);
+          readout.textContent = `${bcFromX(px, left, plotW)} cal BC`;
+        }
+      });
+      svgEl.addEventListener('mouseleave', () => {
+        ch.setAttribute('x1', -10); ch.setAttribute('x2', -10);
+        readout.textContent = 'Hover timeline';
+      });
+
+      // Also render Multi-Monument SPD chart
+      const spdHost = document.getElementById('land-spd-svg-host');
+      const sH = 150, sTop = 14, sBot = sH - 28;
+      let sSvg = `<svg viewBox="0 0 ${W} ${sH}" class="w-full min-w-[700px] h-auto">`;
+      sSvg += `<defs><clipPath id="clip-ls"><rect x="${left}" y="0" width="${plotW}" height="${sH}"/></clipPath></defs>`;
+      ticks.forEach(t => {
+        const x = xScale(t, left, plotW);
+        sSvg += `<line x1="${x}" y1="${sTop}" x2="${x}" y2="${sBot}" stroke="var(--border)" stroke-dasharray="2,3" />`;
+        sSvg += `<text x="${x}" y="${sH - 8}" text-anchor="middle" fill="var(--muted-foreground)">${t} BC</text>`;
+      });
+      sSvg += `<text x="6" y="45" fill="var(--foreground)" font-weight="600">Normalized SPD</text>`;
+      sSvg += `<text x="6" y="63" fill="var(--muted-foreground)">Each curve scaled to</text>`;
+      sSvg += `<text x="6" y="79" fill="var(--muted-foreground)">its own peak density</text>`;
+      sSvg += `<g clip-path="url(#clip-ls)">`;
+      const series = [
+        ['sh_all', 'var(--chart-1)', 0.18],
+        ['durrington', 'var(--chart-2)', 0.22],
+        ['woodhenge', 'var(--chart-3)', 0.22],
+        ['bluestonehenge', 'var(--chart-4)', 0.25]
+      ];
+      series.forEach(([k, col, op]) => {
+        const arr = VIZ.spds[k];
+        sSvg += buildAreaPath(arr, Math.max(...arr), left, plotW, sTop, sBot, col, op, true);
+      });
+      sSvg += `</g></svg>`;
+      spdHost.innerHTML = sSvg;
+    }
+
+    function renderGapsAndOrdering() {
+      const host = document.getElementById('gaps-svg-host');
+      const W = 540, left = 195, right = 18, plotW = W - left - right;
+      const rowH = 42, topPad = 24, botPad = 28;
+      const H = topPad + GAP_TESTS.length * rowH + botPad;
+      const minG = -80, maxG = 520;
+      const gx = v => left + ((v - minG) / (maxG - minG)) * plotW;
+
+      let svg = `<svg viewBox="0 0 ${W} ${H}" class="w-full min-w-[420px] h-auto">`;
+      [0, 100, 200, 300, 400, 500].forEach(v => {
+        const x = gx(v);
+        svg += `<line x1="${x}" y1="${topPad}" x2="${x}" y2="${H - botPad}" stroke="${v === 0 ? 'var(--error)' : 'var(--border)'}" stroke-width="${v === 0 ? 1.5 : 1}" stroke-dasharray="${v === 0 ? '4,2' : '2,3'}" />`;
+        svg += `<text x="${x}" y="${H - 8}" text-anchor="middle" fill="${v === 0 ? 'var(--error)' : 'var(--muted-foreground)'}">${v} yr</text>`;
+      });
+
+      GAP_TESTS.forEach((g, idx) => {
+        const y = topPad + idx * rowH;
+        const crosses = g.lo <= 0;
+        const col = crosses ? 'var(--warning)' : 'var(--chart-1)';
+        svg += `<text x="4" y="${y + 18}" fill="var(--foreground)" font-weight="600">${g.label}</text>`;
+        svg += `<text x="4" y="${y + 33}" fill="var(--muted-foreground)">${g.verdict}</text>`;
+        svg += `<line x1="${gx(g.lo)}" y1="${y + 20}" x2="${gx(g.hi)}" y2="${y + 20}" stroke="${col}" stroke-width="4" stroke-linecap="round" stroke-opacity="0.55" />`;
+        svg += `<circle cx="${gx(g.med)}" cy="${y + 20}" r="5.5" fill="${col}" />`;
+        svg += `<text x="${gx(g.hi) + 6}" y="${y + 24}" fill="var(--foreground)" font-family="monospace">${g.med} yr</text>`;
+      });
+      svg += `</svg>`;
+      host.innerHTML = svg;
+
+      const tbody = document.getElementById('ordering-tbody');
+      tbody.innerHTML = ORDERING_ROWS.map(([a, b, p]) => {
+        const tone = p >= 95 ? 'text-[var(--success)] font-bold' : (p >= 40 && p <= 66 ? 'text-[var(--warning)] font-semibold' : 'text-[var(--foreground)]');
+        return `<tr><td class="py-1.5 pr-2">${a}</td><td class="py-1.5 pr-2 text-[var(--muted-foreground)]">${b}</td><td class="py-1.5 text-right font-mono ${tone}">${p.toFixed(1)}%</td></tr>`;
+      }).join('');
+    }
+
+    function renderAll() {
+      renderModelsChart();
+      renderLandscapeChart();
+      renderGapsAndOrdering();
+    }
+
+    // Tab switching
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        activeTab = btn.dataset.tab;
+        document.querySelectorAll('.tab-btn').forEach(b => b.setAttribute('aria-selected', String(b === btn)));
+        document.getElementById('panel-models').classList.toggle('hidden', activeTab !== 'models');
+        document.getElementById('panel-landscape').classList.toggle('hidden', activeTab !== 'landscape');
+        document.getElementById('panel-gaps').classList.toggle('hidden', activeTab !== 'gaps');
+      });
+    });
+
+    // Zoom presets
+    document.querySelectorAll('.preset-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.preset-btn').forEach(b => b.setAttribute('aria-pressed', String(b === btn)));
+        const [hi, lo] = btn.dataset.range.split(',').map(Number);
+        xMaxBC = hi; xMinBC = lo;
+        renderModelsChart();
+        renderLandscapeChart();
+      });
+    });
+
+    document.getElementById('toggle-spd-overlay').addEventListener('change', renderModelsChart);
+    document.getElementById('toggle-show-published').addEventListener('change', renderModelsChart);
+    document.getElementById('toggle-post-curves').addEventListener('change', renderLandscapeChart);
+
+    renderAll();
+  </script>
+  <script>
+    (function(){
+      const saved = localStorage.getItem('sh-theme');
+      if (saved === 'dark') document.documentElement.setAttribute('data-theme','dark');
+      const btn = document.getElementById('theme-toggle');
+      if (btn) {
+        const sync = () => {
+          const dk = document.documentElement.getAttribute('data-theme') === 'dark';
+          btn.textContent = dk ? '☀ Light' : '☾ Dark';
+        };
+        sync();
+        btn.addEventListener('click', () => {
+          const dk = document.documentElement.getAttribute('data-theme') === 'dark';
+          if (dk) { document.documentElement.removeAttribute('data-theme'); localStorage.setItem('sh-theme','light'); }
+          else { document.documentElement.setAttribute('data-theme','dark'); localStorage.setItem('sh-theme','dark'); }
+          sync();
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
+
