@@ -194,7 +194,7 @@ public class StonehengeEngine {
             for (int i = 0; i < nB - 1; i++) if (bArr[i] <= bArr[i + 1] + 0.01) return double.NegativeInfinity;
 
             double lp = 0.0;
-            // Nicholls & Jones (2001) / Bronk Ramsey (2009a) boundary prior:
+            // Nicholls & Jones (2001) / Bronk Ramsey (2009) boundary prior:
             if (nB > 2) lp -= (nB - 2) * Math.Log(bArr[0] - bArr[nB - 1]);
 
             for (int p = 0; p < P; p++) {
