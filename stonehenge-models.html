@@ -40,6 +40,7 @@
         <a href="explorer.html" class="">20-Monument Explorer</a>
         <a href="stonehenge-models.html" class="active">Stonehenge Models &amp; SPDs</a>
         <a href="index.html#open-data">Open Data &amp; Code</a>
+        <a href="index.html#glossary">Glossary</a>
         <button type="button" id="theme-toggle" class="theme-btn">Dark</button>
       </div>
     </div>
@@ -49,7 +50,7 @@
     <!-- Header -->
     <header class="flex flex-col md:flex-row md:items-end justify-between gap-3 pb-3 border-b border-[var(--border)]">
       <div class="space-y-1">
-        <p class="text-xs uppercase tracking-wider text-[var(--muted-foreground)] font-semibold">IntCal20 Bayesian MCMC Recomputation &middot; chronology.sarsen.org v4.3</p>
+        <p class="text-xs uppercase tracking-wider text-[var(--muted-foreground)] font-semibold"><abbr title="IntCal20 is the 2020 calibration curve for the Northern Hemisphere, used to convert radiocarbon measurements into calendar dates. IntCal09 is the earlier 2009 curve used for comparison." class="term">IntCal20</abbr> Bayesian <abbr title="Markov chain Monte Carlo: a computer method that repeatedly tries dates consistent with the measurements and the assumed order of events, to work out the most likely dates." class="term">MCMC</abbr> Recomputation &middot; chronology.sarsen.org v4.3</p>
         <h1 class="text-xl font-bold tracking-tight">Stonehenge Stages &amp; Landscape Synchronization</h1>
       </div>
       <div class="flex flex-wrap items-center gap-2 text-xs">
@@ -89,12 +90,12 @@
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
           <div>
             <h2 class="text-sm font-semibold">Published Researcher Models vs. IntCal20 Recomputations</h2>
-            <p class="text-xs text-[var(--muted-foreground)]">Hover any bar or move across the chart for exact cal BC ranges and caveats. Dashed vertical guides mark our Preferred Option B1 / Audited stage medians (A=117.0%). Standalone unscreened Cleal M1 (68.5%) and Case M2 (92.9%) are shown alongside audited Option B1 (117.0%) and Option B2 (115.8%).</p>
+            <p class="text-xs text-[var(--muted-foreground)]">Hover any bar or move across the chart for exact <abbr title="Calibrated years Before Christ: a radiocarbon date converted into a calendar date. BC alone is also used here for calendar years." class="term">cal BC</abbr> ranges and caveats. Dashed vertical guides mark our Preferred Option <abbr title="Preferred working model: the sarsen monument came first (Stage 2); stones removed from Bluestonehenge were then placed in the Q and R Holes as the Avenue was made (Stage 3a), followed by removal of some Q-Hole stones (Stage 3b) and the final bluestones (Stage 4). Other options fit the dates almost as well." class="term">B1</abbr> / Audited stage medians (<abbr title="Agreement index: how well the radiocarbon dates fit the model. A_overall is the combined value for a whole model. Values below 60% signal a poor fit; values above 100% are possible." class="term">A</abbr>=117.0%). Standalone unscreened <abbr title="The Cleal (1995) / Bayliss (1997) version of Model 1. “Standalone unscreened” means it is run before unreliable dates are removed." class="term">Cleal M1</abbr> (68.5%) and <abbr title="Case (1997), Model 2: the two main sarsen antler dates are treated as older material, so the sarsen monument is dated later." class="term">Case M2</abbr> (92.9%) are shown alongside audited Option B1 (117.0%) and Option <abbr title="Option based on Case (1997), Model 2: the two main sarsen antlers are treated as older material, and the sarsens, Q and R Holes, Avenue and dismantling of Bluestonehenge all fall in one later phase." class="term">B2</abbr> (115.8%).</p>
           </div>
           <div class="flex flex-wrap items-center gap-3 text-xs">
             <label class="flex items-center gap-1.5 cursor-pointer">
               <input id="toggle-spd-overlay" type="checkbox" checked class="accent-[var(--primary)]" />
-              <span>Show Unconstrained SPD</span>
+              <span>Show Unconstrained <abbr title="Summed probability distribution: a single curve made by adding together many calibrated radiocarbon dates, showing when dated activity at a site or area is concentrated. It does not itself use the order in which features were built." class="term">SPD</abbr></span>
             </label>
             <label class="flex items-center gap-1.5 cursor-pointer">
               <input id="toggle-show-published" type="checkbox" checked class="accent-[var(--primary)]" />
@@ -109,7 +110,7 @@
           <span class="flex items-center gap-1.5"><span class="inline-block w-3 h-3 rounded-sm" style="background:var(--chart-2)"></span>Stage 2 / Sarsen Circle &amp; Trilithons</span>
           <span class="flex items-center gap-1.5"><span class="inline-block w-3 h-3 rounded-sm" style="background:var(--chart-3)"></span>Stage 3 / Avenue, WA 2448, E</span>
           <span class="flex items-center gap-1.5"><span class="inline-block w-3 h-3 rounded-sm" style="background:var(--chart-4)"></span>Stage 4 / Final Bluestones</span>
-          <span class="flex items-center gap-1.5"><span class="inline-block w-3 h-3 rounded-sm" style="background:var(--chart-5)"></span>Stage 5 / Z &amp; Y Holes</span>
+          <span class="flex items-center gap-1.5"><span class="inline-block w-3 h-3 rounded-sm" style="background:var(--chart-5)"></span>Stage 5 / <abbr title="Two rings of holes dug in Stonehenge’s final stage: the Z Holes (Stage 5a) and the Y Holes (Stage 5b)." class="term">Z &amp; Y Holes</abbr></span>
           <span class="ml-auto font-mono text-[var(--muted-foreground)]" id="models-cursor-readout">Hover timeline to inspect</span>
         </div>
 
@@ -120,12 +121,12 @@
       <div id="models-inspector" class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">
         <div class="space-y-1">
           <div class="text-[var(--muted-foreground)] uppercase tracking-wider font-semibold">Selected Phase / Model</div>
-          <div id="insp-title" class="text-sm font-bold">Preferred Option B1 (Q/R in St 3a w/ BSH, IntCal20)</div>
-          <div id="insp-range" class="font-mono text-[var(--primary)] font-semibold">A_overall = 117.0% &middot; Complete stratigraphic sequence (Z &amp; Y split)</div>
+          <div id="insp-title" class="text-sm font-bold">Preferred Option B1 (Q/R in St 3a w/ <abbr title="Bluestonehenge: a former stone circle at West Amesbury, near Stonehenge, whose stones were removed in prehistory." class="term">BSH</abbr>, IntCal20)</div>
+          <div id="insp-range" class="font-mono text-[var(--primary)] font-semibold"><abbr title="Overall agreement index (A_overall): how well all the radiocarbon dates fit the model. A value below 60% signals a poor fit; values above 100% are possible." class="term">A_overall</abbr> = 117.0% &middot; Complete stratigraphic sequence (Z &amp; Y split)</div>
         </div>
         <div class="md:col-span-2 space-y-1">
           <div class="text-[var(--muted-foreground)] uppercase tracking-wider font-semibold">Archaeological &amp; Statistical Note</div>
-          <p id="insp-desc" class="leading-relaxed text-[var(--foreground)]">Click or hover any stage bar above to inspect exact 95% HPD boundaries, Agreement Index, key radiocarbon samples, and how chronology.sarsen.org caveats affect the phase.</p>
+          <p id="insp-desc" class="leading-relaxed text-[var(--foreground)]">Click or hover any stage bar above to inspect exact 95% <abbr title="Highest posterior density: the range containing the most probable dates for an event. A 95% HPD range holds about 95% of the probability (calculated here as 95.4%) and is sometimes split into separate parts." class="term">HPD</abbr> boundaries, Agreement Index, key radiocarbon samples, and how chronology.sarsen.org caveats affect the phase.</p>
         </div>
       </div>
     </section>
@@ -219,24 +220,24 @@
         <h2 class="text-sm font-semibold">Critical Sensitivity Audit (chronology.sarsen.org Caveats)</h2>
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
           <div class="p-3 rounded-lg bg-[var(--background)] border border-[var(--border)] space-y-1">
-            <div class="font-semibold">Aubrey Holes vs. Ditch</div>
+            <div class="font-semibold"><abbr title="Early pits at Stonehenge, several of which contain cremated human remains. Their date is compared here with the digging of the main enclosure ditch." class="term">Aubrey Holes</abbr> vs. Ditch</div>
             <div class="font-mono text-[var(--warning)]">98%/86% &rarr; 53%/40%</div>
-            <p class="text-[var(--muted-foreground)]">Adding OxA-27086 + IntCal20 eliminates evidence that AH32 or Burial 007 pre-dated the main ditch. A &minus;40 BP pyre-wood offset pulls cremation start to med 2955 BC.</p>
+            <p class="text-[var(--muted-foreground)]">Adding <abbr title="Radiocarbon laboratory code of the Oxford Radiocarbon Accelerator Unit, as in OxA-4839." class="term">OxA</abbr>-27086 + IntCal20 eliminates evidence that AH32 or Burial 007 pre-dated the main ditch. A &minus;40 <abbr title="Before Present: radiocarbon years counted back from AD 1950. It usually refers to the laboratory measurement before it is converted to a calendar date." class="term">BP</abbr> pyre-wood offset pulls cremation start to med 2955 BC.</p>
           </div>
           <div class="p-3 rounded-lg bg-[var(--background)] border border-[var(--border)] space-y-1">
-            <div class="font-semibold">Sarsen Residuality (M2 vs M3)</div>
+            <div class="font-semibold">Sarsen Residuality (<abbr title="Model 2: based on Case (1997) and Marshall et al. (2012), Model 2. It treats the two main sarsen antler dates (UB-3821 and OxA-4840) as older material, giving only a limit on how early the sarsens could have been built, so the sarsens are dated later." class="term">M2</abbr> vs <abbr title="Model 3: based on Marshall et al. (2012), Model 3, and Parker Pearson et al. (2020). It treats Pit WA 2448 as later than the Sarsen Trilithons, so the trilithons are dated earlier, close to the Sarsen Circle." class="term">M3</abbr>)</div>
             <div class="font-mono text-[var(--primary)]">B2: 115.8% vs B1: 117.0%</div>
-            <p class="text-[var(--muted-foreground)]">In standalone unscreened runs, Case M2 (A=92.9%) beats M3 (86.9%); in the audited Q/R-complete sequence, Option B1 (117.0%) and Case Option B2 (115.8%) are virtually tied.</p>
+            <p class="text-[var(--muted-foreground)]">In standalone unscreened runs, Case M2 (A=92.9%) beats M3 (86.9%); in the audited <abbr title="The bluestone double circle at Stonehenge. Some of the Q Holes were later deliberately slighted, or taken out of use." class="term">Q/R</abbr>-complete sequence, Option B1 (117.0%) and Case Option B2 (115.8%) are virtually tied.</p>
           </div>
           <div class="p-3 rounded-lg bg-[var(--background)] border border-[var(--border)] space-y-1">
             <div class="font-semibold">Bluestonehenge Erection</div>
-            <div class="font-mono text-[var(--error)]">SUERC-26460 Rejected</div>
-            <p class="text-[var(--muted-foreground)]">Pig bone SUERC-26460 (4040&plusmn;35) is a TPQ for stone removal, not erection. Only dismantling / henge ditch is dated (2460–2210 cal BC, A=109.6%).</p>
+            <div class="font-mono text-[var(--error)]"><abbr title="Radiocarbon laboratory code of the Scottish Universities Environmental Research Centre, as in SUERC-26460." class="term">SUERC</abbr>-26460 Rejected</div>
+            <p class="text-[var(--muted-foreground)]">Pig bone SUERC-26460 (4040&plusmn;35) is a <abbr title="Terminus post quem: a sample showing that an event happened after it, or no earlier than that sample. Older bone, antler or charcoal washed or redeposited into a feature can provide this limit." class="term">TPQ</abbr> for stone removal, not erection. Only dismantling / henge ditch is dated (2460–2210 cal BC, A=109.6%).</p>
           </div>
           <div class="p-3 rounded-lg bg-[var(--background)] border border-[var(--border)] space-y-1">
             <div class="font-semibold">Z vs. Y Holes Paradox</div>
             <div class="font-mono text-[var(--chart-5)]">301 yr Gap (100%)</div>
-            <p class="text-[var(--muted-foreground)]">Z Hole (OxA-4836, med 1843) and Y Hole 30 (UB-3823, med 1566) are 301 yr apart—twice the Stage 2&rarr;3 gap—unless OxA-4836 was curated like Y Hole's antlers (T'=24.1).</p>
+            <p class="text-[var(--muted-foreground)]">Z Hole (OxA-4836, med 1843) and Y Hole 30 (<abbr title="Radiocarbon laboratory code for measurements made at Belfast, as in UB-3787." class="term">UB</abbr>-3823, med 1566) are 301 yr apart—twice the Stage 2&rarr;3 gap—unless OxA-4836 was curated like Y Hole's antlers (<abbr title="A statistic used when comparing radiocarbon dates to see whether they can be treated as the same age and combined; larger values indicate greater disagreement." class="term">T'</abbr>=24.1).</p>
           </div>
         </div>
       </div>
@@ -768,6 +769,116 @@
           sync();
         });
       }
+    })();
+  </script>
+  <script>
+    (function () {
+      const terms = document.querySelectorAll('abbr.term[title]');
+      if (!terms.length) return;
+      const tip = document.createElement('div');
+      tip.id = 'term-tooltip';
+      tip.setAttribute('role', 'tooltip');
+      tip.hidden = true;
+      document.body.appendChild(tip);
+      let current = null;
+      let currentY = 0;
+      function hide() {
+        if (current) {
+          current.setAttribute('title', current.getAttribute('data-definition'));
+          current.removeAttribute('aria-describedby');
+        }
+        current = null;
+        tip.hidden = true;
+      }
+      function show(el) {
+        if (current === el) return;
+        hide();
+        current = el;
+        currentY = window.scrollY;
+        el.setAttribute('data-definition', el.getAttribute('title'));
+        tip.textContent = el.getAttribute('title');
+        // Prevent the browser showing a second, native tooltip at the same time.
+        el.removeAttribute('title');
+        el.setAttribute('aria-describedby', 'term-tooltip');
+        tip.hidden = false;
+        const r = el.getClientRects()[0] || el.getBoundingClientRect();
+        const w = tip.offsetWidth, h = tip.offsetHeight;
+        let left = Math.max(8, Math.min(r.left, window.innerWidth - w - 8));
+        let top = r.bottom + 6;
+        if (top + h > window.innerHeight - 8) top = Math.max(8, r.top - h - 6);
+        tip.style.left = left + 'px';
+        tip.style.top = top + 'px';
+      }
+      function bind(el) {
+        if (!el.closest('a, button, summary')) el.setAttribute('tabindex', '0');
+        el.addEventListener('mouseenter', () => show(el));
+        el.addEventListener('mouseleave', () => { if (document.activeElement !== el) hide(); });
+        el.addEventListener('focus', () => show(el));
+        el.addEventListener('blur', hide);
+        el.addEventListener('click', e => {
+          // Reading an explanation must not toggle a neighbouring chart control.
+          if (el.closest('label')) e.preventDefault();
+          show(el);
+        });
+      }
+      terms.forEach(bind);
+
+      // Keep explanations in the inspector panels when selecting a chart bar replaces their text.
+      const hosts = new Map();
+      terms.forEach(el => {
+        const host = el.closest('#insp-title, #insp-range, #insp-note, #insp-desc');
+        if (!host) return;
+        if (!hosts.has(host)) hosts.set(host, []);
+        hosts.get(host).push({ text: el.textContent.replace(/\s+/g, ' '), definition: el.getAttribute('title') });
+      });
+      hosts.forEach((saved, host) => {
+        new MutationObserver(() => {
+          if (host.querySelector('abbr.term')) return;
+          saved.forEach(item => {
+            const walker = document.createTreeWalker(host, NodeFilter.SHOW_TEXT);
+            let node;
+            while ((node = walker.nextNode())) {
+              if (node.parentElement.closest('abbr')) continue;
+              const token = new RegExp('(^|[^A-Za-z0-9_])(' + Array.from(item.text, ch => /[A-Za-z0-9 ]/.test(ch) ? ch : String.fromCharCode(92) + ch).join('') + ')(?![A-Za-z0-9_])');
+              const m = token.exec(node.nodeValue);
+              if (!m) continue;
+              const target = node.splitText(m.index + m[1].length);
+              target.splitText(item.text.length);
+              const fresh = document.createElement('abbr');
+              fresh.className = 'term';
+              fresh.setAttribute('title', item.definition);
+              target.parentNode.insertBefore(fresh, target);
+              fresh.appendChild(target);
+              bind(fresh);
+              break;
+            }
+          });
+        }).observe(host, { childList: true });
+      });
+      document.addEventListener('click', e => { if (!e.target.closest('abbr.term')) hide(); });
+      document.addEventListener('keydown', e => { if (e.key === 'Escape') hide(); });
+      function goToGlossary() {
+        const g = document.getElementById('glossary');
+        if (g && location.hash === '#glossary') g.scrollIntoView({ block: 'start', behavior: 'instant' });
+      }
+      if (document.getElementById('glossary')) {
+        goToGlossary();
+        window.addEventListener('load', goToGlossary);
+        window.addEventListener('hashchange', goToGlossary);
+      }
+      document.querySelectorAll('nav.site-nav a[href="index.html#glossary"]').forEach(link => {
+        link.addEventListener('click', e => {
+          const g = document.getElementById('glossary');
+          if (!g || e.button !== 0 || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+          e.preventDefault();
+          if (location.hash !== '#glossary') history.pushState(null, '', '#glossary');
+          g.scrollIntoView({ block: 'start', behavior: 'instant' });
+        });
+      });
+      window.addEventListener('scroll', () => {
+        if (current && Math.abs(window.scrollY - currentY) > 4) hide();
+      }, { passive: true });
+      window.addEventListener('resize', hide);
     })();
   </script>
 </body>

@@ -284,3 +284,33 @@ svg text { font-size: 12px; user-select: none; }
   .overflow-x-auto { overflow: visible !important; }
   svg { max-width: 100% !important; min-width: 0 !important; }
 }
+
+
+/* Glossary term explanations */
+abbr.term {
+  text-decoration: underline dotted;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.18em;
+  cursor: help;
+}
+abbr.term:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; border-radius: 2px; }
+#term-tooltip {
+  position: fixed;
+  z-index: 200;
+  max-width: min(20rem, calc(100vw - 16px));
+  padding: 0.5rem 0.7rem;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--surface, var(--card));
+  color: var(--ink, var(--foreground));
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
+  font: 400 13px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+  text-align: left;
+  text-transform: none;
+  letter-spacing: normal;
+  white-space: normal;
+  overflow-wrap: break-word;
+  pointer-events: none;
+}
+#term-tooltip[hidden] { display: none !important; }
+@media print { #term-tooltip { display: none !important; } }

@@ -372,6 +372,64 @@
       article { border: none; box-shadow: none; padding: 0; }
       figure { break-inside: avoid; }
     }
+
+    /* Glossary term explanations */
+    abbr.term {
+      text-decoration: underline dotted;
+      text-decoration-thickness: 1px;
+      text-underline-offset: 0.18em;
+      cursor: help;
+    }
+    abbr.term:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; border-radius: 2px; }
+    #term-tooltip {
+      position: fixed;
+      z-index: 200;
+      max-width: min(20rem, calc(100vw - 16px));
+      padding: 0.5rem 0.7rem;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--surface, var(--card));
+      color: var(--ink, var(--foreground));
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
+      font: 400 13px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      text-align: left;
+      text-transform: none;
+      letter-spacing: normal;
+      white-space: normal;
+      overflow-wrap: break-word;
+      pointer-events: none;
+    }
+    #term-tooltip[hidden] { display: none !important; }
+    @media print { #term-tooltip { display: none !important; } }
+
+    #glossary { scroll-margin-top: 1rem; }
+    #glossary .glossary-intro { color: var(--muted); font-size: 13.5px; }
+    #glossary .glossary-groups { columns: 2; column-gap: 1rem; }
+    #glossary .glossary-group {
+      break-inside: avoid;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--surface-alt);
+      padding: 0.75rem 0.9rem;
+      margin: 0 0 1rem;
+      min-width: 0;
+    }
+    #glossary .glossary-group:first-child { break-inside: auto; }
+    #glossary h3 { margin: 0 0 0.55rem; font-size: 1rem; line-height: 1.3; color: var(--primary); }
+    #glossary dl { margin: 0; font-size: 13px; line-height: 1.45; }
+    #glossary dl > div { padding: 0.25rem 0; border-top: 1px solid var(--border); break-inside: avoid; overflow-wrap: anywhere; }
+    #glossary dl > div:first-child { border-top: 0; }
+    #glossary dt { display: inline; font-weight: 700; color: var(--ink); }
+    #glossary dt::after { content: ' — '; font-weight: 400; }
+    #glossary dd { display: inline; margin: 0; color: var(--ink); }
+    @media (max-width: 700px) {
+      #glossary { scroll-margin-top: 0.75rem; }
+      #glossary .glossary-groups { columns: 1; }
+    }
+    @media print {
+      #glossary .glossary-groups { columns: 1; }
+      #glossary dt, #glossary dd { color: #111; }
+    }
   </style>
 </head>
 <body>
@@ -384,6 +442,7 @@
         <a href="explorer.html">20-Monument Explorer</a>
         <a href="stonehenge-models.html">Stonehenge Models &amp; SPDs</a>
         <a href="#open-data">Open Data &amp; Code</a>
+        <a href="index.html#glossary">Glossary</a>
         <button type="button" id="theme-toggle" class="theme-btn">Dark</button>
       </div>
     </div>
@@ -391,19 +450,19 @@
 
   <header class="hero">
     <div class="hero-inner">
-      <div class="kicker">Condensed Web Edition &middot; Audited IntCal20 Bayesian Synthesis &middot; chronology.sarsen.org v4.3</div>
+      <div class="kicker">Condensed Web Edition &middot; Audited <abbr title="IntCal20 is the 2020 calibration curve for the Northern Hemisphere, used to convert radiocarbon measurements into calendar dates. IntCal09 is the earlier 2009 curve used for comparison." class="term">IntCal20</abbr> Bayesian Synthesis &middot; chronology.sarsen.org v4.3</div>
       <h1 class="paper-title">The Recomputed Stages of Stonehenge</h1>
-      <p class="paper-sub">An Audited IntCal20 Bayesian Chronology Anchored by the Preseli Bluestones, the Wessex Monumental Landscape, a Zero-Curation Stress Test, and Two-Engine Triangulation (3850–1300 cal BC)</p>
+      <p class="paper-sub">An Audited IntCal20 Bayesian Chronology Anchored by the Preseli Bluestones, the Wessex Monumental Landscape, a Zero-Curation Stress Test, and Two-Engine Triangulation (3850–1300 <abbr title="Calibrated years Before Christ: a radiocarbon date converted into a calendar date. BC alone is also used here for calendar years." class="term">cal BC</abbr>)</p>
       <div class="meta-pills">
         <span class="pill">IntCal20 (Reimer et al. 2020)</span>
         <span class="pill">1,712 Dates &middot; 166 Sites (v4.3)</span>
         <span class="pill">158 Preseli Audited (23 Modelled)</span>
-        <span class="pill">Preferred Option B1 &middot; A = 117.0%</span>
+        <span class="pill">Preferred Option <abbr title="Preferred working model: the sarsen monument came first (Stage 2); stones removed from Bluestonehenge were then placed in the Q and R Holes as the Avenue was made (Stage 3a), followed by removal of some Q-Hole stones (Stage 3b) and the final bluestones (Stage 4). Other options fit the dates almost as well." class="term">B1</abbr> &middot; <abbr title="Agreement index: how well the radiocarbon dates fit the model. A_overall is the combined value for a whole model. Values below 60% signal a poor fit; values above 100% are possible." class="term">A</abbr> = 117.0%</span>
         <span class="pill">2-Engine Benchmarked (Core 1–10 yr)</span>
       </div>
       <div class="hero-actions">
         <a href="explorer.html" class="btn btn-primary">Open 20-Monument Interactive Explorer &rarr;</a>
-        <a href="stonehenge-models.html" class="btn">Stonehenge Models &amp; SPDs</a>
+        <a href="stonehenge-models.html" class="btn">Stonehenge Models &amp; <abbr title="Summed probability distribution: a single curve made by adding together many calibrated radiocarbon dates, showing when dated activity at a site or area is concentrated. It does not itself use the order in which features were built." class="term">SPDs</abbr></a>
         <a href="paper/stonehenge_recomputed_stages_paper.md" class="btn" download>Full Archival Manuscript (.md)</a>
         <button type="button" onclick="window.print()" class="btn">Print / Save PDF</button>
       </div>
@@ -413,7 +472,7 @@
         <div class="stage-card s1">
           <div class="stage-lbl">Stage 1 &middot; Ditch &amp; Cemetery</div>
           <div class="stage-date">3010–2925 BC <span style="font-size:12px;color:var(--muted)">(med 2969)</span></div>
-          <p class="stage-desc">5 Sound UB antlers (A=118.7%). Follows Flagstones (+229 yr) &amp; Carn Goedog peak (+232 yr); CG west ditch closes 3010–2880 BC.</p>
+          <p class="stage-desc">5 Sound <abbr title="Radiocarbon laboratory code for measurements made at Belfast, as in UB-3787." class="term">UB</abbr> antlers (A=118.7%). Follows Flagstones (+229 yr) &amp; Carn Goedog peak (+232 yr); <abbr title="Carn Goedog: a bluestone quarry in the Preseli Hills, west Wales." class="term">CG</abbr> west ditch closes 3010–2880 BC.</p>
         </div>
         <div class="stage-card s2">
           <div class="stage-lbl">Stage 2 &middot; Sarsen Monument</div>
@@ -421,17 +480,17 @@
           <p class="stage-desc">Sarsen Circle &amp; Trilithons rise inside the Wessex mega-henge cascade just before Bell Beaker arrival (med 2434).</p>
         </div>
         <div class="stage-card s3">
-          <div class="stage-lbl">Stage 3a/b &middot; Q/R, Ave &amp; BSH</div>
+          <div class="stage-lbl">Stage 3a/b &middot; <abbr title="The bluestone double circle at Stonehenge. Some of the Q Holes were later deliberately slighted, or taken out of use." class="term">Q/R</abbr>, Ave &amp; <abbr title="Bluestonehenge: a former stone circle at West Amesbury, near Stonehenge, whose stones were removed in prehistory." class="term">BSH</abbr></div>
           <div class="stage-date">2387 &rarr; 2242 BC <span style="font-size:12px;color:var(--muted)">(BSH 2327)</span></div>
-          <p class="stage-desc">Option B1 (A=117.0%): Bluestonehenge dismantled into Q/R via Avenue (2387&rarr;2291), slighted at 2242 (OxA-4901).</p>
+          <p class="stage-desc">Option B1 (A=117.0%): Bluestonehenge dismantled into Q/R via Avenue (2387&rarr;2291), slighted at 2242 (<abbr title="Radiocarbon laboratory code of the Oxford Radiocarbon Accelerator Unit, as in OxA-4839." class="term">OxA</abbr>-4901).</p>
         </div>
         <div class="stage-card s4">
           <div class="stage-lbl">Stage 4 &middot; Final Bluestones</div>
           <div class="stage-date">2181 &rarr; 2054 BC <span style="font-size:12px;color:var(--muted)">(2112 / 2095)</span></div>
-          <p class="stage-desc">Bluestone Circle (2112) &amp; Horseshoe (2095) overlap an EBA Preseli quarry horizon (Carn Menyn &amp; CRF L115, wide 95% CIs).</p>
+          <p class="stage-desc">Bluestone Circle (2112) &amp; Horseshoe (2095) overlap an <abbr title="Early Bronze Age." class="term">EBA</abbr> Preseli quarry horizon (Carn Menyn &amp; <abbr title="Craig Rhos-y-felin: a bluestone quarry in the Preseli Hills, west Wales. CR is another catalogue abbreviation for the same site." class="term">CRF</abbr> L115, wide 95% <abbr title="Credible interval: a range showing the uncertainty in an estimate. A 95% CI contains 95% of the estimated probability, for example for the difference in time between two events." class="term">CIs</abbr>).</p>
         </div>
         <div class="stage-card s5">
-          <div class="stage-lbl">Stage 5a/b &middot; Z &amp; Y Holes</div>
+          <div class="stage-lbl">Stage 5a/b &middot; <abbr title="Two rings of holes dug in Stonehenge’s final stage: the Z Holes (Stage 5a) and the Y Holes (Stage 5b)." class="term">Z &amp; Y Holes</abbr></div>
           <div class="stage-date">1843 BC &amp; 1566 BC</div>
           <p class="stage-desc">Z Holes (+301 yr fresh) stay 79–86% likely older than Y Holes (1615–1515) even at 150–200 yr mean antler curation.</p>
         </div>
@@ -465,13 +524,13 @@
       </div>
 
       <h2 id="abstract">Abstract &amp; Headline Findings</h2>
-      <p>Stonehenge is one of the most intensively radiocarbon-dated prehistoric monuments in Europe, yet published chronologies still diverge on its building stages by <strong>175 to 250 years</strong>, even when drawing on largely identical laboratory measurements. Using the open radiocarbon catalogue <a href="https://chronology.sarsen.org/" target="_blank" rel="noopener">chronology.sarsen.org</a> <strong>Version 4.3</strong> (166 sites, 1,712 determinations, 797 claims, and 4,404 reliability pairings, including 158 catalogued determinations across six Preseli sites in west Wales), we recompute <strong>the five construction stages of Stonehenge on IntCal20</strong> with a collapsed continuous-time Bayesian MCMC engine, place them alongside <strong>20 Preseli and Wessex monuments (3850–1300 cal BC)</strong>, benchmark core events against an <strong>independent Python/Numba MCMC recalculation</strong>, and subject the prevailing assumption of bone and antler <strong>curation</strong> to a quantitative <strong>Zero-Curation (“All Deposited Fresh”) stress test</strong>.</p>
+      <p>Stonehenge is one of the most intensively radiocarbon-dated prehistoric monuments in Europe, yet published chronologies still diverge on its building stages by <strong>175 to 250 years</strong>, even when drawing on largely identical laboratory measurements. Using the open radiocarbon catalogue <a href="https://chronology.sarsen.org/" target="_blank" rel="noopener">chronology.sarsen.org</a> <strong>Version 4.3</strong> (166 sites, 1,712 determinations, 797 claims, and 4,404 reliability pairings, including 158 catalogued determinations across six Preseli sites in west Wales), we recompute <strong>the five construction stages of Stonehenge on IntCal20</strong> with a collapsed continuous-time Bayesian <abbr title="Markov chain Monte Carlo: a computer method that repeatedly tries dates consistent with the measurements and the assumed order of events, to work out the most likely dates." class="term">MCMC</abbr> engine, place them alongside <strong>20 Preseli and Wessex monuments (3850–1300 cal BC)</strong>, benchmark core events against an <strong>independent Python/Numba MCMC recalculation</strong>, and subject the prevailing assumption of bone and antler <strong>curation</strong> to a quantitative <strong>Zero-Curation (“All Deposited Fresh”) stress test</strong>.</p>
 
       <div class="callout">
         <strong class="c-head">Five Main Conclusions</strong>
         <ol style="margin:0;padding-left:1.2rem;">
           <li><strong>Model Structure Dwarfs Curve Drift:</strong> Updating from IntCal09 to IntCal20 shifts most Stonehenge limits by only <strong>5–10 years</strong>, whereas stratigraphic attribution (such as whether Pit <code>WA 2448</code> dates the Trilithons) shifts medians by <strong>~176 years</strong>.</li>
-          <li><strong>Stage 1 (<code>3010–2925 cal BC</code>, med <code>2969</code>) Follows Flagstones &amp; Early Preseli Quarrying:</strong> Placing the Aubrey Holes before the ditch drops agreement below 60% (<code>40–53%</code>). Flagstones leads by <strong>+229 yr (100%)</strong> and Carn Goedog's peak leads by <strong>+232 yr (99.0%)</strong>. At Carn Goedog, short-lived hazel (<code>OxA-35154</code>, calibrated <code>3010–2880 cal BC</code>; 2-phase closing medians <code>2919&rarr;2907</code>) is 96% likely younger than the start of Stonehenge's ditch, while its peak platform overlaps Stonehenge's Welsh-isotope cattle jaw (<code>OxA-4834</code>; <strong>−32 yr</strong>, P=37.4%). All modelled Preseli quarry dates carry v4.3's <code>Usable with a caveat</code> rating rather than <code>Sound</code>.</li>
+          <li><strong>Stage 1 (<code>3010–2925 cal BC</code>, med <code>2969</code>) Follows Flagstones &amp; Early Preseli Quarrying:</strong> Placing the <abbr title="Early pits at Stonehenge, several of which contain cremated human remains. Their date is compared here with the digging of the main enclosure ditch." class="term">Aubrey Holes</abbr> before the ditch drops agreement below 60% (<code>40–53%</code>). Flagstones leads by <strong>+229 yr (100%)</strong> and Carn Goedog's peak leads by <strong>+232 yr (99.0%)</strong>. At Carn Goedog, short-lived hazel (<code>OxA-35154</code>, calibrated <code>3010–2880 cal BC</code>; 2-phase closing medians <code>2919&rarr;2907</code>) is 96% likely younger than the start of Stonehenge's ditch, while its peak platform overlaps Stonehenge's Welsh-isotope cattle jaw (<code>OxA-4834</code>; <strong>−32 yr</strong>, P=37.4%). All modelled Preseli quarry dates carry v4.3's <code>Usable with a caveat</code> rating rather than <code>Sound</code>.</li>
           <li><strong>Option B1 (A = 117.0%) Resolves Bluestonehenge–Stonehenge Timing:</strong> Placing Q &amp; R Holes into <strong>Stage 3a (<code>2387&rarr;2291</code>)</strong> connects <strong>Bluestonehenge dismantling (<code>SF491</code>, med <code>2327</code>)</strong> and the Avenue directly to Q/R erection—followed by <strong>Q-Hole slighting (<code>OxA-4901</code>, <code>2242</code>)</strong> and <strong>Stage 4 Final Bluestones (<code>2112 &amp; 2095</code>)</strong>, explaining why <code>OxA-4900</code> falls below threshold (<code>A = 29–54%</code>) if placed after Q-slighting.</li>
           <li><strong>Stage 4 Overlaps an EBA Preseli Activity Horizon (<code>2200–1940 cal BC</code>):</strong> Version 4.3 records Early Bronze Age dates at <strong>Carn Menyn (<code>2192&rarr;1941</code>, oak)</strong>, <strong>Craig Rhos-y-felin Terrace L115 (<code>2114&rarr;2051</code>)</strong>, and <strong>Carn Goedog (<code>OxA-31681</code>, <code>2130–1895</code>)</strong> whose broad 95% difference intervals overlap Stonehenge Stage 4.</li>
           <li><strong>Zero-Curation Stress Test:</strong> Forcing all bones and antlers to be deposited fresh creates strong statistical tension at Fussell's Lodge (<code>A</code> drops <code>139% &rarr; 49%</code>) and leaves <code>OxA-4900</code> below threshold (<code>A=47%</code>), yet reveals two viable alternatives: a two-phase Stonehenge ditch whose first cut (<code>3239&rarr;3110</code>, <code>A=90.6%</code>) overlaps Flagstones and Carn Goedog, and an open/recut Woodhenge ditch (<code>2602&rarr;2400</code>, span 208 yr, <code>A=99.9%</code>) avoiding dried, brittle 200-yr-old antler picks.</li>
@@ -482,7 +541,7 @@
       <p>Since Richard Atkinson's mid-twentieth-century excavations (Atkinson 1956, 1979), Stonehenge's chronology has been revised repeatedly—from Cleal et al. (1995) and Bayliss et al. (1997), through Case (1997), Bronk Ramsey &amp; Bayliss (2000), Marshall et al. (2012), Darvill et al. (2012), and Willis et al. (2016), to Parker Pearson et al. (2020, 2022a). Four structural drivers produce most of the disagreement: stratigraphic attribution choices on contested contexts like Pit <code>WA 2448</code> and Bluestone Circle 40c (<code>OxA-4900</code>); legacy laboratory errors and Old Land Surface charcoal mixed into ditch phases; unexamined assumptions of curation or residuality; and modelling Stonehenge in isolation from Preseli and Wessex.</p>
 
       <h2 id="sec2">2. The Recomputed Five Stages of Stonehenge (IntCal20)</h2>
-      <p>Comparing published modelling traditions against five bluestone hypotheses (<strong>Options A, B1, B2, C1, C2</strong>) and our <strong>Zero-Curation stress test (Test 2)</strong> yields <strong>Option B1 (A<sub>overall</sub> = 117.0%)</strong> as our preferred stratigraphically complete interpretation—closely followed by Case Option B2 (115.8%) and Parker Pearson Option A (115.4%).</p>
+      <p>Comparing published modelling traditions against five bluestone hypotheses (<strong>Options A, B1, <abbr title="Option based on Case (1997), Model 2: the two main sarsen antlers are treated as older material, and the sarsens, Q and R Holes, Avenue and dismantling of Bluestonehenge all fall in one later phase." class="term">B2</abbr>, <abbr title="Test option in which OxA-4900 directly dates the outer Bluestone Circle at the same time as the dismantling of Bluestonehenge; it leaves out the dating evidence for the removal of stones from the Q Holes." class="term">C1</abbr>, <abbr title="Stress test that requires the removal of stones from the Q Holes to have happened before the final Bluestone Circle was built." class="term">C2</abbr></strong>) and our <strong>Zero-Curation stress test (Test 2)</strong> yields <strong>Option B1 (<abbr title="Overall agreement index (A_overall): how well all the radiocarbon dates fit the model. A value below 60% signals a poor fit; values above 100% are possible." class="term">A<sub>overall</sub></abbr> = 117.0%)</strong> as our preferred stratigraphically complete interpretation—closely followed by Case Option B2 (115.8%) and Parker Pearson <abbr title="Bluestone option following Parker Pearson et al. (2020/22): stones from Bluestonehenge went to a central setting in Stage 3, and the Q and R Holes are left undated in Stage 2." class="term">Option A</abbr> (115.4%).</p>
 
       <figure>
         <img src="charts/fig2_stonehenge_models_bluestones.png" alt="Figure 2: Competing Stonehenge Stage Models and Bluestonehenge Timing Zoom" loading="lazy" />
@@ -495,7 +554,7 @@
             <tr>
               <th>Stonehenge Stage</th>
               <th>Core Elements &amp; Key Dates</th>
-              <th>Audited IntCal20 95% HPD</th>
+              <th>Audited IntCal20 95% <abbr title="Highest posterior density: the range containing the most probable dates for an event. A 95% HPD range holds about 95% of the probability (calculated here as 95.4%) and is sometimes split into separate parts." class="term">HPD</abbr></th>
               <th>Median</th>
               <th>Fit (A)</th>
               <th>Competing Model / Stress-Test Alternative</th>
@@ -504,7 +563,7 @@
           <tbody>
             <tr>
               <td><strong>Stage 1</strong><br>Ditch &amp; Cemetery</td>
-              <td>5 <code>Sound</code> UB antlers + 3 TAQ (4 terminal bones TPQ); 30 cremations incl. <code>OxA-27086</code></td>
+              <td>5 <code>Sound</code> UB antlers + 3 <abbr title="Terminus ante quem: a sample showing that an event had already happened before it. Material deposited in a ditch after it was dug, for example, shows the ditch is earlier." class="term">TAQ</abbr> (4 terminal bones <abbr title="Terminus post quem: a sample showing that an event happened after it, or no earlier than that sample. Older bone, antler or charcoal washed or redeposited into a feature can provide this limit." class="term">TPQ</abbr>); 30 cremations incl. <code>OxA-27086</code></td>
               <td class="mono">Ditch: 3010–2925<br>Crem: 3070–2950 &rarr; 2860–2750 (95% unif.)</td>
               <td class="mono">2969<br>3003&rarr;2825</td>
               <td class="badge-ok">118.7%</td>
@@ -516,7 +575,7 @@
               <td class="mono">2760–2470 &rarr; 2480–2300<br>(Circle 2575–2450)</td>
               <td class="mono">2564&rarr;2387<br>(Circle 2521)</td>
               <td class="badge-ok">117.0%</td>
-              <td><strong>Case M2 / Opt B2 (A=115.8%):</strong> Residual sarsen antlers fuse Sarsens+Q/R+BSH into <code>2347&rarr;2295</code>. <strong>Marshall M1:</strong> Including <code>WA 2448</code> shifts Trilithons to <code>2327</code> (−176 yr).</td>
+              <td><strong><abbr title="Case (1997), Model 2: the two main sarsen antler dates are treated as older material, so the sarsen monument is dated later." class="term">Case M2</abbr> / Opt B2 (A=115.8%):</strong> Residual sarsen antlers fuse Sarsens+Q/R+BSH into <code>2347&rarr;2295</code>. <strong><abbr title="Marshall et al. (2012), Model 1: Pit WA 2448 dates the Sarsen Trilithons." class="term">Marshall M1</abbr>:</strong> Including <code>WA 2448</code> shifts Trilithons to <code>2327</code> (−176 yr).</td>
             </tr>
             <tr>
               <td><strong>Stage 3a</strong><br>Q/R, Ave &amp; BSH</td>
@@ -524,7 +583,7 @@
               <td class="mono">2480–2300 &rarr; 2345–2200</td>
               <td class="mono">2387&rarr;2291<br>(SF491 2327)</td>
               <td class="badge-ok">117.0%</td>
-              <td><strong>Option A (Parker Pearson M3, A=115.4%):</strong> BSH dismantled into a Stage 3 central setting, leaving Q/R undated in Stage 2.</td>
+              <td><strong>Option A (<abbr title="The Model 3 version associated with Parker Pearson et al. (2020), also called Option A: stones from Bluestonehenge were moved to a central setting at Stonehenge in Stage 3." class="term">Parker Pearson M3</abbr>, A=115.4%):</strong> BSH dismantled into a Stage 3 central setting, leaving Q/R undated in Stage 2.</td>
             </tr>
             <tr>
               <td><strong>Stage 3b</strong><br>Q-Hole Slighting</td>
@@ -544,7 +603,7 @@
             </tr>
             <tr>
               <td><strong>Stage 5a &amp; 5b</strong><br>Z &amp; Y Holes</td>
-              <td>Z Hole 29 (<code>OxA-4836</code>); Y Hole 30 youngest antler (<code>UB-3823</code>; <code>3824/3822</code> TPQ, T'=24.1)</td>
+              <td>Z Hole 29 (<code>OxA-4836</code>); Y Hole 30 youngest antler (<code>UB-3823</code>; <code>3824/3822</code> TPQ, <abbr title="A statistic used when comparing radiocarbon dates to see whether they can be treated as the same age and combined; larger values indicate greater disagreement." class="term">T'</abbr>=24.1)</td>
               <td class="mono">Z: 2015–1745 (fresh)<br>Y: 1615–1515 (tail 1295)</td>
               <td class="mono">Z: 1843 (1875)<br>Y: 1566</td>
               <td class="badge-ok">114.3%</td>
@@ -560,7 +619,7 @@
       <p>Dorset's circular ditched cemetery at <strong>Flagstones</strong> provides an earlier chronological precedent: its unitary ditch build (<strong>3330–3120 cal BC, med 3194</strong>) is <strong>+229 years older</strong> than Stonehenge's ditch (95%: +138 to +368 yr, <strong>P = 100.0%</strong>), and its funerary phase closed at <strong>3235–3045 (med 3125)</strong>—<strong>+160 years before</strong> Stonehenge's ditch (<strong>P = 99.6%</strong>).</p>
 
       <h3>3.2 The Preseli Bluestone Bridge (v4.3: 158 Catalogued, 23 Modelled) &amp; Waun Mawn</h3>
-      <p>From the <strong>158 Preseli determinations</strong> catalogued across six Pembrokeshire sites in <code>chronology.sarsen.org</code> v4.3, <strong>23 distinct determinations</strong> directly date the Neolithic quarry/silting and Early Bronze Age stone-working contexts modelled in our MCMC runs (35 radiocarbon dates + 1 OSL summary are tabulated in <code>preseli_bluestones_posteriors.csv</code>). <strong>All modelled Preseli quarry and EBA dates carry v4.3's <code>Usable with a caveat</code> verdict rather than <code>Sound</code></strong> (Figure 6).</p>
+      <p>From the <strong>158 Preseli determinations</strong> catalogued across six Pembrokeshire sites in <code>chronology.sarsen.org</code> v4.3, <strong>23 distinct determinations</strong> directly date the Neolithic quarry/silting and Early Bronze Age stone-working contexts modelled in our MCMC runs (35 radiocarbon dates + 1 <abbr title="Optically stimulated luminescence: a way of dating sediment by measuring when mineral grains were last exposed to sunlight, rather than measuring radiocarbon." class="term">OSL</abbr> summary are tabulated in <code>preseli_bluestones_posteriors.csv</code>). <strong>All modelled Preseli quarry and EBA dates carry v4.3's <code>Usable with a caveat</code> verdict rather than <code>Sound</code></strong> (Figure 6).</p>
 
       <figure>
         <img src="charts/fig6_preseli_to_stonehenge_bridge.png" alt="Figure 6: Two possible bluestone episodes and Waun Mawn's 7,600-year charcoal scatter" loading="lazy" />
@@ -582,10 +641,10 @@
           <tbody>
             <tr>
               <td><strong>Craig Rhos-y-felin Quarry + Silt</strong><br>(CRF-All, 5 dates, A=91.1%)</td>
-              <td><code>OxA-30502</code>, <code>SUERC-46205</code> + hollow-way <code>OxA-35412/35151/35152</code></td>
+              <td><code>OxA-30502</code>, <code><abbr title="Radiocarbon laboratory code of the Scottish Universities Environmental Research Centre, as in SUERC-26460." class="term">SUERC</abbr>-46205</code> + hollow-way <code>OxA-35412/35151/35152</code></td>
               <td class="mono">3520–3420 &rarr; 3105–2915</td>
               <td class="mono">3474 &rarr; 3045</td>
-              <td>First <strong>+464 yr</strong> (+310..+550) vs SH St 1; Last <strong>+41 yr</strong> (−130..+308)</td>
+              <td>First <strong>+464 yr</strong> (+310..+550) vs <abbr title="Stonehenge." class="term">SH</abbr> St 1; Last <strong>+41 yr</strong> (−130..+308)</td>
               <td class="mono">99.9% / 67.4%</td>
             </tr>
             <tr>
@@ -606,15 +665,15 @@
             </tr>
             <tr>
               <td><strong>Waun Mawn Anchors &amp; Pit 45</strong><br>(3 individual oak dates)</td>
-              <td><code>OxA-38433</code> (SH21), <code>OxA-38436</code> (SH37), Pit 45 <code>OxA-39634</code></td>
+              <td><code>OxA-38433</code> (<abbr title="Stonehole 21 / Stonehole 37 at Waun Mawn in west Wales." class="term">SH21</abbr>), <code>OxA-38436</code> (SH37), Pit 45 <code>OxA-39634</code></td>
               <td class="mono">SH21 3497–3346; SH37 3340–3030; Pit 45 3085–2913</td>
               <td class="mono">3456 / 3224 / 2980</td>
               <td>SH37 <strong>+209 yr</strong> (+6..+355) vs SH St 1; Pit 45 <strong>−27 yr</strong> (−172..+96)</td>
               <td class="mono">97.8% / 31.5%</td>
             </tr>
             <tr>
-              <td><strong>Carn Menyn EBA F2 &amp; Dolerite C7</strong><br>(PRE-CM-C02, 5 oak + TPQ, A=94.7%)</td>
-              <td><code>UBA-23208</code>, <code>22342</code>, <code>22344</code>, <code>21357</code>, <code>22343</code> (<code>22345</code> TPQ)</td>
+              <td><strong>Carn Menyn EBA F2 &amp; Dolerite C7</strong><br>(PRE-<abbr title="Carn Menyn: a bluestone quarry in the Preseli Hills, west Wales." class="term">CM</abbr>-C02, 5 oak + TPQ, A=94.7%)</td>
+              <td><code><abbr title="Radiocarbon laboratory code for accelerator measurements made at the 14CHRONO Centre, Belfast, as in UBA-23208." class="term">UBA</abbr>-23208</code>, <code>22342</code>, <code>22344</code>, <code>21357</code>, <code>22343</code> (<code>22345</code> TPQ)</td>
               <td class="mono">2295–2065 &rarr; 2035–1875</td>
               <td class="mono">2192 &rarr; 1941</td>
               <td><strong>+46 yr</strong> (−122..+209) vs Stonehenge St 4</td>
@@ -643,7 +702,7 @@
       <p><strong>Waun Mawn Taphonomy:</strong> Waun Mawn's <strong>31 stonehole radiocarbon dates</strong> span &gt;7,600 years (<code>7595 cal BC – AD 20</code>); v4.3 classifies <strong>27</strong> of the 31 as <code>Not reliable for this claim</code> and <strong>4</strong> as <code>Usable with a caveat</code>. Grouping the two Early Neolithic <code>Usable with a caveat</code> dates (<code>OxA-38432</code> med 3567; <code>OxA-38435</code> med 3575) with older pre-monument charcoal gives 23 older residual fragments, 2 selected Middle Neolithic oaks (<code>OxA-38433</code> erection; <code>OxA-38436</code> removal fill), and 6 Bronze/Iron Age dates (including Iron Age <code>SUERC-82810</code> inside Stonehole 37 erection)—versus v4.3's 21 + 4 + 6 grouping. Along with revised OSL (<code>3520–2940 / 3490–2870 BC</code>; Parker Pearson et al. 2022b), Bevins et al.'s (2022) geochemical critique, and Darvill's (2022) re-appraisal, Waun Mawn remains taphonomically fragile compared to Craig Rhos-y-felin and Carn Goedog.</p>
 
       <h2 id="sec4">4. Stage 2 (2564–2387 cal BC): The Sarsen Monument Inside the Wessex Mega-Henge Cascade</h2>
-      <p>In Marshall et al. (2012), Model 1 included Pit <code>WA 2448</code> (<code>OxA-4839</code>, <code>BM-46</code>) inside the Trilithon phase (<strong>2450–2210, med 2327</strong>), whereas Model 3 treated it as later, moving the Trilithons to <strong>2585–2400 (med 2501–2503)</strong>—nearly simultaneous with the Sarsen Circle (<code>UB-3821</code>, med <strong>2521</strong>; <code>P(Circle &gt; Trilithons) = 61%</code>). That <strong>176-year gap</strong> is purely a question of archaeological attribution, unchanged between IntCal09 and IntCal20.</p>
+      <p>In Marshall et al. (2012), Model 1 included Pit <code>WA 2448</code> (<code>OxA-4839</code>, <code><abbr title="Radiocarbon laboratory code of the British Museum, as in BM-46. Some British Museum measurements from 1980–1984 are known to be unreliable." class="term">BM</abbr>-46</code>) inside the Trilithon phase (<strong>2450–2210, med 2327</strong>), whereas Model 3 treated it as later, moving the Trilithons to <strong>2585–2400 (med 2501–2503)</strong>—nearly simultaneous with the Sarsen Circle (<code>UB-3821</code>, med <strong>2521</strong>; <code>P(Circle &gt; Trilithons) = 61%</code>). That <strong>176-year gap</strong> is purely a question of archaeological attribution, unchanged between IntCal09 and IntCal20.</p>
       <p>Once Old Land Surface TPQs and unreliable BM dates are screened across Wessex, the third-millennium boom unfolds as a <strong>staggered ~100-year cascade</strong> (Figure 3): <strong>Woodhenge Timber Circles</strong> (<code>2615</code>, 97.2% older than Stonehenge Sarsens; Marshall et al. 2024) &amp; MoD Post Alignments (<code>2633</code>) &rarr; <strong>Mount Pleasant Henge</strong> (<code>2574</code>, 89.0% older) &rarr; <strong>Avebury Ditch</strong> (<code>2532–2527</code>, 71.2% older/coeval) &rarr; tight clustering of <strong>Stonehenge Sarsens (<code>2521</code>), Durrington Walls Village (<code>2507&rarr;2480</code>), Marden Henge (<code>2505&rarr;2490</code>), and Hatfield Barrow (<code>2479&rarr;2469</code>, A=145.4%)</strong> &rarr; followed by <strong>Silbury Hill Model B Start (<code>2466</code>, 96.8% after Stonehenge Sarsens, A=143.0%; Marshall et al. 2013)</strong>.</p>
 
       <figure>
@@ -760,7 +819,7 @@
           </thead>
           <tbody>
             <tr><td><strong>Sarsen Circle (<code>UB-3821</code>)</strong></td><td class="mono">2575–2450 (med 2521)</td><td class="mono">2580–2470 (med 2519–2520)</td><td class="badge-ok">1–2 yr match.</td></tr>
-            <tr><td><strong>Sarsen Trilithons (M3 vs M1)</strong></td><td class="mono">M3 2501 vs M1 ~2330</td><td class="mono">M3 2503 vs M1 2327</td><td class="badge-ok">2–3 yr match (176-yr model shift).</td></tr>
+            <tr><td><strong>Sarsen Trilithons (<abbr title="Model 3: based on Marshall et al. (2012), Model 3, and Parker Pearson et al. (2020). It treats Pit WA 2448 as later than the Sarsen Trilithons, so the trilithons are dated earlier, close to the Sarsen Circle." class="term">M3</abbr> vs <abbr title="Model 1: the version based on Cleal (1995), Bayliss (1997) and Marshall et al. (2012), Model 1. It counts Pit WA 2448 as dating the Sarsen Trilithons, making them later. Marshall’s Model 1 also placed the Aubrey Holes before the main ditch. “Standalone unscreened” Cleal M1 uses the dates before unreliable ones are removed." class="term">M1</abbr>)</strong></td><td class="mono">M3 2501 vs M1 ~2330</td><td class="mono">M3 2503 vs M1 2327</td><td class="badge-ok">2–3 yr match (176-yr model shift).</td></tr>
             <tr><td><strong>Stonehole E &middot; Z &middot; Y Holes</strong></td><td class="mono">2446 &middot; 1875 &middot; 1566</td><td class="mono">2448 &middot; 1875 &middot; 1568</td><td class="badge-ok">0–2 yr match.</td></tr>
             <tr><td><strong>Woodhenge Timbers &amp; Ditch</strong></td><td class="mono">2615 (97.2%) &middot; 2388 (90.1%)</td><td class="mono">2624 (99.5%) &middot; 2398 (98.3%)</td><td class="badge-ok">9–10 yr match (curated model).</td></tr>
             <tr><td><strong>Durrington Settlement (35)</strong></td><td class="mono">2575–2540 / 2510–2475</td><td class="mono">2575–2540 / 2510–2470</td><td>Matching bimodal split (start diff 34 yr; end 2 yr).</td></tr>
@@ -775,14 +834,14 @@
         <strong class="c-head">Four Mandatory Data-Provenance &amp; Prior Caveats</strong>
         <ol style="margin:0;padding-left:1.2rem;">
           <li><strong>Durrington Walls <code>p3k14c</code> Context Deficit:</strong> 30 of the 35 settlement dates in the portal derive solely from <code>p3k14c</code> (Bird et al. 2022) without published excavation contexts.</li>
-          <li><strong>Published Table Misprints:</strong> Marshall et al. (2012) prints ditch antler <code>UB-3789</code> as <code>4430&plusmn;18 BP</code> in its text table while modelling <code>4330&plusmn;18 BP</code>; substituting a misprinted <code>OxA-4840</code> shifts Trilithons by ~89 yr (<code>2503 &rarr; 2414</code>).</li>
+          <li><strong>Published Table Misprints:</strong> Marshall et al. (2012) prints ditch antler <code>UB-3789</code> as <code>4430&plusmn;18 <abbr title="Before Present: radiocarbon years counted back from AD 1950. It usually refers to the laboratory measurement before it is converted to a calendar date." class="term">BP</abbr></code> in its text table while modelling <code>4330&plusmn;18 BP</code>; substituting a misprinted <code>OxA-4840</code> shifts Trilithons by ~89 yr (<code>2503 &rarr; 2414</code>).</li>
           <li><strong>Last Stonehenge Cremation Burial Is Prior-Sensitive:</strong> Uniform closing gives <code>2860–2750</code> (95%, our model) or <code>2845–2705</code> (69%, independent run), whereas Willis et al.'s (2016) trapezoid prior shifts closing to <code>2570–2345</code> (92%, med <code>2500</code>).</li>
           <li><strong>Stage Order Is a Prior:</strong> Dropping inter-stage ordering widens Stage 2–4 outer limits by 60–150 yr while leaving individual monument medians largely stable.</li>
         </ol>
       </div>
 
       <h2 id="open-data">10. Research Agenda &amp; Companion Open Data Package</h2>
-      <p>Three focused tests would address the remaining uncertainties: (1) compound-specific AMS &amp; dendro-wiggle-matching at <strong>West Kennet Palisades</strong>; (2) micro-wear and diagenetic screening on stacked antler piles from <strong>Woodhenge Layer 8</strong> and <strong>Stonehenge Y Hole 30</strong>; and (3) non-charcoal dating of Preseli ceremonial contexts alongside closer scrutiny of the EBA quarry horizon (<code>2200–1940 cal BC</code>).</p>
+      <p>Three focused tests would address the remaining uncertainties: (1) compound-specific <abbr title="Accelerator mass spectrometry: a radiocarbon dating method that counts carbon atoms directly and can date very small samples." class="term">AMS</abbr> &amp; dendro-wiggle-matching at <strong>West Kennet Palisades</strong>; (2) micro-wear and diagenetic screening on stacked antler piles from <strong>Woodhenge Layer 8</strong> and <strong>Stonehenge Y Hole 30</strong>; and (3) non-charcoal dating of Preseli ceremonial contexts alongside closer scrutiny of the EBA quarry horizon (<code>2200–1940 cal BC</code>).</p>
 
       <h3>Interactive Explorers &amp; Full Archival Manuscript</h3>
       <div class="data-grid">
@@ -831,6 +890,84 @@
           <div><a href="logs/model_results.txt" download>models</a> &middot; <a href="logs/landscape_results.txt" download>landscape</a> &middot; <a href="logs/bluestone_options_results.txt" download>bluestone</a> &middot; <a href="logs/wessex_part1_results.txt" download>wessex1</a> &middot; <a href="logs/wessex_part2_results.txt" download>wessex2</a> &middot; <a href="logs/wessex_clean_results.txt" download>wessex_clean</a> &middot; <a href="logs/all_fresh_results.txt" download>all_fresh</a> &middot; <a href="logs/preseli_v43_results.txt" download>preseli_v43</a></div>
         </div>
       </div>
+
+      <section id="glossary" aria-labelledby="glossary-heading">
+        <h2 id="glossary-heading">Glossary</h2>
+        <p class="glossary-intro">Explanations of the abbreviations and terms used on this site. Words with a dotted underline also show an explanation when you hover over, focus on or tap them.</p>
+        <div class="glossary-groups">
+          <div class="glossary-group">
+            <h3>Dating &amp; statistics</h3>
+            <dl>
+              <div><dt>SPD / SPDs</dt><dd>Summed probability distribution: a single curve made by adding together many calibrated radiocarbon dates, showing when dated activity at a site or area is concentrated. It does not itself use the order in which features were built.</dd></div>
+              <div><dt>MCMC</dt><dd>Markov chain Monte Carlo: a computer method that repeatedly tries dates consistent with the measurements and the assumed order of events, to work out the most likely dates.</dd></div>
+              <div><dt>HPD</dt><dd>Highest posterior density: the range containing the most probable dates for an event. A 95% HPD range holds about 95% of the probability (calculated here as 95.4%) and is sometimes split into separate parts.</dd></div>
+              <div><dt>CI</dt><dd>Credible interval: a range showing the uncertainty in an estimate. A 95% CI contains 95% of the estimated probability, for example for the difference in time between two events.</dd></div>
+              <div><dt>TPQ</dt><dd>Terminus post quem: a sample showing that an event happened after it, or no earlier than that sample. Older bone, antler or charcoal washed or redeposited into a feature can provide this limit.</dd></div>
+              <div><dt>TAQ</dt><dd>Terminus ante quem: a sample showing that an event had already happened before it. Material deposited in a ditch after it was dug, for example, shows the ditch is earlier.</dd></div>
+              <div><dt>A / A<sub>overall</sub></dt><dd>Agreement index: how well the radiocarbon dates fit the model. A<sub>overall</sub> is the combined value for a whole model. Values below 60% signal a poor fit; values above 100% are possible.</dd></div>
+              <div><dt>IntCal20 / IntCal09</dt><dd>IntCal20 is the 2020 calibration curve for the Northern Hemisphere, used to convert radiocarbon measurements into calendar dates. IntCal09 is the earlier 2009 curve used for comparison.</dd></div>
+              <div><dt>cal BC</dt><dd>Calibrated years Before Christ: a radiocarbon date converted into a calendar date. BC alone is also used here for calendar years.</dd></div>
+              <div><dt>BP</dt><dd>Before Present: radiocarbon years counted back from AD 1950. It usually refers to the laboratory measurement before it is converted to a calendar date.</dd></div>
+              <div><dt>OSL</dt><dd>Optically stimulated luminescence: a way of dating sediment by measuring when mineral grains were last exposed to sunlight, rather than measuring radiocarbon.</dd></div>
+              <div><dt>AMS</dt><dd>Accelerator mass spectrometry: a radiocarbon dating method that counts carbon atoms directly and can date very small samples.</dd></div>
+              <div><dt>OLS</dt><dd>Old Land Surface: the ground that existed before a monument was built. Charcoal from it, if later washed into a ditch, may be older than the monument.</dd></div>
+              <div><dt>T′</dt><dd>A statistic used when comparing radiocarbon dates to see whether they can be treated as the same age and combined; larger values indicate greater disagreement.</dd></div>
+            </dl>
+          </div>
+          <div class="glossary-group">
+            <h3>Periods</h3>
+            <dl>
+              <div><dt>EBA</dt><dd>Early Bronze Age.</dd></div>
+              <div><dt>MBA</dt><dd>Middle Bronze Age.</dd></div>
+              <div><dt>Early / Mid Neo</dt><dd>Early Neolithic / Middle Neolithic: the earlier parts of the New Stone Age, when farming communities built long barrows and enclosures.</dd></div>
+            </dl>
+          </div>
+          <div class="glossary-group">
+            <h3>Sites &amp; shorthand</h3>
+            <dl>
+              <div><dt>SH</dt><dd>Stonehenge.</dd></div>
+              <div><dt>SH21 / SH37</dt><dd>Stonehole 21 / Stonehole 37 at Waun Mawn in west Wales.</dd></div>
+              <div><dt>BSH</dt><dd>Bluestonehenge: a former stone circle at West Amesbury, near Stonehenge, whose stones were removed in prehistory.</dd></div>
+              <div><dt>WDH</dt><dd>Woodhenge.</dd></div>
+              <div><dt>DUR</dt><dd>Durrington Walls.</dd></div>
+              <div><dt>AVE</dt><dd>Avebury.</dd></div>
+              <div><dt>SIL</dt><dd>Silbury Hill.</dd></div>
+              <div><dt>MTP</dt><dd>Mount Pleasant.</dd></div>
+              <div><dt>WKP</dt><dd>West Kennet Palisades.</dd></div>
+              <div><dt>FSL</dt><dd>Fussell’s Lodge.</dd></div>
+              <div><dt>CG</dt><dd>Carn Goedog: a bluestone quarry in the Preseli Hills, west Wales.</dd></div>
+              <div><dt>CM</dt><dd>Carn Menyn: a bluestone quarry in the Preseli Hills, west Wales.</dd></div>
+              <div><dt>CRF / CR</dt><dd>Craig Rhos-y-felin: a bluestone quarry in the Preseli Hills, west Wales. CR is another catalogue abbreviation for the same site.</dd></div>
+              <div><dt>Aubrey Holes</dt><dd>Early pits at Stonehenge, several of which contain cremated human remains. Their date is compared here with the digging of the main enclosure ditch.</dd></div>
+              <div><dt>Q / R Holes</dt><dd>The bluestone double circle at Stonehenge. Some of the Q Holes were later deliberately slighted, or taken out of use.</dd></div>
+              <div><dt>Z / Y Holes</dt><dd>Two rings of holes dug in Stonehenge’s final stage: the Z Holes (Stage 5a) and the Y Holes (Stage 5b).</dd></div>
+            </dl>
+          </div>
+          <div class="glossary-group">
+            <h3>Models &amp; options</h3>
+            <dl>
+              <div><dt>M1 (Cleal M1 / Marshall M1)</dt><dd>Model 1: the version based on Cleal (1995), Bayliss (1997) and Marshall et al. (2012), Model 1. It counts Pit WA 2448 as dating the Sarsen Trilithons, making them later. Marshall’s Model 1 also placed the Aubrey Holes before the main ditch. “Standalone unscreened” Cleal M1 uses the dates before unreliable ones are removed.</dd></div>
+              <div><dt>M2 (Case M2)</dt><dd>Model 2: based on Case (1997) and Marshall et al. (2012), Model 2. It treats the two main sarsen antler dates (UB-3821 and OxA-4840) as older material, giving only a limit on how early the sarsens could have been built, so the sarsens are dated later.</dd></div>
+              <div><dt>M3 (Parker Pearson M3)</dt><dd>Model 3: based on Marshall et al. (2012), Model 3, and Parker Pearson et al. (2020). It treats Pit WA 2448 as later than the Sarsen Trilithons, so the trilithons are dated earlier, close to the Sarsen Circle.</dd></div>
+              <div><dt>Option A</dt><dd>Bluestone option following Parker Pearson et al. (2020/22): stones from Bluestonehenge went to a central setting in Stage 3, and the Q and R Holes are left undated in Stage 2.</dd></div>
+              <div><dt>Option B1</dt><dd>Preferred working model: the sarsen monument came first (Stage 2); stones removed from Bluestonehenge were then placed in the Q and R Holes as the Avenue was made (Stage 3a), followed by removal of some Q-Hole stones (Stage 3b) and the final bluestones (Stage 4). Other options fit the dates almost as well.</dd></div>
+              <div><dt>Option B2</dt><dd>Option based on Case (1997), Model 2: the two main sarsen antlers are treated as older material, and the sarsens, Q and R Holes, Avenue and dismantling of Bluestonehenge all fall in one later phase.</dd></div>
+              <div><dt>Option C1</dt><dd>Test option in which OxA-4900 directly dates the outer Bluestone Circle at the same time as the dismantling of Bluestonehenge; it leaves out the dating evidence for the removal of stones from the Q Holes.</dd></div>
+              <div><dt>Option C2</dt><dd>Stress test that requires the removal of stones from the Q Holes to have happened before the final Bluestone Circle was built.</dd></div>
+            </dl>
+          </div>
+          <div class="glossary-group">
+            <h3>Laboratory codes</h3>
+            <dl>
+              <div><dt>UB</dt><dd>Radiocarbon laboratory code for measurements made at Belfast, as in UB-3787.</dd></div>
+              <div><dt>UBA</dt><dd>Radiocarbon laboratory code for accelerator measurements made at the 14CHRONO Centre, Belfast, as in UBA-23208.</dd></div>
+              <div><dt>OxA</dt><dd>Radiocarbon laboratory code of the Oxford Radiocarbon Accelerator Unit, as in OxA-4839.</dd></div>
+              <div><dt>SUERC</dt><dd>Radiocarbon laboratory code of the Scottish Universities Environmental Research Centre, as in SUERC-26460.</dd></div>
+              <div><dt>BM</dt><dd>Radiocarbon laboratory code of the British Museum, as in BM-46. Some British Museum measurements from 1980–1984 are known to be unreliable.</dd></div>
+            </dl>
+          </div>
+        </div>
+      </section>
 
       <h2 id="references">11. References</h2>
       <ol class="ref-list">
@@ -911,6 +1048,116 @@
       });
       lb.addEventListener('click', () => lb.classList.remove('open'));
       document.addEventListener('keydown', e => { if (e.key === 'Escape') lb.classList.remove('open'); });
+    })();
+  </script>
+  <script>
+    (function () {
+      const terms = document.querySelectorAll('abbr.term[title]');
+      if (!terms.length) return;
+      const tip = document.createElement('div');
+      tip.id = 'term-tooltip';
+      tip.setAttribute('role', 'tooltip');
+      tip.hidden = true;
+      document.body.appendChild(tip);
+      let current = null;
+      let currentY = 0;
+      function hide() {
+        if (current) {
+          current.setAttribute('title', current.getAttribute('data-definition'));
+          current.removeAttribute('aria-describedby');
+        }
+        current = null;
+        tip.hidden = true;
+      }
+      function show(el) {
+        if (current === el) return;
+        hide();
+        current = el;
+        currentY = window.scrollY;
+        el.setAttribute('data-definition', el.getAttribute('title'));
+        tip.textContent = el.getAttribute('title');
+        // Prevent the browser showing a second, native tooltip at the same time.
+        el.removeAttribute('title');
+        el.setAttribute('aria-describedby', 'term-tooltip');
+        tip.hidden = false;
+        const r = el.getClientRects()[0] || el.getBoundingClientRect();
+        const w = tip.offsetWidth, h = tip.offsetHeight;
+        let left = Math.max(8, Math.min(r.left, window.innerWidth - w - 8));
+        let top = r.bottom + 6;
+        if (top + h > window.innerHeight - 8) top = Math.max(8, r.top - h - 6);
+        tip.style.left = left + 'px';
+        tip.style.top = top + 'px';
+      }
+      function bind(el) {
+        if (!el.closest('a, button, summary')) el.setAttribute('tabindex', '0');
+        el.addEventListener('mouseenter', () => show(el));
+        el.addEventListener('mouseleave', () => { if (document.activeElement !== el) hide(); });
+        el.addEventListener('focus', () => show(el));
+        el.addEventListener('blur', hide);
+        el.addEventListener('click', e => {
+          // Reading an explanation must not toggle a neighbouring chart control.
+          if (el.closest('label')) e.preventDefault();
+          show(el);
+        });
+      }
+      terms.forEach(bind);
+
+      // Keep explanations in the inspector panels when selecting a chart bar replaces their text.
+      const hosts = new Map();
+      terms.forEach(el => {
+        const host = el.closest('#insp-title, #insp-range, #insp-note, #insp-desc');
+        if (!host) return;
+        if (!hosts.has(host)) hosts.set(host, []);
+        hosts.get(host).push({ text: el.textContent.replace(/\s+/g, ' '), definition: el.getAttribute('title') });
+      });
+      hosts.forEach((saved, host) => {
+        new MutationObserver(() => {
+          if (host.querySelector('abbr.term')) return;
+          saved.forEach(item => {
+            const walker = document.createTreeWalker(host, NodeFilter.SHOW_TEXT);
+            let node;
+            while ((node = walker.nextNode())) {
+              if (node.parentElement.closest('abbr')) continue;
+              const token = new RegExp('(^|[^A-Za-z0-9_])(' + Array.from(item.text, ch => /[A-Za-z0-9 ]/.test(ch) ? ch : String.fromCharCode(92) + ch).join('') + ')(?![A-Za-z0-9_])');
+              const m = token.exec(node.nodeValue);
+              if (!m) continue;
+              const target = node.splitText(m.index + m[1].length);
+              target.splitText(item.text.length);
+              const fresh = document.createElement('abbr');
+              fresh.className = 'term';
+              fresh.setAttribute('title', item.definition);
+              target.parentNode.insertBefore(fresh, target);
+              fresh.appendChild(target);
+              bind(fresh);
+              break;
+            }
+          });
+        }).observe(host, { childList: true });
+      });
+      document.addEventListener('click', e => { if (!e.target.closest('abbr.term')) hide(); });
+      document.addEventListener('keydown', e => { if (e.key === 'Escape') hide(); });
+      function goToGlossary() {
+        const g = document.getElementById('glossary');
+        if (g && location.hash === '#glossary') g.scrollIntoView({ block: 'start', behavior: 'instant' });
+      }
+      if (document.getElementById('glossary')) {
+        goToGlossary();
+        window.addEventListener('load', goToGlossary);
+        window.addEventListener('hashchange', goToGlossary);
+      }
+      document.querySelectorAll('nav.site-nav a[href="index.html#glossary"]').forEach(link => {
+        link.addEventListener('click', e => {
+          const g = document.getElementById('glossary');
+          if (!g || e.button !== 0 || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+          e.preventDefault();
+          if (location.hash !== '#glossary') history.pushState(null, '', '#glossary');
+          g.scrollIntoView({ block: 'start', behavior: 'instant' });
+        });
+      });
+      window.addEventListener('scroll', () => {
+        if (current && Math.abs(window.scrollY - currentY) > 4) hide();
+      }, { passive: true });
+      window.addEventListener('resize', hide);
     })();
   </script>
 </body>

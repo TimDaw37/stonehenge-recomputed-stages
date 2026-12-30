@@ -35,6 +35,7 @@
         <a href="explorer.html" class="active">20-Monument Explorer</a>
         <a href="stonehenge-models.html" class="">Stonehenge Models &amp; SPDs</a>
         <a href="index.html#open-data">Open Data &amp; Code</a>
+        <a href="index.html#glossary">Glossary</a>
         <button type="button" id="theme-toggle" class="theme-btn">Dark</button>
       </div>
     </div>
@@ -44,13 +45,13 @@
     <!-- Header -->
     <header class="flex flex-col md:flex-row md:items-end justify-between gap-3 pb-3 border-b border-[var(--border)]">
       <div class="space-y-1">
-        <p class="text-xs uppercase tracking-wider text-[var(--muted-foreground)] font-semibold">IntCal20 Audited Bayesian Synthesis &middot; chronology.sarsen.org v4.3</p>
+        <p class="text-xs uppercase tracking-wider text-[var(--muted-foreground)] font-semibold"><abbr title="IntCal20 is the 2020 calibration curve for the Northern Hemisphere, used to convert radiocarbon measurements into calendar dates. IntCal09 is the earlier 2009 curve used for comparison." class="term">IntCal20</abbr> Audited Bayesian Synthesis &middot; chronology.sarsen.org v4.3</p>
         <h1 class="text-xl font-bold tracking-tight">Master Audited Timeline of Neolithic–Early Bronze Age Preseli &amp; Wessex</h1>
       </div>
       <div class="flex flex-wrap items-center gap-2 text-xs">
         <span class="px-2.5 py-1 rounded-full bg-[var(--card)] border border-[var(--border)] font-mono">20 Monuments (Preseli v4.3 + Wessex)</span>
         <span class="px-2.5 py-1 rounded-full bg-[var(--card)] border border-[var(--border)] font-mono">8 Conundrums Audited</span>
-        <span class="px-2.5 py-1 rounded-full bg-[var(--card)] border border-[var(--border)] font-mono">3850–1300 cal BC</span>
+        <span class="px-2.5 py-1 rounded-full bg-[var(--card)] border border-[var(--border)] font-mono">3850–1300 <abbr title="Calibrated years Before Christ: a radiocarbon date converted into a calendar date. BC alone is also used here for calendar years." class="term">cal BC</abbr></span>
       </div>
     </header>
 
@@ -60,9 +61,9 @@
         <div class="flex items-center gap-1.5 overflow-x-auto whitespace-nowrap" role="group" aria-label="Time zoom">
           <span class="text-[var(--muted-foreground)] font-medium mr-1">Zoom:</span>
           <button type="button" data-range="3880,1450" aria-pressed="true" class="btn-pill zoom-btn px-2.5 py-1 rounded-md border border-[var(--border)] bg-[var(--background)]">Full Wessex (3880–1450)</button>
-          <button type="button" data-range="3880,2950" aria-pressed="false" class="btn-pill zoom-btn px-2.5 py-1 rounded-md border border-[var(--border)] bg-[var(--background)]">Early–Mid Neo (3880–2950)</button>
+          <button type="button" data-range="3880,2950" aria-pressed="false" class="btn-pill zoom-btn px-2.5 py-1 rounded-md border border-[var(--border)] bg-[var(--background)]"><abbr title="Early Neolithic / Middle Neolithic: the earlier parts of the New Stone Age, when farming communities built long barrows and enclosures." class="term">Early–Mid Neo</abbr> (3880–2950)</button>
           <button type="button" data-range="2750,2000" aria-pressed="false" class="btn-pill zoom-btn px-2.5 py-1 rounded-md border border-[var(--border)] bg-[var(--background)]">Mega-Henge &amp; Beaker (2750–2000)</button>
-          <button type="button" data-range="2250,1450" aria-pressed="false" class="btn-pill zoom-btn px-2.5 py-1 rounded-md border border-[var(--border)] bg-[var(--background)]">EBA–MBA (2250–1450)</button>
+          <button type="button" data-range="2250,1450" aria-pressed="false" class="btn-pill zoom-btn px-2.5 py-1 rounded-md border border-[var(--border)] bg-[var(--background)]"><abbr title="Early Bronze Age." class="term">EBA</abbr>–<abbr title="Middle Bronze Age." class="term">MBA</abbr> (2250–1450)</button>
         </div>
 
         <div class="flex items-center gap-1.5 overflow-x-auto whitespace-nowrap" role="group" aria-label="Region filter">
@@ -129,11 +130,11 @@
       <div class="space-y-1">
         <div class="text-[var(--muted-foreground)] uppercase tracking-wider font-semibold">Selected Monument / Phase</div>
         <div id="insp-title" class="text-sm font-bold">Click or hover any bar above</div>
-        <div id="insp-range" class="font-mono text-[var(--primary)] font-semibold">IntCal20 95% HPD &amp; Agreement Index</div>
+        <div id="insp-range" class="font-mono text-[var(--primary)] font-semibold">IntCal20 95% <abbr title="Highest posterior density: the range containing the most probable dates for an event. A 95% HPD range holds about 95% of the probability (calculated here as 95.4%) and is sometimes split into separate parts." class="term">HPD</abbr> &amp; Agreement Index</div>
       </div>
       <div class="md:col-span-2 space-y-1">
         <div class="text-[var(--muted-foreground)] uppercase tracking-wider font-semibold">Audit &amp; Synchronization Note</div>
-        <p id="insp-note" class="leading-relaxed text-[var(--foreground)]">Every bar plots exact IntCal20 Bayesian MCMC medians (solid core) and 95% HPD boundaries (whiskers) after stripping chronology.sarsen.org 'Not reliable' determinations and separating Old Land Surface TPQs.</p>
+        <p id="insp-note" class="leading-relaxed text-[var(--foreground)]">Every bar plots exact IntCal20 Bayesian <abbr title="Markov chain Monte Carlo: a computer method that repeatedly tries dates consistent with the measurements and the assumed order of events, to work out the most likely dates." class="term">MCMC</abbr> medians (solid core) and 95% HPD boundaries (whiskers) after stripping chronology.sarsen.org 'Not reliable' determinations and separating Old Land Surface <abbr title="Terminus post quem: a sample showing that an event happened after it, or no earlier than that sample. Older bone, antler or charcoal washed or redeposited into a feature can provide this limit." class="term">TPQs</abbr>.</p>
       </div>
     </div>
 
@@ -143,7 +144,7 @@
       <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div>
-            <h2 class="text-sm font-semibold">Conundrum 2: Stonehenge Z &amp; Y Holes Antler Curation Test</h2>
+            <h2 class="text-sm font-semibold">Conundrum 2: Stonehenge <abbr title="Two rings of holes dug in Stonehenge’s final stage: the Z Holes (Stage 5a) and the Y Holes (Stage 5b)." class="term">Z &amp; Y Holes</abbr> Antler Curation Test</h2>
             <p class="text-[var(--muted-foreground)]">Empirical Wessex curation: Y Hole 30 = +200 yr; Woodhenge ditch = +241 yr.</p>
           </div>
           <label class="flex items-center gap-2 font-mono">
@@ -160,23 +161,23 @@
         <h2 class="text-sm font-semibold">Eight Conundrums: Audited IntCal20 Verdicts</h2>
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
           <div class="p-2.5 rounded-lg bg-[var(--background)] border border-[var(--border)]">
-            <div class="font-semibold">1 &amp; 7. Preseli v4.3 &amp; Flagstones &rarr; SH</div>
-            <div class="font-mono text-[var(--success)]">CG 3242&rarr;2907 · CM/CRF EBA &approx; St 4</div>
+            <div class="font-semibold">1 &amp; 7. Preseli v4.3 &amp; Flagstones &rarr; <abbr title="Stonehenge." class="term">SH</abbr></div>
+            <div class="font-mono text-[var(--success)]"><abbr title="Carn Goedog: a bluestone quarry in the Preseli Hills, west Wales." class="term">CG</abbr> 3242&rarr;2907 · <abbr title="Carn Menyn: a bluestone quarry in the Preseli Hills, west Wales." class="term">CM</abbr>/<abbr title="Craig Rhos-y-felin: a bluestone quarry in the Preseli Hills, west Wales. CR is another catalogue abbreviation for the same site." class="term">CRF</abbr> EBA &approx; St 4</div>
             <p class="text-[var(--muted-foreground)] mt-0.5">Two bluestone pulses: 3470–2910 BC &amp; EBA 2200–1940 BC. Waun Mawn spans 7,600 yr.</p>
           </div>
           <div class="p-2.5 rounded-lg bg-[var(--background)] border border-[var(--border)]">
             <div class="font-semibold">3. Beaker Arrival Hinge</div>
             <div class="font-mono text-[var(--chart-3)]">Start 2535–2345 (med 2434)</div>
-            <p class="text-[var(--muted-foreground)] mt-0.5">94.4% after SH Sarsens; 89.4% before BSH dismantling.</p>
+            <p class="text-[var(--muted-foreground)] mt-0.5">94.4% after SH Sarsens; 89.4% before <abbr title="Bluestonehenge: a former stone circle at West Amesbury, near Stonehenge, whose stones were removed in prehistory." class="term">BSH</abbr> dismantling.</p>
           </div>
           <div class="p-2.5 rounded-lg bg-[var(--background)] border border-[var(--border)]">
             <div class="font-semibold">4 &amp; 5. Mega-Henges &amp; Silbury B</div>
-            <div class="font-mono text-[var(--primary)]">MTP &rarr; AVE &rarr; SH/DUR &rarr; SIL</div>
-            <p class="text-[var(--muted-foreground)] mt-0.5">Silbury B (119 yr, A=143%) ends w/ BSH; WKP split ~915 yr</p>
+            <div class="font-mono text-[var(--primary)]"><abbr title="Mount Pleasant." class="term">MTP</abbr> &rarr; <abbr title="Avebury." class="term">AVE</abbr> &rarr; SH/<abbr title="Durrington Walls." class="term">DUR</abbr> &rarr; <abbr title="Silbury Hill." class="term">SIL</abbr></div>
+            <p class="text-[var(--muted-foreground)] mt-0.5">Silbury B (119 yr, <abbr title="Agreement index: how well the radiocarbon dates fit the model. A_overall is the combined value for a whole model. Values below 60% signal a poor fit; values above 100% are possible." class="term">A</abbr>=143%) ends w/ BSH; <abbr title="West Kennet Palisades." class="term">WKP</abbr> split ~915 yr</p>
           </div>
           <div class="p-2.5 rounded-lg bg-[var(--background)] border border-[var(--border)]">
             <div class="font-semibold">8. Zero-Curation ('All Fresh')</div>
-            <div class="font-mono text-[var(--error)]">FSL A=49% (&lt;60%) · WDH A=99.9%</div>
+            <div class="font-mono text-[var(--error)]"><abbr title="Fussell’s Lodge." class="term">FSL</abbr> A=49% (&lt;60%) · <abbr title="Woodhenge." class="term">WDH</abbr> A=99.9%</div>
             <p class="text-[var(--muted-foreground)] mt-0.5">Toggle 'Zero-Curation' above: SH Dig 1 shifts to 3244 BC; WDH flips open 208 yr.</p>
           </div>
         </div>
@@ -508,6 +509,116 @@
           sync();
         });
       }
+    })();
+  </script>
+  <script>
+    (function () {
+      const terms = document.querySelectorAll('abbr.term[title]');
+      if (!terms.length) return;
+      const tip = document.createElement('div');
+      tip.id = 'term-tooltip';
+      tip.setAttribute('role', 'tooltip');
+      tip.hidden = true;
+      document.body.appendChild(tip);
+      let current = null;
+      let currentY = 0;
+      function hide() {
+        if (current) {
+          current.setAttribute('title', current.getAttribute('data-definition'));
+          current.removeAttribute('aria-describedby');
+        }
+        current = null;
+        tip.hidden = true;
+      }
+      function show(el) {
+        if (current === el) return;
+        hide();
+        current = el;
+        currentY = window.scrollY;
+        el.setAttribute('data-definition', el.getAttribute('title'));
+        tip.textContent = el.getAttribute('title');
+        // Prevent the browser showing a second, native tooltip at the same time.
+        el.removeAttribute('title');
+        el.setAttribute('aria-describedby', 'term-tooltip');
+        tip.hidden = false;
+        const r = el.getClientRects()[0] || el.getBoundingClientRect();
+        const w = tip.offsetWidth, h = tip.offsetHeight;
+        let left = Math.max(8, Math.min(r.left, window.innerWidth - w - 8));
+        let top = r.bottom + 6;
+        if (top + h > window.innerHeight - 8) top = Math.max(8, r.top - h - 6);
+        tip.style.left = left + 'px';
+        tip.style.top = top + 'px';
+      }
+      function bind(el) {
+        if (!el.closest('a, button, summary')) el.setAttribute('tabindex', '0');
+        el.addEventListener('mouseenter', () => show(el));
+        el.addEventListener('mouseleave', () => { if (document.activeElement !== el) hide(); });
+        el.addEventListener('focus', () => show(el));
+        el.addEventListener('blur', hide);
+        el.addEventListener('click', e => {
+          // Reading an explanation must not toggle a neighbouring chart control.
+          if (el.closest('label')) e.preventDefault();
+          show(el);
+        });
+      }
+      terms.forEach(bind);
+
+      // Keep explanations in the inspector panels when selecting a chart bar replaces their text.
+      const hosts = new Map();
+      terms.forEach(el => {
+        const host = el.closest('#insp-title, #insp-range, #insp-note, #insp-desc');
+        if (!host) return;
+        if (!hosts.has(host)) hosts.set(host, []);
+        hosts.get(host).push({ text: el.textContent.replace(/\s+/g, ' '), definition: el.getAttribute('title') });
+      });
+      hosts.forEach((saved, host) => {
+        new MutationObserver(() => {
+          if (host.querySelector('abbr.term')) return;
+          saved.forEach(item => {
+            const walker = document.createTreeWalker(host, NodeFilter.SHOW_TEXT);
+            let node;
+            while ((node = walker.nextNode())) {
+              if (node.parentElement.closest('abbr')) continue;
+              const token = new RegExp('(^|[^A-Za-z0-9_])(' + Array.from(item.text, ch => /[A-Za-z0-9 ]/.test(ch) ? ch : String.fromCharCode(92) + ch).join('') + ')(?![A-Za-z0-9_])');
+              const m = token.exec(node.nodeValue);
+              if (!m) continue;
+              const target = node.splitText(m.index + m[1].length);
+              target.splitText(item.text.length);
+              const fresh = document.createElement('abbr');
+              fresh.className = 'term';
+              fresh.setAttribute('title', item.definition);
+              target.parentNode.insertBefore(fresh, target);
+              fresh.appendChild(target);
+              bind(fresh);
+              break;
+            }
+          });
+        }).observe(host, { childList: true });
+      });
+      document.addEventListener('click', e => { if (!e.target.closest('abbr.term')) hide(); });
+      document.addEventListener('keydown', e => { if (e.key === 'Escape') hide(); });
+      function goToGlossary() {
+        const g = document.getElementById('glossary');
+        if (g && location.hash === '#glossary') g.scrollIntoView({ block: 'start', behavior: 'instant' });
+      }
+      if (document.getElementById('glossary')) {
+        goToGlossary();
+        window.addEventListener('load', goToGlossary);
+        window.addEventListener('hashchange', goToGlossary);
+      }
+      document.querySelectorAll('nav.site-nav a[href="index.html#glossary"]').forEach(link => {
+        link.addEventListener('click', e => {
+          const g = document.getElementById('glossary');
+          if (!g || e.button !== 0 || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+          e.preventDefault();
+          if (location.hash !== '#glossary') history.pushState(null, '', '#glossary');
+          g.scrollIntoView({ block: 'start', behavior: 'instant' });
+        });
+      });
+      window.addEventListener('scroll', () => {
+        if (current && Math.abs(window.scrollY - currentY) > 4) hide();
+      }, { passive: true });
+      window.addEventListener('resize', hide);
     })();
   </script>
 </body>
