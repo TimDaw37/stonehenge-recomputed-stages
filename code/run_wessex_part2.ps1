@@ -6,7 +6,7 @@ $eng = New-Object StonehengeEngine("$PSScriptRoot\..\inputs\intcal20.14c")
 $allDates = Import-Csv "$PSScriptRoot\..\inputs\dates.csv"
 $dm = @{}
 foreach ($r in $allDates) { if ($r.uncal_age_bp -match '^\d+(\.\d+)?$' -and $r.uncal_error -match '^\d+(\.\d+)?$') { $dm[$r.lab_code] = $r } }
-$pairings = Import-Csv "$scratch\data\pairings.csv"
+$pairings = Import-Csv "$PSScriptRoot\..\inputs\pairings.csv"
 
 function GetRD([string]$c) { $r = $dm[$c]; if (-not $r) { throw "Missing $c" }; return $eng.MakeDate($c, [double]$r.uncal_age_bp, [double]$r.uncal_error) }
 function GetGoodCodes([string]$cid) {

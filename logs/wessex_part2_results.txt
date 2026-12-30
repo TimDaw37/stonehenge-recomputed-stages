@@ -1,0 +1,151 @@
+=== CONUNDRUM 5: WESSEX MEGA-HENGES & PALISADE ENCLOSURES ===
+
+======================================================================
+MODEL: Mount Pleasant Audited (Henge -> Palisade -> Site IV -> Layer 5 Beaker)
+A_overall = 27.7% | Max 2-chain median diff = 11 yr
+----------------------------------------------------------------------
+  MTP Henge Ditch Start              : 95%: 3055-2915 (96%) | 68%: 2985-2930 (69%) | med: 2960
+  MTP Henge Ditch End                : 95%: 2615-2575 (83%) or 2550-2510 (13%) | 68%: 2610-2585 (75%) | med: 2593
+  MTP Palisade Start                 : 95%: 2610-2575 (83%) or 2525-2505 (14%) | 68%: 2600-2580 (73%) | med: 2587
+  MTP Palisade End                   : 95%: 2575-2525 (81%) or 2515-2500 (14%) | 68%: 2570-2540 (70%) | med: 2552
+  MTP Site IV Ditch Start            : 95%: 2560-2490 (96%) | 68%: 2545-2505 (70%) | med: 2525
+  MTP Site IV Ditch End              : 95%: 2465-2375 (96%) | 68%: 2460-2420 (71%) | med: 2436
+  MTP Layer 5 Beaker Start           : 95%: 2450-2310 (96%) | 68%: 2435-2370 (55%) or 2365-2345 (14%) | med: 2389
+  MTP Layer 5 Beaker End             : 95%: 2435-2200 (96%) | 68%: 2395-2360 (18%) or 2350-2275 (52%) | med: 2321
+
+======================================================================
+MODEL: West Kennet Palisades — Bayliss 2017 Oak Sapwood (Encl 1+2)
+A_overall = 71.3% | Max 2-chain median diff = 1 yr
+----------------------------------------------------------------------
+  WKP Sapwood E1+E2 Start            : 95%: 3540-3530 (1%) or 3510-3375 (95%) | 68%: 3425-3380 (72%) | med: 3406
+  WKP Sapwood E1+E2 First            : 95%: 3490-3375 (95%) | 68%: 3410-3380 (69%) | med: 3395
+  WKP Sapwood E1+E2 Last             : 95%: 3315-3050 (96%) | 68%: 3305-3250 (26%) or 3215-3110 (43%) | med: 3191
+  WKP Sapwood E1+E2 End              : 95%: 3315-3025 (96%) | 68%: 3300-3240 (26%) or 3210-3095 (44%) | med: 3180
+
+======================================================================
+MODEL: West Kennet Palisades — Pollard 2020 Packing Bone/Antler (7 dates)
+A_overall = 87.0% | Max 2-chain median diff = 2 yr
+----------------------------------------------------------------------
+  WKP Packing Build Start            : 95%: 2705-2325 (96%) | 68%: 2570-2400 (68%) or 2395-2390 (1%) | med: 2491
+  WKP Packing Build First            : 95%: 2565-2515 (12%) or 2500-2345 (83%) | 68%: 2495-2400 (63%) or 2380-2365 (6%) | med: 2460
+  WKP Packing Build Last             : 95%: 2335-2325 (1%) or 2320-2315 (1%) or 2310-2140 (94%) | 68%: 2285-2200 (69%) | med: 2235
+  WKP Packing Build End              : 95%: 2335-1975 (95%) | 68%: 2275-2135 (69%) | med: 2197
+
+======================================================================
+MODEL: West Kennet Grooved Ware Occupation (29 audited dates)
+A_overall = 71.9% | Max 2-chain median diff = 1 yr
+----------------------------------------------------------------------
+  WKP Grooved Ware Start             : 95%: 2520-2360 (95%) | 68%: 2495-2400 (70%) | med: 2444
+  WKP Grooved Ware First             : 95%: 2500-2355 (95%) | 68%: 2485-2400 (68%) or 2385-2380 (3%) | med: 2436
+  WKP Grooved Ware Last              : 95%: 2275-2155 (96%) | 68%: 2260-2200 (69%) | med: 2224
+  WKP Grooved Ware End               : 95%: 2275-2145 (96%) | 68%: 2255-2190 (69%) | med: 2217
+
+======================================================================
+MODEL: Marden Henge Bank/Ditch & Hatfield Barrow (IntCal20)
+A_overall = 145.4% | Max 2-chain median diff = 36 yr
+----------------------------------------------------------------------
+  Marden Henge Start                 : 95%: 2585-2535 (47%) or 2505-2470 (49%) | 68%: 2565-2550 (25%) or 2495-2470 (44%) | med: 2505
+  Marden Henge End                   : 95%: 2565-2515 (44%) or 2495-2465 (53%) | 68%: 2560-2540 (27%) or 2490-2470 (46%) | med: 2490
+  Hatfield Barrow Start              : 95%: 2560-2535 (22%) or 2505-2465 (74%) | 68%: 2550-2545 (6%) or 2490-2465 (66%) | med: 2479
+  Hatfield Barrow End                : 95%: 2560-2530 (21%) or 2490-2445 (75%) | 68%: 2545-2540 (6%) or 2480-2455 (64%) | med: 2469
+
+======================================================================
+MODEL: Bulford (Woodlands GW Pits -> Double Henge & Late Pits, IntCal20)
+A_overall = 65.4% | Max 2-chain median diff = 2 yr
+----------------------------------------------------------------------
+  Bulford GW Pits Start              : 95%: 3120-2940 (96%) | 68%: 3080-2990 (69%) | med: 3040
+  Bulford GW Pits End                : 95%: 2905-2850 (96%) | 68%: 2900-2875 (72%) | med: 2884
+  Bulford Henge+Late Start           : 95%: 2800-2500 (96%) | 68%: 2715-2575 (69%) | med: 2633
+  Bulford Henge+Late End             : 95%: 2460-2235 (96%) | 68%: 2445-2335 (69%) | med: 2374
+
+======================================================================
+MODEL: Avebury Henge Ditch (7 audited dates, IntCal20)
+A_overall = 88.6% | Max 2-chain median diff = 4 yr
+----------------------------------------------------------------------
+  Avebury Ditch Start                : 95%: 3990-3085 (95%) | 68%: 3625-3620 (1%) or 3615-3350 (44%) or 3340-3330 (1%) or 3320-3150 (23%) | med: 3463
+  Avebury Ditch First                : 95%: 3530-3090 (94%) or 3055-3030 (1%) | 68%: 3500-3345 (43%) or 3215-3185 (9%) or 3160-3105 (17%) | med: 3347
+  Avebury Ditch Last                 : 95%: 2585-2465 (96%) | 68%: 2530-2475 (69%) | med: 2509
+  Avebury Ditch End                  : 95%: 2595-1875 (95%) | 68%: 2530-2290 (68%) or 2285-2280 (1%) | med: 2400
+
+======================================================================
+MODEL: Longstones Enclosure Ditch (8 audited dates, IntCal20)
+A_overall = 87.4% | Max 2-chain median diff = 7 yr
+----------------------------------------------------------------------
+  Longstones Ditch Start             : 95%: 3120-2785 (96%) | 68%: 2985-2885 (68%) | med: 2931
+  Longstones Ditch First             : 95%: 3010-2860 (90%) or 2835-2785 (6%) | 68%: 2930-2880 (70%) | med: 2904
+  Longstones Ditch Last              : 95%: 2855-2560 (92%) or 2535-2500 (4%) | 68%: 2800-2640 (60%) or 2635-2605 (10%) | med: 2702
+  Longstones Ditch End               : 95%: 2860-2425 (96%) | 68%: 2795-2565 (69%) | med: 2669
+
+=== CONUNDRUM 6: EARLY NEOLITHIC ENCLOSURES & LONG BARROWS ===
+
+======================================================================
+MODEL: Fussell's Lodge Audited (Mortuary House -> Barrow Construction, IntCal20)
+A_overall = 53.7% | Max 2-chain median diff = 2 yr
+----------------------------------------------------------------------
+  FSL Mortuary Start                 : 95%: 3800-3660 (96%) | 68%: 3750-3715 (31%) or 3685-3660 (39%) | med: 3714
+  Transition FSL Mortuary -> FSL Barrow Build : 95%: 3685-3675 (2%) or 3665-3625 (94%) | 68%: 3645-3635 (71%) | med: 3640
+  FSL Barrow Build End               : 95%: 3645-3565 (90%) or 3555-3515 (6%) | 68%: 3640-3615 (71%) | med: 3625
+
+======================================================================
+MODEL: Windmill Hill Audited (All 3 Circuits Combined, 43 audited dates)
+A_overall = 91.2% | Max 2-chain median diff = 47 yr
+----------------------------------------------------------------------
+  WMH Primary Use Start              : 95%: 3690-3630 (67%) or 3615-3605 (1%) or 3580-3535 (27%) | 68%: 3665-3640 (56%) or 3555-3545 (15%) | med: 3648
+  WMH Primary Use First              : 95%: 3675-3630 (66%) or 3620-3610 (1%) or 3605-3595 (1%) or 3585-3580 (1%) or 3575-3535 (27%) | 68%: 3660-3640 (58%) or 3555-3545 (15%) | med: 3644
+  WMH Primary Use Last               : 95%: 3510-3480 (28%) or 3430-3365 (68%) | 68%: 3505-3490 (22%) or 3405-3375 (50%) | med: 3398
+  WMH Primary Use End                : 95%: 3510-3480 (27%) or 3430-3350 (69%) | 68%: 3505-3490 (20%) or 3400-3365 (51%) | med: 3393
+
+======================================================================
+MODEL: Windmill Hill Inner Circuit (11 audited)
+A_overall = 97.5% | Max 2-chain median diff = 2 yr
+----------------------------------------------------------------------
+  Inner Start                        : 95%: 3840-3635 (95%) or 3560-3545 (1%) | 68%: 3730-3650 (70%) | med: 3697
+  Inner End                          : 95%: 3510-3275 (95%) | 68%: 3430-3335 (69%) | med: 3380
+
+======================================================================
+MODEL: Windmill Hill Middle Circuit (21 audited)
+A_overall = 96.8% | Max 2-chain median diff = 2 yr
+----------------------------------------------------------------------
+  Middle Start                       : 95%: 3655-3530 (96%) | 68%: 3620-3590 (23%) or 3585-3535 (47%) | med: 3585
+  Middle End                         : 95%: 3515-3470 (31%) or 3450-3345 (65%) | 68%: 3505-3485 (23%) or 3410-3365 (46%) | med: 3402
+
+======================================================================
+MODEL: Windmill Hill Outer Circuit (11 audited)
+A_overall = 91.0% | Max 2-chain median diff = 2 yr
+----------------------------------------------------------------------
+  Outer Start                        : 95%: 3710-3540 (96%) | 68%: 3675-3585 (71%) | med: 3636
+  Outer End                          : 95%: 3515-3330 (96%) | 68%: 3505-3405 (69%) | med: 3449
+
+======================================================================
+MODEL: Hambledon Hill Main Enclosure (28 audited, excl 19 Not reliable)
+A_overall = 32.9% | Max 2-chain median diff = 1 yr
+----------------------------------------------------------------------
+  HMB Main Start                     : 95%: 3680-3545 (96%) | 68%: 3670-3630 (43%) or 3600-3555 (28%) | med: 3630
+  HMB Main End                       : 95%: 3605-3420 (95%) | 68%: 3525-3470 (70%) | med: 3502
+
+======================================================================
+MODEL: Hambledon Hill South Long Barrow (11 audited)
+A_overall = 98.1% | Max 2-chain median diff = 4 yr
+----------------------------------------------------------------------
+  HMB SLB Start                      : 95%: 3875-3650 (96%) | 68%: 3775-3675 (69%) | med: 3729
+  HMB SLB End                        : 95%: 3490-3175 (96%) | 68%: 3480-3400 (41%) or 3365-3300 (28%) | med: 3369
+
+======================================================================
+MODEL: Hambledon Hill Stepleton Outwork (20 audited)
+A_overall = 91.1% | Max 2-chain median diff = 2 yr
+----------------------------------------------------------------------
+  HMB Step Start                     : 95%: 3760-3575 (96%) | 68%: 3705-3645 (69%) | med: 3675
+  HMB Step End                       : 95%: 3500-3340 (96%) | 68%: 3485-3410 (70%) | med: 3444
+
+======================================================================
+CROSS-WESSEX SYNCHRONIZATION ORDERING PROBABILITIES (IntCal20)
+======================================================================
+  P(Windmill Hill Start                  > Hambledon Hill Main Start           ) =  55.6%
+  P(Fussell's Lodge Mortuary Start       > Windmill Hill Start                 ) =  97.4%
+  P(WKP Bayliss Sapwood Start            > WKP Pollard Packing Start           ) =  99.9%
+  P(Mount Pleasant Henge Start           > Stonehenge Sarsen Circle UB-3821    ) = 100.0%
+  P(Avebury Henge Ditch Start            > Stonehenge Sarsen Circle UB-3821    ) = 100.0%
+  P(Marden Henge Start                   > Stonehenge Sarsen Circle UB-3821    ) =  42.9%
+  P(Mount Pleasant Henge Start           > Avebury Henge Ditch Start           ) =   0.1%
+  P(Mount Pleasant Palisade Start        > WKP Pollard Packing Start           ) =  81.5%
+  P(Bulford GW Pits Start                > Stonehenge Ditch UB-3787            ) =  83.1%

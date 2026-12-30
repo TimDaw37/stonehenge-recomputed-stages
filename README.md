@@ -7,12 +7,12 @@ An open, zero-CDN static web package containing the recomputed IntCal20 chronolo
 - `explorer.html` — Zero-CDN 20-Monument Preseli & Wessex Interactive Timeline Explorer (Zero-Curation toggle, Preseli filter, Stonehenge/Silbury/West Kennet switches, Z/Y curation slider)
 - `stonehenge-models.html` — Zero-CDN Stonehenge published vs. IntCal20 models (including Option B1), landscape synchronization, and SPD explorer
 - `assets/explorer.css` — Local self-contained stylesheet for both explorers (no Tailwind CDN required)
-- `paper/stonehenge_recomputed_stages_paper.md` — Full archival Markdown manuscript (~5,500 words, 36 references)
+- `paper/stonehenge_recomputed_stages_paper.md` — Full archival Markdown manuscript (~5,500 words, 37 references)
 - `charts/` — Six PNG charts (`1720–1760 px` wide, `300 DPI` metadata: `fig1`–`fig6`)
 - `data/` — Six open CSV datasets (41 monument phases, 36 Preseli v4.3 entries, 7 Stonehenge models, 6 curation tests, 25 ordering probabilities, and two-engine triangulation benchmark)
-- `inputs/dates.csv` — Open v4.3 catalogue input (`chronology.sarsen.org`, CC BY 4.0)
+- `inputs/` — Open v4.3 catalogue inputs (`dates.csv` and `pairings.csv` from `chronology.sarsen.org`, CC BY 4.0)
 - `code/` — `Calibrator.cs`, `StonehengeMCMC.cs`, and all 8 path-neutralized PowerShell MCMC scripts (`run_models.ps1`, `run_landscape.ps1`, `run_bluestone_options.ps1`, `run_wessex_part1.ps1`, `run_wessex_part2.ps1`, `run_wessex_clean.ps1`, `run_all_fresh.ps1`, `run_preseli_v43.ps1`)
-- `logs/` — All 7 raw MCMC output logs
+- `logs/` — All 8 raw MCMC output logs (UTF-8)
 - `LICENSE` — CC BY 4.0 licence and source-data attribution notice
 
 ## Reproducing the MCMC Runs

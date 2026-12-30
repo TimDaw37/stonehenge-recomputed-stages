@@ -162,7 +162,7 @@
           <div class="p-2.5 rounded-lg bg-[var(--background)] border border-[var(--border)]">
             <div class="font-semibold">1 &amp; 7. Preseli v4.3 &amp; Flagstones &rarr; SH</div>
             <div class="font-mono text-[var(--success)]">CG 3242&rarr;2907 · CM/CRF EBA &approx; St 4</div>
-            <p class="text-[var(--muted-foreground)] mt-0.5">Two bluestone pulses: 3470–2910 BC &amp; EBA 2200–1940 BC! Waun Mawn spans 7,600 yr.</p>
+            <p class="text-[var(--muted-foreground)] mt-0.5">Two bluestone pulses: 3470–2910 BC &amp; EBA 2200–1940 BC. Waun Mawn spans 7,600 yr.</p>
           </div>
           <div class="p-2.5 rounded-lg bg-[var(--background)] border border-[var(--border)]">
             <div class="font-semibold">3. Beaker Arrival Hinge</div>
@@ -172,11 +172,11 @@
           <div class="p-2.5 rounded-lg bg-[var(--background)] border border-[var(--border)]">
             <div class="font-semibold">4 &amp; 5. Mega-Henges &amp; Silbury B</div>
             <div class="font-mono text-[var(--primary)]">MTP &rarr; AVE &rarr; SH/DUR &rarr; SIL</div>
-            <p class="text-[var(--muted-foreground)] mt-0.5">Silbury B (119 yr, A=143%) ends w/ BSH; WKP split 900 yr!</p>
+            <p class="text-[var(--muted-foreground)] mt-0.5">Silbury B (119 yr, A=143%) ends w/ BSH; WKP split ~915 yr</p>
           </div>
           <div class="p-2.5 rounded-lg bg-[var(--background)] border border-[var(--border)]">
             <div class="font-semibold">8. Zero-Curation ('All Fresh')</div>
-            <div class="font-mono text-[var(--error)]">FSL crashes 49% · WDH 99.9%!</div>
+            <div class="font-mono text-[var(--error)]">FSL A=49% (&lt;60%) · WDH A=99.9%</div>
             <p class="text-[var(--muted-foreground)] mt-0.5">Toggle 'Zero-Curation' above: SH Dig 1 shifts to 3244 BC; WDH flips open 208 yr.</p>
           </div>
         </div>
@@ -213,13 +213,13 @@
       const isFresh = curMode === 'fresh';
 
       const shBars = isFresh ? [
-        { ep: 2, name: '1a Bones', s: 3244, e: 3116, s95: 3430, e95: 2995, agree: '76.6%', note: 'ZERO-CURATION TEST 2: Treating 4 terminal cattle/deer bones (incl. Welsh-isotope jaw OxA-4834!) as fresh pushes SH Dig 1 back to 3430–3090 → 3290–2995 (med 3244→3116) — synchronous with Carn Goedog & Flagstones!' },
+        { ep: 2, name: '1a Bones', s: 3244, e: 3116, s95: 3430, e95: 2995, agree: '76.6%', note: 'ZERO-CURATION TEST 2: Treating 4 terminal cattle/deer bones (incl. Welsh-isotope jaw OxA-4834) as fresh pushes SH Dig 1 back to 3430–3090 → 3290–2995 (med 3244→3116) — overlapping Carn Goedog & Flagstones.' },
         { ep: 2, name: '1b Recut', s: 3007, e: 2932, s95: 3090, e95: 2870, agree: '76.6%', note: 'ZERO-CURATION: All ditch antlers fresh = scouring/recut 3090–2930 → 3005–2870 (med 3007→2932).' },
         { ep: 3, name: 'St 2 Fresh', s: 2571, e: 2414, s95: 2760, e95: 2305, agree: '76.6%', note: 'Sarsens + Stonehole E fresh: 2760–2475 → 2495–2305 (med 2571→2414).' },
         { ep: 4, name: 'St 3', s: 2335, e: 2276, s95: 2440, e95: 2190, agree: '76.6%', note: 'Avenue + WA 2448 + Q-Slighting: 2440–2280 → 2340–2190 (med 2335→2276).' },
-        { ep: 5, name: '4900 FAIL', s: 2217, e: 2111, s95: 2320, e95: 1935, agree: '47% FAIL', note: 'ZERO-CURATION DIAGNOSTIC: Bluestone Circle + Horseshoe (2217→2111) — OxA-4900 STILL FAILS (A=47%) because OxA-4901 is in Stage 3!' },
+        { ep: 5, name: '4900 (&lt;60%)', s: 2217, e: 2111, s95: 2320, e95: 1935, agree: '47% (&lt;60%)', note: 'ZERO-CURATION DIAGNOSTIC: Bluestone Circle + Horseshoe (2217→2111) — OxA-4900 remains below threshold (A=47%) because OxA-4901 is in Stage 3.' },
         { ep: 5, name: 'Z', s: 1953, e: 1841, s95: 2125, e95: 1710, agree: '76.6%', note: 'Z Holes fresh: 2125–1790 → 1975–1710 (med 1953→1841).' },
-        { ep: 5, name: 'Y30 (137yr)', s: 1751, e: 1535, s95: 1875, e95: 1370, agree: '76.6%', note: 'ZERO-CURATION: All 3 stacked antlers in Y Hole 30 fresh (A=91–102%) — forces Y Hole 30 to stand open/revisited for med 137 yr (95%: 42–245 yr)!' }
+        { ep: 5, name: 'Y30 (137yr)', s: 1751, e: 1535, s95: 1875, e95: 1370, agree: '76.6%', note: 'ZERO-CURATION: All 3 stacked antlers in Y Hole 30 fresh (A=91–102%) — forces Y Hole 30 to stand open/revisited for med 137 yr (95%: 42–245 yr).' }
       ] : (shMode === 'b1' ? [
         { ep: 2, name: 'St 1 Ditch', s: 3010, e: 2925, med: 2969, agree: '118.7%', note: '5 Sound Belfast antlers + 3 secondary TAQs: 3010–2925 cal BC (med 2969). Cemetery 3003→2825.' },
         { ep: 3, name: 'St 2 Sarsens', s: 2564, e: 2387, s95: 2760, e95: 2300, agree: '117.0%', note: 'Option B1: Sarsen Circle (UB-3821) + Trilithons (OxA-4840) ONLY (~2521 cal BC); Q/R moved to Stage 3a.' },
@@ -247,28 +247,28 @@
 
       const wkpBars = [];
       if (wkpMode === 'both' || wkpMode === 'bayliss') {
-        wkpBars.push({ ep: 2, name: 'Bayliss Sapwood (E1+2)', s: 3406, e: 3180, s95: 3510, e95: 3025, agree: '71.3%', note: 'Bayliss et al. 2017 (21 oak sapwood dates): 3510–3375 to 3315–3025 cal BC (med 3406→3180) — 900 yr older than packing bone/antler (P=99.9%)!' });
+        wkpBars.push({ ep: 2, name: 'Bayliss Sapwood (E1+2)', s: 3406, e: 3180, s95: 3510, e95: 3025, agree: '71.3%', note: 'Bayliss et al. 2017 (21 oak sapwood dates): 3510–3375 to 3315–3025 cal BC (med 3406→3180) — 900 yr older than packing bone/antler (P=99.9%).' });
       }
       if (wkpMode === 'both' || wkpMode === 'pollard') {
         wkpBars.push({ ep: 4, name: 'Pollard Packing + GW', s: 2491, e: 2197, s95: 2705, e95: 1975, agree: '87.0%', note: 'Pollard et al. 2020 (7 primary packing bone/antler dates, A=87.0%): 2705–2325 to 2335–1975 (med 2491→2197), directly aligned with Grooved Ware occupation (2520–2360 to 2275–2145, med 2444→2217).' });
       }
 
       const fslRow = isFresh
-        ? { site: "Fussell's Lodge", sub: 'ALL FRESH CRASH · A=49%!', region: 'dorset', bars: [
-            { ep: 5, name: 'FAIL A=49% (8–42%)', s: 3715, e: 3625, s95: 3805, e95: 3565, agree: '49.0% CRASH', note: 'ZERO-CURATION TEST 4 CRASH: Treating all femurs as fresh crashes A_overall from 139.0% to 49.0% (OxA-13174 A=8%, GrA-28219 A=30%, OxA-12278 A=42%). Proves curation/multi-phase ancestral use!' }
+        ? { site: "Fussell's Lodge", sub: 'ALL FRESH · A=49% (&lt;60%)', region: 'dorset', bars: [
+            { ep: 5, name: 'A=49% (&lt;60%)', s: 3715, e: 3625, s95: 3805, e95: 3565, agree: '49.0% (&lt;60%)', note: 'ZERO-CURATION TEST 4: Treating all femurs as fresh drops A_overall from 139.0% to 49.0% (OxA-13174 A=8%, GrA-28219 A=30%, OxA-12278 A=42%). Strongly supports curation or prolonged multi-phase mortuary use.' }
           ]}
         : { site: "Fussell's Lodge", sub: 'Long Barrow · A=139%', region: 'dorset', bars: [
-            { ep: 1, name: 'Mortuary → Barrow', s: 3663, e: 3626, s95: 3710, e95: 3565, agree: '139.0%', note: 'Wysocki Model 3 clean (3 ancestral femurs 3866–3826 as TPQs): Mortuary Start 3710–3645 (med 3663) → Barrow Build 3655–3630 (med 3641). 98.6% older than Hambledon Main!' }
+            { ep: 1, name: 'Mortuary → Barrow', s: 3663, e: 3626, s95: 3710, e95: 3565, agree: '139.0%', note: 'Wysocki Model 3 clean (3 ancestral femurs 3866–3826 as TPQs): Mortuary Start 3710–3645 (med 3663) → Barrow Build 3655–3630 (med 3641). 98.6% older than Hambledon Main.' }
           ]};
 
       const wdhRow = isFresh
-        ? { site: 'Woodhenge', sub: 'ALL FRESH · A=99.9% (Open 208yr!)', region: 'stonehenge', bars: [
+        ? { site: 'Woodhenge', sub: 'ALL FRESH · A=99.9% (Open ~208 yr)', region: 'stonehenge', bars: [
             { ep: 3, name: 'Timber', s: 2666, e: 2615, s95: 2755, e95: 2555, agree: '103.8%', note: 'Woodhenge Timber Circles A–C (med 2615).' },
-            { ep: 4, name: 'Fresh Ditch (208 yr!)', s: 2602, e: 2400, s95: 2950, e95: 1985, agree: '99.9%', note: 'ZERO-CURATION TEST 3 REVERSES MARSHALL 2024: Treating all 6 ditch-floor antlers as fresh fits at A=99.9%, starting right alongside the timber circles (~2602 BC) and remaining open/re-cut for med 208 yr (95%: 66–453 yr)!' }
+            { ep: 4, name: 'Fresh Ditch (~208 yr)', s: 2602, e: 2400, s95: 2950, e95: 1985, agree: '99.9%', note: 'ZERO-CURATION TEST 3 (Alternative to Marshall 2024): Treating all 6 ditch-floor antlers as fresh fits at A=99.9%, starting right alongside the timber circles (~2602 BC) and remaining open/re-cut for med 208 yr (95%: 66–453 yr).' }
           ]}
         : { site: 'Woodhenge', sub: 'Timber → Ditch · A=97.4%', region: 'stonehenge', bars: [
-            { ep: 3, name: 'Timber A–C', s: 2666, e: 2615, s95: 2755, e95: 2555, agree: '103.8%', note: 'Marshall 2024 unitary timber build (med 2615): 97.2% older than SH Sarsens & 96.5% older than Durrington Settlement!' },
-            { ep: 4, name: 'Henge Ditch', s: 2426, e: 2347, s95: 2515, e95: 2210, agree: '97.4%', note: 'Dug ~200 yr after timber circle (ETH-103635 med 2388; 6 antlers T\'=31.8 curated). 90.1% after Durrington Settlement!' }
+            { ep: 3, name: 'Timber A–C', s: 2666, e: 2615, s95: 2755, e95: 2555, agree: '103.8%', note: 'Marshall 2024 unitary timber build (med 2615): 97.2% older than SH Sarsens & 96.5% older than Durrington Settlement.' },
+            { ep: 4, name: 'Henge Ditch', s: 2426, e: 2347, s95: 2515, e95: 2210, agree: '97.4%', note: 'Dug ~200 yr after timber circle (ETH-103635 med 2388; 6 antlers T\'=31.8 curated). 90.1% after Durrington Settlement.' }
           ]};
 
       const all = [
@@ -285,14 +285,14 @@
         ]},
         { site: 'Craig Rhos-y-felin (Wales)', sub: 'v4.3: Quarry+Silt & EBA L115', region: 'preseli', bars: [
           { ep: 6, name: 'Quarry+Hollow-Way', s: 3474, e: 3045, s95: 3520, e95: 2915, agree: '91.1%', note: 'v4.3 (55 dates): 5 Neolithic quarry + hollow-way alluvium dates (OxA-30502/46205 + 35412/35151/35152): First 3520–3420 (med 3474, +464 yr > SH St 1, 99.9%) → hollow-way silts seal at ~3045 BC (+41 yr pre-SH St 1).' },
-          { ep: 6, name: 'EBA L115', s: 2114, e: 2051, s95: 2200, e95: 1970, agree: '108.6%', note: 'v4.3 PRE-CR-C03: EBA terrace beneath abandoned prone monolith (OxA-31779/31780 + SUERC-46206): 2114→2051 BC — synchronous with Stonehenge Stage 4 Final Bluestones (−36 yr, P=31.6%)!' }
+          { ep: 6, name: 'EBA L115', s: 2114, e: 2051, s95: 2200, e95: 1970, agree: '108.6%', note: 'v4.3 PRE-CR-C03: EBA terrace beneath abandoned prone monolith (OxA-31779/31780 + SUERC-46206): 2114→2051 BC — overlapping Stonehenge Stage 4 Final Bluestones (−36 yr, 95%: −186..+106 yr).' }
         ]},
         { site: 'Waun Mawn (Wales)', sub: 'v4.3: 7,600-yr C14 Caveat', region: 'preseli', bars: [
-          { ep: 6, name: 'Erect → Remov', s: 3456, e: 3224, s95: 3500, e95: 3030, agree: 'Taph. Caveat', note: 'v4.3 (43 dates): Oak anchors SH21 OxA-38433 (3456) & SH37 OxA-38436 (3224, +209 yr > SH St 1); revised 2022 OSL 3520–2940 / 3490–2870 BC; Pit 45 (3085–2913) coeval w/ SH St 1. SEVERE CAVEAT: 31 stonehole charcoals span >7,600 yr (7595 BC to AD 20!); Bevins 2022 geochemistry & Darvill re-appraisal (PRE-WM-C03).' }
+          { ep: 6, name: 'Erect → Remov', s: 3456, e: 3224, s95: 3500, e95: 3030, agree: 'Taph. Caveat', note: 'v4.3 (43 dates): Oak anchors SH21 OxA-38433 (3456) & SH37 OxA-38436 (3224, +209 yr > SH St 1); revised 2022 OSL 3520–2940 / 3490–2870 BC; Pit 45 (3085–2913) coeval w/ SH St 1. SEVERE CAVEAT: 31 stonehole charcoals span >7,600 yr (7595 BC to AD 20); Bevins 2022 geochemistry & Darvill re-appraisal (PRE-WM-C03).' }
         ]},
         { site: 'Carn Goedog (Wales)', sub: 'v4.3: Peak→Ditch · A=118.3%', region: 'preseli', bars: [
           { ep: 6, name: 'Peak', s: 3242, e: 3160, s95: 3345, e95: 3080, agree: '118.3%', note: 'v4.3 (27 dates, CG-Seq): 4 peak platform dates (OxA-31820–22, 35183): 3242→3160 BC (+232 yr > SH St 1, 99.0%) and synchronous (−32 yr, P=37.4%) with Stonehenge\'s Welsh-isotope cattle bones & Flagstones!' },
-          { ep: 6, name: 'Ditch', s: 2950, e: 2900, s95: 3010, e95: 2880, agree: '118.3%', note: 'v4.3 Closing + West Ditch Fill (OxA-35182 oak + short-lived hazel OxA-35154!): 2919→2907 BC (96% after SH St 1 Ditch Start), followed by Central Hearth (2880–2630) & EBA recess OxA-31681 (2130–1895).' }
+          { ep: 6, name: 'Ditch', s: 2950, e: 2900, s95: 3010, e95: 2880, agree: '118.3%', note: 'v4.3 Closing + West Ditch Fill (OxA-35182 oak + short-lived hazel OxA-35154): 2919→2907 BC (96% after SH St 1 Ditch Start), followed by Central Hearth (2880–2630) & EBA recess OxA-31681 (2130–1895).' }
         ]},
         { site: 'Flagstones (Dorset)', sub: 'Circular Encl. · A=94.5%', region: 'dorset', bars: [
           { ep: 2, name: 'Ditch & Funerary', s: 3194, e: 3125, s95: 3330, e95: 3045, agree: '94.5%', note: 'Unitary Ditch Build 3330–3120 (med 3194); Funerary 3295–3110 to 3235–3045 (med 3125). +229 yr older than Stonehenge Ditch (100%); coeval with Carn Goedog & SH Welsh-isotope bones!' }
@@ -316,11 +316,11 @@
         { site: 'Durrington Walls', sub: 'MoD · Village · Pit 8A · EBA', region: 'stonehenge', bars: [
           { ep: 3, name: 'MoD Posts', s: 2633, e: 2438, s95: 2705, e95: 2340, agree: '110.5%', note: 'Barclay 2018 post alignments: starts alongside Woodhenge timber rings (~2633).' },
           { ep: 3, name: 'Village', s: 2507, e: 2480, s95: 2575, e95: 2455, agree: '77.1%', note: '35-date SRP core (bimodal 2575–2540 / 2510–2475 to 2560–2525 / 2490–2455): synchronous with SH Sarsens (53–66%).' },
-          { ep: 4, name: 'Pit 8A', s: 2380, e: 2260, s95: 2455, e95: 2205, agree: '—', note: 'Gaffney Pit Circle 8A (SUERC-92470, med 2322): 99.9% after Durrington Village!' },
+          { ep: 4, name: 'Pit 8A', s: 2380, e: 2260, s95: 2455, e95: 2205, agree: '—', note: 'Gaffney Pit Circle 8A (SUERC-92470, med 2322): 99.9% after Durrington Village.' },
           { ep: 5, name: 'EBA', s: 1895, e: 1787, s95: 2135, e95: 1690, agree: '107.7%', note: 'Southern Circle PH79 skulls & ditch hearths (med 1895→1787) — overlaps SH Z Holes.' }
         ]},
         { site: 'Marden & Hatfield', sub: 'Vale of Pewsey · A=145.4%', region: 'avebury', bars: [
-          { ep: 3, name: 'Marden+Hatfield', s: 2505, e: 2469, s95: 2585, e95: 2445, agree: '145.4%', note: 'Marden Henge (med 2505→2490) immediately followed by Hatfield Barrow (med 2479→2469) — exact contemporary of Durrington & SH Sarsens!' }
+          { ep: 3, name: 'Marden+Hatfield', s: 2505, e: 2469, s95: 2585, e95: 2445, agree: '145.4%', note: 'Marden Henge (med 2505→2490) immediately followed by Hatfield Barrow (med 2479→2469) — contemporary of Durrington & SH Sarsens.' }
         ]},
         { site: 'Silbury Hill', sub: silMode === 'B' ? 'Model B · A=143.0%' : 'Model A · A=122.5%', region: 'avebury', bars: silBars },
         { site: 'Wessex Bell Beakers', sub: '16 Individuals · A=95.5%', region: 'stonehenge', bars: [
@@ -330,7 +330,7 @@
           { ep: 4, name: 'Dismantling & Ditch', s: 2394, e: 2316, s95: 2460, e95: 2210, agree: '109.6%', note: 'SF491 comb + Stoneholes A, C, J (SUERC-26460 rejected as erection date, used as TPQ). Synchronous with SH Avenue (53.6%) & Silbury B completion (55.9%).' }
         ]},
         { site: 'Carn Menyn (Wales)', sub: 'v4.3: EBA Dolerite+F2 · A=95%', region: 'preseli', bars: [
-          { ep: 6, name: 'Dolerite + Socket F2', s: 2192, e: 1941, s95: 2295, e95: 1875, agree: '94.7%', note: 'v4.3 PRE-CM-C02 (Darvill & Wainwright, 12 dates): After Mesolithic meta-mudstone working (7055–4950 BC), standing stone socket F2 (UBA-23208/22342) & dolerite working C7 (UBA-22344/21357/22343) fire tightly at 2192→1941 BC — synchronous with Stonehenge Stage 4 Final Bluestones (+46 yr, P=70.1%)!' }
+          { ep: 6, name: 'Dolerite + Socket F2', s: 2192, e: 1941, s95: 2295, e95: 1875, agree: '94.7%', note: 'v4.3 PRE-CM-C02 (Darvill & Wainwright, 12 dates): After Mesolithic meta-mudstone working (7055–4950 BC), standing stone socket F2 (UBA-23208/22342) & dolerite working C7 (UBA-22344/21357/22343) fire tightly at 2192→1941 BC — overlapping Stonehenge Stage 4 Final Bluestones (+46 yr, 95%: −122..+209 yr).' }
         ]}
       ];
       return activeRegion === 'all' ? all : all.filter(r => r.region === activeRegion);

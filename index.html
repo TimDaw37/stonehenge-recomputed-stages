@@ -479,7 +479,7 @@
       </div>
 
       <h2 id="sec1">1. Introduction: Why Stonehenge Still Has Competing Clocks</h2>
-      <p>Since Richard Atkinson's mid-twentieth-century excavations (Atkinson 1956, 1979), Stonehenge's chronology has been revised repeatedly—from Cleal et al. (1995) and Bayliss et al. (1997), through Case (1997), Bronk Ramsey &amp; Bayliss (2000), Marshall et al. (2012), Darvill et al. (2012), and Willis et al. (2016), to Parker Pearson et al. (2020, 2022). Four structural drivers produce most of the disagreement: stratigraphic attribution choices on contested contexts like Pit <code>WA 2448</code> and Bluestone Circle 40c (<code>OxA-4900</code>); legacy laboratory errors and Old Land Surface charcoal mixed into ditch phases; unexamined assumptions of curation or residuality; and modelling Stonehenge in isolation from Preseli and Wessex.</p>
+      <p>Since Richard Atkinson's mid-twentieth-century excavations (Atkinson 1956, 1979), Stonehenge's chronology has been revised repeatedly—from Cleal et al. (1995) and Bayliss et al. (1997), through Case (1997), Bronk Ramsey &amp; Bayliss (2000), Marshall et al. (2012), Darvill et al. (2012), and Willis et al. (2016), to Parker Pearson et al. (2020, 2022a). Four structural drivers produce most of the disagreement: stratigraphic attribution choices on contested contexts like Pit <code>WA 2448</code> and Bluestone Circle 40c (<code>OxA-4900</code>); legacy laboratory errors and Old Land Surface charcoal mixed into ditch phases; unexamined assumptions of curation or residuality; and modelling Stonehenge in isolation from Preseli and Wessex.</p>
 
       <h2 id="sec2">2. The Recomputed Five Stages of Stonehenge (IntCal20)</h2>
       <p>Comparing published modelling traditions against five bluestone hypotheses (<strong>Options A, B1, B2, C1, C2</strong>) and our <strong>Zero-Curation stress test (Test 2)</strong> yields <strong>Option B1 (A<sub>overall</sub> = 117.0%)</strong> as our preferred stratigraphically complete interpretation—closely followed by Case Option B2 (115.8%) and Parker Pearson Option A (115.4%).</p>
@@ -640,7 +640,7 @@
         </table>
       </div>
 
-      <p><strong>Waun Mawn Taphonomy:</strong> Waun Mawn's <strong>31 stonehole radiocarbon dates</strong> span &gt;7,600 years (<code>7595 cal BC – AD 20</code>). Grouping two Early Neolithic dates (<code>OxA-38432</code> med 3567; <code>OxA-38435</code> med 3575) with older pre-monument charcoal gives 23 older residual fragments, 2 selected Middle Neolithic oaks (<code>OxA-38433</code> erection; <code>OxA-38436</code> removal fill), and 6 Bronze/Iron Age dates (including Iron Age <code>SUERC-82810</code> inside Stonehole 37 erection)—versus v4.3's alternative 21 + 4 + 6 grouping. Along with revised OSL (<code>3520–2940 / 3490–2870 BC</code>; Parker Pearson et al. 2022), Bevins et al.'s (2022) geochemical critique, and Darvill's (2022) re-appraisal, Waun Mawn remains taphonomically fragile compared to Craig Rhos-y-felin and Carn Goedog.</p>
+      <p><strong>Waun Mawn Taphonomy:</strong> Waun Mawn's <strong>31 stonehole radiocarbon dates</strong> span &gt;7,600 years (<code>7595 cal BC – AD 20</code>); v4.3 classifies <strong>27</strong> of the 31 as <code>Not reliable for this claim</code> and <strong>4</strong> as <code>Usable with a caveat</code>. Grouping the two Early Neolithic <code>Usable with a caveat</code> dates (<code>OxA-38432</code> med 3567; <code>OxA-38435</code> med 3575) with older pre-monument charcoal gives 23 older residual fragments, 2 selected Middle Neolithic oaks (<code>OxA-38433</code> erection; <code>OxA-38436</code> removal fill), and 6 Bronze/Iron Age dates (including Iron Age <code>SUERC-82810</code> inside Stonehole 37 erection)—versus v4.3's 21 + 4 + 6 grouping. Along with revised OSL (<code>3520–2940 / 3490–2870 BC</code>; Parker Pearson et al. 2022b), Bevins et al.'s (2022) geochemical critique, and Darvill's (2022) re-appraisal, Waun Mawn remains taphonomically fragile compared to Craig Rhos-y-felin and Carn Goedog.</p>
 
       <h2 id="sec4">4. Stage 2 (2564–2387 cal BC): The Sarsen Monument Inside the Wessex Mega-Henge Cascade</h2>
       <p>In Marshall et al. (2012), Model 1 included Pit <code>WA 2448</code> (<code>OxA-4839</code>, <code>BM-46</code>) inside the Trilithon phase (<strong>2450–2210, med 2327</strong>), whereas Model 3 treated it as later, moving the Trilithons to <strong>2585–2400 (med 2501–2503)</strong>—nearly simultaneous with the Sarsen Circle (<code>UB-3821</code>, med <strong>2521</strong>; <code>P(Circle &gt; Trilithons) = 61%</code>). That <strong>176-year gap</strong> is purely a question of archaeological attribution, unchanged between IntCal09 and IntCal20.</p>
@@ -798,7 +798,7 @@
         </div>
         <div class="data-card">
           <h4>Full Archival Manuscript (.md)</h4>
-          <p>Complete ~5,500-word Markdown paper with full tables, caveats, and 36-entry reference list.</p>
+          <p>Complete ~5,500-word Markdown paper with full tables, caveats, and 37-entry reference list.</p>
           <a href="paper/stonehenge_recomputed_stages_paper.md" download>Download .md manuscript &darr;</a>
         </div>
       </div>
@@ -816,19 +816,19 @@
       <h3>Reproducible C# / PowerShell Engine, Inputs &amp; Raw Logs</h3>
       <div class="data-grid">
         <div class="data-card">
-          <h4>MCMC Engine &amp; v4.3 Input</h4>
-          <p>IntCal20 calibrator, collapsed continuous-time MCMC sampler, and v4.3 catalogue input (supply <code>intcal20.14c</code> from intcal.org).</p>
-          <div><a href="code/Calibrator.cs" download>Calibrator.cs</a> &middot; <a href="code/StonehengeMCMC.cs" download>StonehengeMCMC.cs</a> &middot; <a href="inputs/dates.csv" download>dates.csv</a></div>
+          <h4>MCMC Engine &amp; v4.3 Inputs</h4>
+          <p>IntCal20 calibrator, collapsed continuous-time MCMC sampler, and v4.3 catalogue inputs (supply <code>intcal20.14c</code> from intcal.org).</p>
+          <div><a href="code/Calibrator.cs" download>Calibrator.cs</a> &middot; <a href="code/StonehengeMCMC.cs" download>StonehengeMCMC.cs</a> &middot; <a href="inputs/dates.csv" download>dates.csv</a> &middot; <a href="inputs/pairings.csv" download>pairings.csv</a></div>
         </div>
         <div class="data-card">
           <h4>All 8 MCMC Run Scripts</h4>
           <p>Path-neutralized scripts covering Stonehenge, landscape, Bluestone options, Wessex conundrums, Zero-Curation, and v4.3 Preseli.</p>
-          <div><a href="code/run_models.ps1" download>models</a> &middot; <a href="code/run_bluestone_options.ps1" download>bluestone</a> &middot; <a href="code/run_wessex_part1.ps1" download>wessex1</a> &middot; <a href="code/run_wessex_clean.ps1" download>wessex_clean</a> &middot; <a href="code/run_all_fresh.ps1" download>all_fresh</a> &middot; <a href="code/run_preseli_v43.ps1" download>preseli_v43</a></div>
+          <div><a href="code/run_models.ps1" download>models</a> &middot; <a href="code/run_landscape.ps1" download>landscape</a> &middot; <a href="code/run_bluestone_options.ps1" download>bluestone</a> &middot; <a href="code/run_wessex_part1.ps1" download>wessex1</a> &middot; <a href="code/run_wessex_part2.ps1" download>wessex2</a> &middot; <a href="code/run_wessex_clean.ps1" download>wessex_clean</a> &middot; <a href="code/run_all_fresh.ps1" download>all_fresh</a> &middot; <a href="code/run_preseli_v43.ps1" download>preseli_v43</a></div>
         </div>
         <div class="data-card">
-          <h4>Raw MCMC Output Logs</h4>
-          <p>Full text outputs including 2-chain convergence diagnostics, agreement indices, and posterior summaries.</p>
-          <div><a href="logs/bluestone_options_results.txt" download>bluestone</a> &middot; <a href="logs/all_fresh_results.txt" download>all_fresh</a> &middot; <a href="logs/preseli_v43_results.txt" download>preseli_v43</a> &middot; <a href="logs/wessex_part1_results.txt" download>wessex1</a> &middot; <a href="logs/wessex_clean_results.txt" download>wessex_clean</a></div>
+          <h4>All 8 Raw MCMC Output Logs</h4>
+          <p>Full UTF-8 text outputs including 2-chain convergence diagnostics, agreement indices, and posterior summaries.</p>
+          <div><a href="logs/model_results.txt" download>models</a> &middot; <a href="logs/landscape_results.txt" download>landscape</a> &middot; <a href="logs/bluestone_options_results.txt" download>bluestone</a> &middot; <a href="logs/wessex_part1_results.txt" download>wessex1</a> &middot; <a href="logs/wessex_part2_results.txt" download>wessex2</a> &middot; <a href="logs/wessex_clean_results.txt" download>wessex_clean</a> &middot; <a href="logs/all_fresh_results.txt" download>all_fresh</a> &middot; <a href="logs/preseli_v43_results.txt" download>preseli_v43</a></div>
         </div>
       </div>
 
@@ -841,7 +841,7 @@
         <li><strong>Bayliss, A. et al.</strong> (2017). Rings of fire and Grooved Ware settlement at West Kennet, Wiltshire. In P. Bickle et al. (eds), <em>The Neolithic of Europe: Papers in Honour of Alasdair Whittle</em>, pp. 249–278. Oxford: Oxbow Books.</li>
         <li><strong>Bevins, R.E., Pearce, N.J.G., Parker Pearson, M. &amp; Ixer, R.A.</strong> (2022). Identification of the source of dolerites used at the Waun Mawn stone circle in the Mynydd Preseli, west Wales and implications for the proposed link with Stonehenge. <em>Journal of Archaeological Science: Reports</em> 45: 103556.</li>
         <li><strong>Bird, D. et al.</strong> (2022). p3k14c, a synthetic global database of archaeological radiocarbon dates. <em>Scientific Data</em> 9: 27.</li>
-        <li><strong>Bronk Ramsey, C.</strong> (2009a). Bayesian analysis of radiocarbon dates. <em>Radiocarbon</em> 51(1): 337–360.</li>
+        <li><strong>Bronk Ramsey, C.</strong> (2009). Bayesian analysis of radiocarbon dates. <em>Radiocarbon</em> 51(1): 337–360.</li>
         <li><strong>Bronk Ramsey, C. &amp; Bayliss, A.</strong> (2000). Dating Stonehenge. In K. Lockyear et al. (eds), <em>CAA 96</em>, BAR S845, pp. 29–39. Oxford: Archaeopress.</li>
         <li><strong>Case, H.</strong> (1997). Stonehenge revisited. <em>Wiltshire Archaeological and Natural History Magazine</em> 90: 161–168.</li>
         <li><strong>Cleal, R.M.J., Walker, K.E. &amp; Montague, R.</strong> (1995). <em>Stonehenge in its Landscape: Twentieth-Century Excavations</em>. English Heritage Archaeological Report 10. London: English Heritage.</li>
@@ -849,8 +849,8 @@
         <li><strong>Craig, O.E. et al.</strong> (2015). Feeding Stonehenge: cuisine and consumption at the Late Neolithic site of Durrington Walls. <em>Antiquity</em> 89(347): 1096–1109.</li>
         <li><strong>Darvill, T.</strong> (2022). Mythical rings? Waun Mawn and Stonehenge Stage 1. <em>Antiquity</em> 96(390): 1515–1529.</li>
         <li><strong>Darvill, T., Marshall, P., Parker Pearson, M. &amp; Wainwright, G.</strong> (2012). Stonehenge remodelled. <em>Antiquity</em> 86(334): 1021–1040.</li>
-        <li><strong>Daw, T.</strong> (2026). <em>Wessex Neolithic Dates</em> (Version 4.3). Open radiocarbon and luminescence catalogue. https://chronology.sarsen.org/ (CC BY 4.0).</li>
-        <li><strong>Evans, J., Parker Pearson, M., Madgwick, R. et al.</strong> (2025). Isotope evidence for the Welsh origin of cattle remains deposited in Stonehenge's ditch terminals. <em>Journal of Archaeological Science</em> (2025).</li>
+        <li><strong>Daw, T.</strong> (2026). <em>Wessex Neolithic Dates: An Open Catalogue and Claim-by-Claim Audit of Published Radiocarbon and Luminescence Measurements</em> (Version 4.3). https://chronology.sarsen.org/ &middot; https://doi.org/10.13140/RG.2.2.30998.59201 (CC BY 4.0).</li>
+        <li><strong>Evans, J., Parker Pearson, M., Madgwick, R. et al.</strong> (2025). Sequential multi-isotope sampling through a <em>Bos taurus</em> tooth from Stonehenge, to assess comparative sources and incorporation times of strontium and lead. <em>Journal of Archaeological Science</em> 180: 106269. https://doi.org/10.1016/j.jas.2025.106269.</li>
         <li><strong>Gaffney, V. et al.</strong> (2020). A massive, Late Neolithic pit structure associated with Durrington Walls Henge. <em>Internet Archaeology</em> 55. https://doi.org/10.11141/ia.55.4.</li>
         <li><strong>Marshall, P., Darvill, T., Parker Pearson, M. &amp; Wainwright, G.</strong> (2012). <em>Stonehenge, Amesbury, Wiltshire: Chronological Modelling</em>. English Heritage Research Report Series 1-2012.</li>
         <li><strong>Marshall, P. et al.</strong> (2013). The Silbury chronology. In J. Leary, D. Field &amp; G. Campbell (eds), <em>Silbury Hill: The Largest Prehistoric Mound in Europe</em>, pp. 97–116. Swindon: English Heritage.</li>
@@ -862,8 +862,9 @@
         <li><strong>Parker Pearson, M. et al.</strong> (2019). Megalith quarries for Stonehenge's bluestones. <em>Antiquity</em> 93(367): 45–62.</li>
         <li><strong>Parker Pearson, M. et al.</strong> (2020). <em>Stonehenge for the Ancestors, Part 1: Landscape and Monuments</em>. Leiden: Sidestone Press.</li>
         <li><strong>Parker Pearson, M. et al.</strong> (2021). The original Stonehenge? A dismantled stone circle in the Preseli Hills of west Wales. <em>Antiquity</em> 95(379): 85–103.</li>
-        <li><strong>Parker Pearson, M. et al.</strong> (2022). <em>Stonehenge for the Ancestors, Part 2: Synthesis</em> (and Waun Mawn revised OSL chronology, <em>Antiquity</em> 96). Leiden: Sidestone Press.</li>
-        <li><strong>Pollard, J. et al.</strong> (2020). Re-assessing the chronology of the West Kennet palisade enclosures (see <code>WKP-C09</code> in <code>chronology.sarsen.org</code> v4.3).</li>
+        <li><strong>Parker Pearson, M. et al.</strong> (2022a). <em>Stonehenge for the Ancestors. Part 2: Synthesis</em>. Leiden: Sidestone Press.</li>
+        <li><strong>Parker Pearson, M. et al.</strong> (2022b). How Waun Mawn stone circle was designed and built, and when the Bluestones arrived at Stonehenge: a response to Darvill. <em>Antiquity</em> 96(390): 1530–1537. https://doi.org/10.15184/aqy.2022.132.</li>
+        <li><strong>Pollard, J. et al.</strong> (2020). <em>West Kennet Palisades, Avebury: an interim report on the Summer 2019 excavations</em>. Living with Monuments Project interim report.</li>
         <li><strong>Reimer, P.J. et al.</strong> (2020). The IntCal20 Northern Hemisphere radiocarbon age calibration curve (0–55 cal kBP). <em>Radiocarbon</em> 62(4): 725–757.</li>
         <li><strong>Serjeantson, D.</strong> (1995). Animal bone. In R.M.J. Cleal et al., <em>Stonehenge in its Landscape</em>, pp. 437–451. London: English Heritage.</li>
         <li><strong>Ward, G.K. &amp; Wilson, S.R.</strong> (1978). Procedures for comparing and combining radiocarbon age determinations: a critique. <em>Archaeometry</em> 20(1): 19–31.</li>

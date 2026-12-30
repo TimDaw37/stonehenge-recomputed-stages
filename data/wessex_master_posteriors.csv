@@ -1,4 +1,4 @@
-﻿epoch,monument,phase,region,model_basis,start_95_hi_bc,start_95_lo_bc,start_med_bc,end_95_hi_bc,end_95_lo_bc,end_med_bc,a_overall_pct,status_note
+epoch,monument,phase,region,model_basis,start_95_hi_bc,start_95_lo_bc,start_med_bc,end_95_hi_bc,end_95_lo_bc,end_med_bc,a_overall_pct,status_note
 I. Early Neo,Hambledon Hill,South Long Barrow,Dorset,11 audited dates (HMB-C02),3875,3650,3729,3490,3175,3369,98.1,Audited clean
 I. Early Neo,Fussells Lodge,Mortuary to Barrow (Model 3),Wiltshire,3 ancestral femurs as TPQ + Mortuary + Barrow,3710,3645,3663,3645,3565,3626,139.0,Barrow build 3655-3630 (med 3641)
 I. Early Neo,Windmill Hill,Primary Causewayed Enclosure,Avebury,43 audited dates (excl. 21 Not reliable),3690,3535,3648,3510,3350,3393,91.2,Bimodal start 3690-3630 (67%) / 3580-3535 (27%)
@@ -29,7 +29,7 @@ IV. Chalcolithic,Wessex Bell Beakers,Beaker Arrival Horizon,Wessex,16 dated indi
 IV. Chalcolithic,West Kennet Palisades,Pollard 2020 Packing Model,Avebury,7 primary packing bone/antler dates,2705,2325,2491,2335,1975,2197,87.0,Aligns with WKP Grooved Ware (2444->2217)
 IV. Chalcolithic,Mount Pleasant,Layer 5 Beaker Burning,Dorset,3 short-lived charcoal (ETH-92535..92537),2495,2340,2443,2460,2285,2401,78.7,Beaker sarsen destruction horizon
 IV. Chalcolithic,Bluestonehenge,Dismantling & Henge Ditch,Stonehenge,SF491 comb + Stoneholes A/C/J (SUERC-26460 TPQ),2460,2310,2394,2375,2210,2316,109.6,SF491 med 2327; synchronous w/ SH Ave & Silbury B end
-IV. Chalcolithic,Stonehenge,Stage 3a Q/R + Ave + BSH (Opt B1),Stonehenge,Q/R + Avenue + WA 2448 + Stonehole E + BSH,2480,2300,2387,2345,2200,2291,117.0,Resolves BSH dismantling alignment cleanly
+IV. Chalcolithic,Stonehenge,Stage 3a Q/R + Ave + BSH (Opt B1),Stonehenge,Q/R + Avenue + WA 2448 + Stonehole E + BSH,2480,2300,2387,2345,2200,2291,117.0,Resolves BSH dismantling timing cleanly
 IV. Chalcolithic,Woodhenge,Henge Ditch (Curated Pile),Stonehenge,ETH-103635 youngest of 6 antlers (T'=31.8),2515,2345,2426,2455,2210,2347,97.4,90.1% after Durrington Village; All-Fresh reverses to 2602->2400
 IV. Chalcolithic,Durrington Walls,Pit Circle 8A,Stonehenge,SUERC-92470 (Gaffney 2020),2455,2205,2380,2455,2205,2260,100.0,Med 2322; 99.9% after Durrington Village
 IV. Chalcolithic,Stonehenge,Stage 3b Q-Hole Slighting,Stonehenge,OxA-4901 pig humerus in top fill,2310,2140,2242,2310,2140,2242,117.0,Forces OxA-4900 to fail if not residual
