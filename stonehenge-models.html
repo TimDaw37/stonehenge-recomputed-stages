@@ -1,104 +1,11 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Stonehenge &amp; Landscape Chronology Explorer (IntCal20)</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-  <style>
-    :root {
-      --background: #f8f9fa;
-      --content: #ffffff;
-      --card: #ffffff;
-      --sidebar: #f1f3f5;
-      --border: #d8dee6;
-      --card-border: #e2e8f0;
-      --foreground: #181e26;
-      --muted-foreground: #5b6776;
-      --primary: #0f766e;
-      --primary-foreground: #ffffff;
-      --secondary: #e2e8f0;
-      --secondary-foreground: #1e293b;
-      --accent: #0f766e;
-      --link: #0f766e;
-      --success: #15803d;
-      --warning: #b45309;
-      --error: #b91c1c;
-      --chart-1: #2563a6;
-      --chart-2: #0f8a7a;
-      --chart-3: #d97724;
-      --chart-4: #c43d3d;
-      --chart-5: #2e7d52;
-      --chart-6: #7c4d98;
-    }
-    [data-theme="dark"] {
-      --background: #0f141b;
-      --content: #161d27;
-      --card: #161d27;
-      --sidebar: #111720;
-      --border: #2a3444;
-      --card-border: #253040;
-      --foreground: #edf2f7;
-      --muted-foreground: #94a3b8;
-      --primary: #2dd4bf;
-      --primary-foreground: #0f172a;
-      --secondary: #1e293b;
-      --secondary-foreground: #e2e8f0;
-      --accent: #2dd4bf;
-      --link: #38bdf8;
-      --success: #4ade80;
-      --warning: #fbbf24;
-      --error: #f87171;
-      --chart-1: #60a5fa;
-      --chart-2: #2dd4bf;
-      --chart-3: #fb923c;
-      --chart-4: #f87171;
-      --chart-5: #4ade80;
-      --chart-6: #c084fc;
-    }
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
-      background: var(--background);
-      color: var(--foreground);
-      font-size: 14px;
-    }
-    .site-nav {
-      background: var(--card);
-      border-bottom: 1px solid var(--border);
-      position: sticky;
-      top: 0;
-      z-index: 40;
-    }
-    .site-nav-inner {
-      max-width: 80rem;
-      margin: 0 auto;
-      padding: 0.65rem 1rem;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.75rem;
-      font-size: 13px;
-    }
-    .site-nav a {
-      color: var(--muted-foreground);
-      text-decoration: none;
-      padding: 0.3rem 0.65rem;
-      border-radius: 6px;
-      font-weight: 500;
-    }
-    .site-nav a:hover { color: var(--foreground); background: var(--background); }
-    .site-nav a.active { color: var(--primary-foreground); background: var(--primary); font-weight: 600; }
-    .theme-btn {
-      border: 1px solid var(--border);
-      background: var(--background);
-      color: var(--foreground);
-      padding: 0.25rem 0.65rem;
-      border-radius: 6px;
-      font-size: 12px;
-      cursor: pointer;
-    }
-  </style>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230f766e'/%3E%3Cpath d='M6 12h20v4H6zm3 4h4v10H9zm10 0h4v10h-4z' fill='%23ffffff'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="assets/explorer.css" />
   <style>
     .tab-btn[aria-selected="true"] {
       background: var(--primary);
@@ -125,17 +32,15 @@
   </style>
 </head>
 <body class="bg-[var(--background)] text-[var(--foreground)] antialiased m-0 p-0">
-  <nav class="site-nav">
+  <nav class="site-nav" aria-label="Site navigation">
     <div class="site-nav-inner">
-      <div style="display:flex;align-items:center;gap:0.5rem;font-weight:700;color:var(--foreground);">
-        <span style="color:var(--primary);">●</span> The Recomputed Stages of Stonehenge <span style="font-weight:400;color:var(--muted-foreground);font-size:12px;">(IntCal20 · v4.3)</span>
-      </div>
-      <div style="display:flex;flex-wrap:wrap;align-items:center;gap:0.35rem;">
-        <a href="index.html" class="">Narrative Paper</a>
+      <a href="index.html" class="site-brand"><span style="color:var(--primary);">&#9679;</span> The Recomputed Stages of Stonehenge <span style="font-weight:400;color:var(--muted-foreground);font-size:12px;">(IntCal20 &middot; v4.3)</span></a>
+      <div class="site-nav-links">
+        <a href="index.html" class="">Paper (Web Edition)</a>
         <a href="explorer.html" class="">20-Monument Explorer</a>
         <a href="stonehenge-models.html" class="active">Stonehenge Models &amp; SPDs</a>
-        <a href="index.html#open-data">Open CSVs &amp; Code</a>
-        <button type="button" id="theme-toggle" class="theme-btn">☾ Dark</button>
+        <a href="index.html#open-data">Open Data &amp; Code</a>
+        <button type="button" id="theme-toggle" class="theme-btn">Dark</button>
       </div>
     </div>
   </nav>
@@ -144,7 +49,7 @@
     <!-- Header -->
     <header class="flex flex-col md:flex-row md:items-end justify-between gap-3 pb-3 border-b border-[var(--border)]">
       <div class="space-y-1">
-        <p class="text-xs uppercase tracking-wider text-[var(--muted-foreground)] font-semibold">IntCal20 Bayesian MCMC Recomputation &middot; chronology.sarsen.org v4.2</p>
+        <p class="text-xs uppercase tracking-wider text-[var(--muted-foreground)] font-semibold">IntCal20 Bayesian MCMC Recomputation &middot; chronology.sarsen.org v4.3</p>
         <h1 class="text-xl font-bold tracking-tight">Stonehenge Stages &amp; Landscape Synchronization</h1>
       </div>
       <div class="flex flex-wrap items-center gap-2 text-xs">
@@ -172,9 +77,9 @@
 
       <div class="flex items-center gap-1.5 overflow-x-auto whitespace-nowrap text-xs" role="group" aria-label="Time zoom">
         <span class="text-[var(--muted-foreground)] mr-1">Zoom:</span>
-        <button type="button" data-range="3700,1300" aria-pressed="false" class="preset-btn px-2.5 py-1 rounded border border-[var(--border)] bg-[var(--card)]">Full (3700â€“1300)</button>
-        <button type="button" data-range="3150,1450" aria-pressed="true" class="preset-btn px-2.5 py-1 rounded border border-[var(--border)] bg-[var(--card)]">Stonehenge (3150â€“1450)</button>
-        <button type="button" data-range="2750,2000" aria-pressed="false" class="preset-btn px-2.5 py-1 rounded border border-[var(--border)] bg-[var(--card)]">Megalithic (2750â€“2000)</button>
+        <button type="button" data-range="3700,1300" aria-pressed="false" class="preset-btn px-2.5 py-1 rounded border border-[var(--border)] bg-[var(--card)]">Full (3700–1300)</button>
+        <button type="button" data-range="3150,1450" aria-pressed="true" class="preset-btn px-2.5 py-1 rounded border border-[var(--border)] bg-[var(--card)]">Stonehenge (3150–1450)</button>
+        <button type="button" data-range="2750,2000" aria-pressed="false" class="preset-btn px-2.5 py-1 rounded border border-[var(--border)] bg-[var(--card)]">Megalithic (2750–2000)</button>
       </div>
     </div>
 
@@ -184,7 +89,7 @@
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
           <div>
             <h2 class="text-sm font-semibold">Published Researcher Models vs. IntCal20 Recomputations</h2>
-            <p class="text-xs text-[var(--muted-foreground)]">Hover any bar or move across the chart for exact cal BC ranges and caveats. Dashed vertical guides mark our Strict Audit (M6) stage medians.</p>
+            <p class="text-xs text-[var(--muted-foreground)]">Hover any bar or move across the chart for exact cal BC ranges and caveats. Dashed vertical guides mark our Preferred Option B1 / Audited stage medians (A=117.0%). Standalone unscreened Cleal M1 (68.5%) and Case M2 (92.9%) are shown alongside audited Option B1 (117.0%) and Option B2 (115.8%).</p>
           </div>
           <div class="flex flex-wrap items-center gap-3 text-xs">
             <label class="flex items-center gap-1.5 cursor-pointer">
@@ -215,8 +120,8 @@
       <div id="models-inspector" class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">
         <div class="space-y-1">
           <div class="text-[var(--muted-foreground)] uppercase tracking-wider font-semibold">Selected Phase / Model</div>
-          <div id="insp-title" class="text-sm font-bold">Model M6: Strict Taphonomic Audit (IntCal20)</div>
-          <div id="insp-range" class="font-mono text-[var(--primary)] font-semibold">A_overall = 114.3% &middot; 6 stages (Z &amp; Y split)</div>
+          <div id="insp-title" class="text-sm font-bold">Preferred Option B1 (Q/R in St 3a w/ BSH, IntCal20)</div>
+          <div id="insp-range" class="font-mono text-[var(--primary)] font-semibold">A_overall = 117.0% &middot; Complete stratigraphic sequence (Z &amp; Y split)</div>
         </div>
         <div class="md:col-span-2 space-y-1">
           <div class="text-[var(--muted-foreground)] uppercase tracking-wider font-semibold">Archaeological &amp; Statistical Note</div>
@@ -248,16 +153,16 @@
       <!-- Landscape Key Findings Cards -->
       <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
         <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3.5 space-y-1.5">
-          <div class="font-semibold text-[var(--chart-2)]">1. Timber Prelude (2665â€“2570 cal BC)</div>
-          <p class="text-[var(--muted-foreground)] leading-relaxed">Woodhenge Rings Aâ€“C (med <strong>2615 cal BC</strong>) and Durrington MoD Posts (first med <strong>2633</strong>) pre-date both Stonehenge's Sarsen Circle (<strong>97.2%</strong>) and Durrington Walls Settlement (<strong>96.5%</strong>), arising during Stonehenge's 400-year structural hiatus.</p>
+          <div class="font-semibold text-[var(--chart-2)]">1. Timber Prelude (2665–2570 cal BC)</div>
+          <p class="text-[var(--muted-foreground)] leading-relaxed">Woodhenge Rings A–C (med <strong>2615 cal BC</strong>) and Durrington MoD Posts (first med <strong>2633</strong>) pre-date both Stonehenge's Sarsen Circle (<strong>97.2%</strong>) and Durrington Walls Settlement (<strong>96.5%</strong>), arising during Stonehenge's 400-year structural hiatus.</p>
         </div>
         <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3.5 space-y-1.5">
-          <div class="font-semibold text-[var(--chart-1)]">2. Great Synchronization (2575â€“2455 cal BC)</div>
-          <p class="text-[var(--muted-foreground)] leading-relaxed">Durrington Walls Settlement (bimodal <strong>2575â€“2540 / 2510â€“2475</strong> to <strong>2560â€“2525 / 2490â€“2455</strong>, med 2507â†’2480) overlaps directly with Stonehenge Stage 2 Sarsens (med <strong>2521</strong>; 53â€“66% synchronicity) and Woodhenge C14 cremation (med <strong>2529</strong>).</p>
+          <div class="font-semibold text-[var(--chart-1)]">2. Great Synchronization (2575–2455 cal BC)</div>
+          <p class="text-[var(--muted-foreground)] leading-relaxed">Durrington Walls Settlement (bimodal <strong>2575–2540 / 2510–2475</strong> to <strong>2560–2525 / 2490–2455</strong>, med 2507→2480) overlaps directly with Stonehenge Stage 2 Sarsens (med <strong>2521</strong>; 53–66% synchronicity) and Woodhenge C14 cremation (med <strong>2529</strong>).</p>
         </div>
         <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3.5 space-y-1.5">
-          <div class="font-semibold text-[var(--chart-3)]">3. Chalcolithic Remodelling (2450â€“2250 cal BC)</div>
-          <p class="text-[var(--muted-foreground)] leading-relaxed">After Durrington Settlement closes, four events fire together: Woodhenge Henge Ditch (med <strong>2388</strong>, 90% later), Bluestonehenge Dismantling (med <strong>2394â†’2316</strong>, 81% later), Stonehenge Stage 3 &amp; Avenue (med <strong>2347â†’2260</strong>), and Durrington Pit Circle 8A (med <strong>2322</strong>, 99.9% later).</p>
+          <div class="font-semibold text-[var(--chart-3)]">3. Chalcolithic Remodelling (2450–2250 cal BC)</div>
+          <p class="text-[var(--muted-foreground)] leading-relaxed">After Durrington Settlement closes, four events fire together: Woodhenge Henge Ditch (med <strong>2388</strong>, 90% later), Bluestonehenge Dismantling (med <strong>2394→2316</strong>, 81% later), Stonehenge Stage 3 &amp; Avenue (med <strong>2347→2260</strong>), and Durrington Pit Circle 8A (med <strong>2322</strong>, 99.9% later).</p>
         </div>
       </div>
 
@@ -320,18 +225,18 @@
           </div>
           <div class="p-3 rounded-lg bg-[var(--background)] border border-[var(--border)] space-y-1">
             <div class="font-semibold">Sarsen Residuality (M2 vs M3)</div>
-            <div class="font-mono text-[var(--primary)]">A=92.9% vs A=86.9%</div>
-            <p class="text-[var(--muted-foreground)]">Case's residuality model (M2, sarsens ~2380â€“2310 BC) achieves higher statistical agreement than Parker Pearson M3 (~2521 BC). Only taphonomy separates them.</p>
+            <div class="font-mono text-[var(--primary)]">B2: 115.8% vs B1: 117.0%</div>
+            <p class="text-[var(--muted-foreground)]">In standalone unscreened runs, Case M2 (A=92.9%) beats M3 (86.9%); in the audited Q/R-complete sequence, Option B1 (117.0%) and Case Option B2 (115.8%) are virtually tied.</p>
           </div>
           <div class="p-3 rounded-lg bg-[var(--background)] border border-[var(--border)] space-y-1">
             <div class="font-semibold">Bluestonehenge Erection</div>
             <div class="font-mono text-[var(--error)]">SUERC-26460 Rejected</div>
-            <p class="text-[var(--muted-foreground)]">Pig bone SUERC-26460 (4040&plusmn;35) is a TPQ for stone removal, not erection. Only dismantling / henge ditch is dated (2460â€“2275 cal BC, A=109.6%).</p>
+            <p class="text-[var(--muted-foreground)]">Pig bone SUERC-26460 (4040&plusmn;35) is a TPQ for stone removal, not erection. Only dismantling / henge ditch is dated (2460–2210 cal BC, A=109.6%).</p>
           </div>
           <div class="p-3 rounded-lg bg-[var(--background)] border border-[var(--border)] space-y-1">
             <div class="font-semibold">Z vs. Y Holes Paradox</div>
             <div class="font-mono text-[var(--chart-5)]">301 yr Gap (100%)</div>
-            <p class="text-[var(--muted-foreground)]">Z Hole (OxA-4836, med 1843) and Y Hole 30 (UB-3823, med 1566) are 301 yr apartâ€”twice the Stage 2&rarr;3 gapâ€”unless OxA-4836 was curated like Y Hole's antlers (T'=24.1).</p>
+            <p class="text-[var(--muted-foreground)]">Z Hole (OxA-4836, med 1843) and Y Hole 30 (UB-3823, med 1566) are 301 yr apart—twice the Stage 2&rarr;3 gap—unless OxA-4836 was curated like Y Hole's antlers (T'=24.1).</p>
           </div>
         </div>
       </div>
@@ -355,7 +260,7 @@
       {
         id: 'atkinson', label: 'Atkinson (1956/79)', sub: 'Typology + early 14C', historical: true, agree: 'Pre-AMS',
         bars: [
-          { stage: 1, name: 'Period I', s: 2800, e: 2100, note: 'Ditch, bank, Aubrey Holes, Heel Stone. Pre-calibration typology shifted ~500â€“1000 yr too late.' },
+          { stage: 1, name: 'Period I', s: 2800, e: 2100, note: 'Ditch, bank, Aubrey Holes, Heel Stone. Pre-calibration typology shifted ~500–1000 yr too late.' },
           { stage: 2, name: 'Period II', s: 2100, e: 1700, note: 'Timber settings & refilling of Aubrey Holes.' },
           { stage: 3, name: 'IIIa (Q/R)', s: 1700, e: 1600, note: 'Bluestones in Q & R holes.' },
           { stage: 2, name: 'IIIb (Sarsens)', s: 1600, e: 1500, note: 'Sarsen Circle & Trilithons placed ~1000 yr later than IntCal20.' },
@@ -368,12 +273,12 @@
           { stage: 1, name: 'Ph 1 Ditch', s: 3015, e: 2935, note: 'First AMS Bayesian model of primary ditch antlers (Bayliss et al. 1997).' },
           { stage: 2, name: '3ii Circle', s: 2620, e: 2480, note: 'Sarsen Circle (UB-3821) placed earlier than Trilithons.' },
           { stage: 3, name: '3ii Trilithons', s: 2440, e: 2100, note: 'Included OxA-4839 & BM-46 in Great Trilithon ramp, pulling Trilithons younger.' },
-          { stage: 4, name: '3ivâ€“v Bluestones', s: 2280, e: 1930, note: 'Bluestone Circle (2280â€“2030) & Horseshoe (2270â€“1930).' },
-          { stage: 5, name: '3vi Z/Y', s: 2030, e: 1520, note: 'Z Holes (2030â€“1750); Y Holes (1640â€“1520).' }
+          { stage: 4, name: '3iv–v Bluestones', s: 2280, e: 1930, note: 'Bluestone Circle (2280–2030) & Horseshoe (2270–1930).' },
+          { stage: 5, name: '3vi Z/Y', s: 2030, e: 1520, note: 'Z Holes (2030–1750); Y Holes (1640–1520).' }
         ]
       },
       {
-        id: 'm1_i20', label: 'Recomputed M1 (Cleal)', sub: 'IntCal20 Â· A=68.5%', historical: false, agree: '68.5%',
+        id: 'm1_i20', label: 'Standalone M1 (Cleal unscreened)', sub: 'IntCal20 · A=68.5%', historical: false, agree: '68.5%',
         bars: [
           { stage: 1, name: 'Ditch', s: 3010, e: 2930, med: 2968, note: 'IntCal20 primary ditch digging (med 2968 cal BC).' },
           { stage: 2, name: 'Circle', s: 2580, e: 2470, med: 2526, note: 'UB-3821 Sarsen Circle (med 2526 cal BC).' },
@@ -384,10 +289,10 @@
         ]
       },
       {
-        id: 'm2_i20', label: 'Recomputed M2 (Case)', sub: 'IntCal20 Â· Residual TPQs Â· A=92.9%', historical: false, agree: '92.9%',
+        id: 'm2_i20', label: 'Standalone M2 (Case unscreened)', sub: 'IntCal20 · Residual TPQs · A=92.9%', historical: false, agree: '92.9%',
         bars: [
           { stage: 1, name: 'Ditch', s: 3010, e: 2930, med: 2968, note: 'Primary ditch digging (med 2968 cal BC).' },
-          { stage: 2, name: 'Sarsens (TPQ)', s: 2545, e: 2205, med: 2313, note: 'Case (1997): treats UB-3821, OxA-4840, OxA-4837 as residual TPQs! Shifts sarsens ~190 yr younger (med 2380â€“2313) with HIGHER agreement (A=92.9%) than M3!' },
+          { stage: 2, name: 'Sarsens (TPQ)', s: 2545, e: 2205, med: 2313, note: 'Case (1997): treats UB-3821, OxA-4840, OxA-4837 as residual TPQs! Shifts sarsens ~190 yr younger (med 2380–2313) with HIGHER agreement (A=92.9%) than M3!' },
           { stage: 4, name: 'Bluestones', s: 2235, e: 1935, med: 2110, note: 'OxA-4900 treated as residual TPQ; OxA-4878 med 2168, OxA-4877 med 2052.' },
           { stage: 5, name: 'Z Holes', s: 1975, e: 1740, med: 1843, note: 'OxA-4836 (med 1843).' },
           { stage: 5, name: 'Y Holes', s: 1615, e: 1515, med: 1566, note: 'UB-3823 (med 1566).' }
@@ -396,62 +301,62 @@
       {
         id: 'darvill12', label: 'Darvill et al. (2012)', sub: 'IntCal09 (Published 5-Stage)', historical: true, agree: 'Pub',
         bars: [
-          { stage: 1, name: 'Stage 1', s: 3100, e: 2755, note: 'Published STO-C85: 3100â€“2920 to 2965â€“2755 cal BC (ditch, bank, Aubrey Holes).' },
-          { stage: 2, name: 'Stage 2', s: 2760, e: 2300, note: 'Published STO-C86: 2760â€“2510 to 2470â€“2300 cal BC (Sarsen Circle, Trilithons, Q/R, Stonehole E).' },
-          { stage: 3, name: 'Stage 3', s: 2405, e: 2100, note: 'Published STO-C87: 2405â€“2225 to 2300â€“2100 cal BC (Avenue, WA 2448, Beaker burial).' },
-          { stage: 4, name: 'Stage 4', s: 2210, e: 1925, note: 'Published STO-C88: 2210â€“2030 to 2160â€“1925 cal BC (Bluestone Circle & Oval).' },
-          { stage: 5, name: 'Stage 5', s: 2010, e: 1450, note: 'Published STO-C89: 2010â€“1745 to 1620â€“1450 cal BC (Z & Y Holes).' }
+          { stage: 1, name: 'Stage 1', s: 3100, e: 2755, note: 'Published STO-C85: 3100–2920 to 2965–2755 cal BC (ditch, bank, Aubrey Holes).' },
+          { stage: 2, name: 'Stage 2', s: 2760, e: 2300, note: 'Published STO-C86: 2760–2510 to 2470–2300 cal BC (Sarsen Circle, Trilithons, Q/R, Stonehole E).' },
+          { stage: 3, name: 'Stage 3', s: 2405, e: 2100, note: 'Published STO-C87: 2405–2225 to 2300–2100 cal BC (Avenue, WA 2448, Beaker burial).' },
+          { stage: 4, name: 'Stage 4', s: 2210, e: 1925, note: 'Published STO-C88: 2210–2030 to 2160–1925 cal BC (Bluestone Circle & Oval).' },
+          { stage: 5, name: 'Stage 5', s: 2010, e: 1450, note: 'Published STO-C89: 2010–1745 to 1620–1450 cal BC (Z & Y Holes).' }
         ]
       },
       {
         id: 'pp2020', label: 'Parker Pearson (2020/22)', sub: 'IntCal13 (Table 11.7 / 2.1)', historical: true, agree: 'Pub',
         bars: [
-          { stage: 1, name: 'Stage 1', s: 3080, e: 2755, note: 'Published STO-C113 / PP2-C14: 3080â€“2950 to 2865â€“2755 cal BC (adds Willis 2016 cremations).' },
-          { stage: 2, name: 'Stage 2', s: 2740, e: 2300, note: 'Published STO-C114: 2740â€“2505 to 2470â€“2300 cal BC.' },
-          { stage: 3, name: 'Stage 3', s: 2400, e: 2100, note: 'Published STO-C115: 2400â€“2220 to 2300â€“2100 cal BC (contradicts book heading c. 2480â€“2280).' },
-          { stage: 4, name: 'Stage 4', s: 2210, e: 1920, note: 'Published STO-C116: 2210â€“2030 to 2155â€“1920 cal BC.' },
-          { stage: 5, name: 'Stage 5', s: 1980, e: 1465, note: 'Published STO-C117: 1980â€“1745 (94%) to 1620â€“1465 cal BC.' }
+          { stage: 1, name: 'Stage 1', s: 3080, e: 2755, note: 'Published STO-C113 / PP2-C14: 3080–2950 to 2865–2755 cal BC (adds Willis 2016 cremations).' },
+          { stage: 2, name: 'Stage 2', s: 2740, e: 2300, note: 'Published STO-C114: 2740–2505 to 2470–2300 cal BC.' },
+          { stage: 3, name: 'Stage 3', s: 2400, e: 2100, note: 'Published STO-C115: 2400–2220 to 2300–2100 cal BC (contradicts book heading c. 2480–2280).' },
+          { stage: 4, name: 'Stage 4', s: 2210, e: 1920, note: 'Published STO-C116: 2210–2030 to 2155–1920 cal BC.' },
+          { stage: 5, name: 'Stage 5', s: 1980, e: 1465, note: 'Published STO-C117: 1980–1745 (94%) to 1620–1465 cal BC.' }
         ]
       },
       {
-        id: 'm5b_i20', label: 'Recomputed M5b (PP+Willis)', sub: 'IntCal20 Â· A=85.5%', historical: false, agree: '85.5%',
+        id: 'm5b_i20', label: 'Recomputed M5b (PP+Willis)', sub: 'IntCal20 · A=85.5%', historical: false, agree: '85.5%',
         bars: [
-          { stage: 1, name: 'St 1 (+Crem)', s: 3016, e: 2835, s95: 3065, e95: 2790, note: 'Start 3065â€“2965 (med 3016) to End 2860â€“2790 (med 2835). Uniform prior compresses plateau cremations onto 2860â€“2810 shoulder.' },
-          { stage: 2, name: 'Stage 2', s: 2570, e: 2414, s95: 2735, e95: 2300, note: 'Start 2735â€“2475 (med 2570) to End 2495â€“2300 (med 2414). Stonehole E OxA-4838 drags end younger.' },
-          { stage: 3, name: 'Stage 3', s: 2330, e: 2260, s95: 2435, e95: 2180, note: 'Start 2435â€“2230 (med 2330) to End 2335â€“2180 (med 2260). Confirms Table 2.1 over p. 108 heading.' },
-          { stage: 4, name: 'Stage 4', s: 2209, e: 2099, s95: 2310, e95: 1905, note: 'Start 2310â€“2135 (med 2209) to End 2205â€“1905 (med 2099). OxA-4900 fails agreement (A=43%).' },
-          { stage: 5, name: 'Stage 5', s: 1895, e: 1521, s95: 2090, e95: 1335, note: 'Start 2090â€“1750 (med 1895) to End 1615â€“1335 (med 1521). Merges Z & Y across 301 yr gap.' }
+          { stage: 1, name: 'St 1 (+Crem)', s: 3016, e: 2835, s95: 3065, e95: 2790, note: 'Start 3065–2965 (med 3016) to End 2860–2790 (med 2835). Uniform prior compresses plateau cremations onto 2860–2810 shoulder.' },
+          { stage: 2, name: 'Stage 2', s: 2570, e: 2414, s95: 2735, e95: 2300, note: 'Start 2735–2475 (med 2570) to End 2495–2300 (med 2414). Stonehole E OxA-4838 drags end younger.' },
+          { stage: 3, name: 'Stage 3', s: 2330, e: 2260, s95: 2435, e95: 2180, note: 'Start 2435–2230 (med 2330) to End 2335–2180 (med 2260). Confirms Table 2.1 over p. 108 heading.' },
+          { stage: 4, name: 'Stage 4', s: 2209, e: 2099, s95: 2310, e95: 1905, note: 'Start 2310–2135 (med 2209) to End 2205–1905 (med 2099). OxA-4900 fails agreement (A=43%).' },
+          { stage: 5, name: 'Stage 5', s: 1895, e: 1521, s95: 2090, e95: 1335, note: 'Start 2090–1750 (med 1895) to End 1615–1335 (med 1521). Merges Z & Y across 301 yr gap.' }
         ]
       },
       {
-        id: 'm6_i20', label: 'Recomputed M6 (Strict Audit)', sub: 'IntCal20 Â· 6 Stages Â· A=114.3%', historical: false, agree: '114.3%',
+        id: 'm6_i20', label: 'Option B1 / Audited M6 (Preferred)', sub: 'IntCal20 · Q/R in St 3a · A=117.0% (M6: 114.3%)', historical: false, agree: '117.0%',
         bars: [
-          { stage: 1, name: 'St 1 Ditch', s: 2995, e: 2936, s95: 3070, e95: 2865, note: '5 Sound Belfast antlers only (Ditch digging 3010â€“2925, med 2969; A=118.7%). Cemetery runs 3003â€“2825.' },
-          { stage: 2, name: 'St 2 Sarsens', s: 2562, e: 2458, s95: 2775, e95: 2335, note: 'Sarsen Circle (UB-3821) + Trilithons (OxA-4840) only (Stonehole E moved to St 3). 68%: 2605â€“2410 cal BC!' },
-          { stage: 3, name: 'St 3 Ave/E', s: 2347, e: 2260, s95: 2470, e95: 2160, note: 'Avenue, Pit WA 2448, Stonehole E (OxA-4838), Beaker burial (OxA-only); OxA-4837 & Q-hole OxA-4901 as TPQs.' },
-          { stage: 4, name: 'St 4 Blue', s: 2161, e: 2053, s95: 2275, e95: 1910, note: 'OxA-4878 & OxA-4877 with OxA-4900 strictly as residual TPQ. Shifts ~50 yr younger and lifts A_overall to 114.3%!' },
-          { stage: 5, name: '5a Z Holes', s: 1927, e: 1780, s95: 2090, e95: 1595, note: 'Split from Y Holes: OxA-4836 med 1843 (1975â€“1740). 301 yr older than Y Hole 30 unless curated.' },
-          { stage: 5, name: '5b Y Holes', s: 1610, e: 1508, s95: 1765, e95: 1295, note: 'Youngest stacked antler UB-3823 (1615â€“1515, med 1566); curated UB-3824 & UB-3822 strictly TPQs.' }
+          { stage: 1, name: 'St 1 Ditch', s: 2995, e: 2936, s95: 3070, e95: 2865, note: '5 Sound Belfast antlers only (Ditch digging 3010–2925, med 2969; A=118.7%). Cemetery runs 3003–2825.' },
+          { stage: 2, name: 'St 2 Sarsens', s: 2562, e: 2458, s95: 2775, e95: 2335, note: 'Sarsen Circle (UB-3821) + Trilithons (OxA-4840) only (Stonehole E moved to St 3). 68%: 2605–2410 cal BC!' },
+          { stage: 3, name: '3a Q/R+Ave+BSH', s: 2387, e: 2291, s95: 2480, e95: 2200, note: 'Preferred Option B1 (A=117.0%): Bluestonehenge dismantled (SF491 med 2327) into Q/R Double Circle via Avenue, followed by Stage 3b Q-Hole slighting (OxA-4901, med 2242).' },
+          { stage: 4, name: 'St 4 Blue', s: 2181, e: 2054, s95: 2285, e95: 1975, note: 'OxA-4878 & OxA-4877 with OxA-4900 strictly as residual TPQ. Shifts ~50 yr younger and lifts A_overall to 117.0% (Option B1) / 114.3% (M6).' },
+          { stage: 5, name: '5a Z Holes', s: 1927, e: 1780, s95: 2090, e95: 1595, note: 'Split from Y Holes: OxA-4836 med 1843 (1975–1740). 301 yr older than Y Hole 30 unless curated.' },
+          { stage: 5, name: '5b Y Holes', s: 1610, e: 1508, s95: 1765, e95: 1295, note: 'Youngest stacked antler UB-3823 (1615–1515, med 1566); curated UB-3824 & UB-3822 strictly TPQs.' }
         ]
       }
     ];
 
     const LANDSCAPE_ROWS = [
       {
-        site: 'Greater & Lesser Cursus', sub: 'Earlyâ€“Mid Neolithic', color: 'var(--chart-6)',
+        site: 'Greater & Lesser Cursus', sub: 'Early–Mid Neolithic', color: 'var(--chart-6)',
         bars: [
-          { name: 'Greater Cursus (SF17)', s: 3530, e: 3375, med: 3434, note: 'Sound antler pick R_Combine (4705.5Â±24 BP): 3620â€“3375 cal BC (med 3434).' },
-          { name: 'Lesser Cursus Ph1â€“2', s: 3530, e: 3335, med: 3375, note: 'Ph 1 OxA-1404 (med 3483) â†’ Ph 2 antler rake (med 3375).' },
+          { name: 'Greater Cursus (SF17)', s: 3530, e: 3375, med: 3434, note: 'Sound antler pick R_Combine (4705.5±24 BP): 3620–3375 cal BC (med 3434).' },
+          { name: 'Lesser Cursus Ph1–2', s: 3530, e: 3335, med: 3375, note: 'Ph 1 OxA-1404 (med 3483) → Ph 2 antler rake (med 3375).' },
           { name: 'Embayment/Slighting', s: 2865, e: 2500, med: 2673, note: 'Late Neolithic return to Greater (OxA-1403) & Lesser Cursus (OxA-1406).' }
         ]
       },
       {
         site: 'Stonehenge (Model M6)', sub: '6-Stage Strict Audit', color: 'var(--chart-1)',
         bars: [
-          { name: 'Ditch (Sound)', s: 3010, e: 2925, med: 2969, note: '5 Sound UB antlers + 3 TAQ: 3010â€“2925 cal BC (med 2969).' },
-          { name: 'Cremations', s: 3003, e: 2825, s95: 3070, e95: 2750, note: 'Uniform cemetery (excl. OxA-17958): 3070â€“2950 to 2860â€“2750 cal BC.' },
+          { name: 'Ditch (Sound)', s: 3010, e: 2925, med: 2969, note: '5 Sound UB antlers + 3 TAQ: 3010–2925 cal BC (med 2969).' },
+          { name: 'Cremations', s: 3003, e: 2825, s95: 3070, e95: 2750, note: 'Uniform cemetery (excl. OxA-17958): 3070–2950 to 2860–2750 cal BC.' },
           { name: 'St 2 Sarsens', s: 2562, e: 2458, s95: 2775, e95: 2335, note: 'Sarsen Circle & Trilithons (med 2521 cal BC).' },
-          { name: 'St 3 Avenue/E', s: 2347, e: 2260, s95: 2470, e95: 2160, note: 'Avenue (med 2376â†’2252), WA 2448, Stonehole E, Beaker burial.' },
+          { name: 'St 3 Avenue/E', s: 2347, e: 2260, s95: 2470, e95: 2160, note: 'Avenue (med 2376→2252), WA 2448, Stonehole E, Beaker burial.' },
           { name: 'St 4 Bluestones', s: 2161, e: 2053, s95: 2275, e95: 1910, note: 'Final Bluestone Circle & Horseshoe (OxA-4900 TPQ).' },
           { name: '5a Z', s: 1927, e: 1780, s95: 2090, e95: 1595, note: 'Z Holes (OxA-4836 med 1843).' },
           { name: '5b Y', s: 1610, e: 1508, s95: 1765, e95: 1295, note: 'Y Hole 30 (UB-3823 med 1566).' }
@@ -464,21 +369,21 @@
         ]
       },
       {
-        site: 'Woodhenge (Marshall 2024)', sub: 'Timber â†’ Ditch (A=97.4%)', color: 'var(--chart-3)',
+        site: 'Woodhenge (Marshall 2024)', sub: 'Timber → Ditch (A=97.4%)', color: 'var(--chart-3)',
         bars: [
-          { name: 'Timber Rings Aâ€“C', s: 2666, e: 2615, s95: 2755, e95: 2555, note: '6 oak sapwood posts (unitary med 2615 cal BC): 97.2% older than Stonehenge Sarsen Circle & 96.5% older than Durrington Settlement!' },
-          { name: 'C14 Crem', s: 2575, e: 2470, med: 2529, note: 'Posthole C14 cremation (OxA-19047, med 2529 cal BC) â€” synchronous with Stonehenge Sarsens.' },
+          { name: 'Timber Rings A–C', s: 2666, e: 2615, s95: 2755, e95: 2555, note: '6 oak sapwood posts (unitary med 2615 cal BC): 97.2% older than Stonehenge Sarsen Circle & 96.5% older than Durrington Settlement!' },
+          { name: 'C14 Crem', s: 2575, e: 2470, med: 2529, note: 'Posthole C14 cremation (OxA-19047, med 2529 cal BC) — synchronous with Stonehenge Sarsens.' },
           { name: 'Henge Ditch', s: 2426, e: 2347, s95: 2515, e95: 2210, note: 'Dug ~200 yr after timber circle (ETH-103635 med 2388; 6 ditch antlers T\'=31.8 curated). 90.1% after Durrington Settlement end!' },
           { name: 'Silt', s: 2290, e: 2135, s95: 2345, e95: 2035, note: 'Primary silting BM-678 (med 2201).' }
         ]
       },
       {
-        site: 'Durrington Walls', sub: 'MoD Posts Â· Village Â· Pit Circle', color: 'var(--chart-2)',
+        site: 'Durrington Walls', sub: 'MoD Posts · Village · Pit Circle', color: 'var(--chart-2)',
         bars: [
           { name: 'MoD Posts', s: 2633, e: 2438, s95: 2705, e95: 2340, note: 'Pre-henge post alignments (Barclay 2018, 9 dates): begins ~2633 cal BC alongside Woodhenge.' },
-          { name: 'Village (SRP)', s: 2507, e: 2480, s95: 2575, e95: 2455, note: '35-date SRP core (bimodal 2575â€“2540 / 2510â€“2475 to 2560â€“2525 / 2490â€“2455, ~25â€“30 yr span). Synchronous with Stonehenge Sarsens (53â€“66%). Note: 31 dates await SRP Vol. 3.' },
+          { name: 'Village (SRP)', s: 2507, e: 2480, s95: 2575, e95: 2455, note: '35-date SRP core (bimodal 2575–2540 / 2510–2475 to 2560–2525 / 2490–2455, ~25–30 yr span). Synchronous with Stonehenge Sarsens (53–66%). Note: 31 dates await SRP Vol. 3.' },
           { name: 'Pit Circle 8A', s: 2455, e: 2205, med: 2322, note: 'Gaffney 2020/25 Pit 8A bone SUERC-92470 (med 2322 cal BC): 99.9% after Durrington Settlement end; 96.8% before Stonehenge St 4.' },
-          { name: 'EBA Skulls', s: 1895, e: 1787, s95: 2135, e95: 1690, note: 'Southern Circle PH79 skulls & ditch hearths (med 1895â†’1787) â€” overlaps Stonehenge Z Holes (med 1843).' }
+          { name: 'EBA Skulls', s: 1895, e: 1787, s95: 2135, e95: 1690, note: 'Southern Circle PH79 skulls & ditch hearths (med 1895→1787) — overlaps Stonehenge Z Holes (med 1843).' }
         ]
       },
       {
@@ -490,12 +395,12 @@
     ];
 
     const GAP_TESTS = [
-      { label: 'St 1 Ditch â†’ St 2 Sarsens', med: 410, lo: 327, hi: 491, p0: 100.0, verdict: 'Definite ~410 yr hiatus' },
-      { label: 'St 1 Cremations â†’ St 2 Sarsens', med: 292, lo: 207, hi: 360, p0: 99.9, verdict: 'Definite hiatus (uniform)' },
-      { label: 'St 2 Sarsens â†’ St 3 Ave/WA2448', med: 134, lo: -27, hi: 265, p0: 95.7, verdict: 'Crosses 0 yr at 95%' },
-      { label: 'St 3 â†’ St 4 Final Bluestones', med: 114, lo: -40, hi: 251, p0: 93.7, verdict: 'Crosses 0 yr at 95%' },
-      { label: 'St 4 Bluestones â†’ 5a Z Holes', med: 211, lo: 25, hi: 391, p0: 98.6, verdict: 'Genuine ~210 yr hiatus' },
-      { label: '5a Z Holes â†’ 5b Y Holes', med: 301, lo: 163, hi: 453, p0: 100.0, verdict: 'Definite ~300 yr split' }
+      { label: 'St 1 Ditch → St 2 Sarsens', med: 410, lo: 327, hi: 491, p0: 100.0, verdict: 'Definite ~410 yr hiatus' },
+      { label: 'St 1 Cremations → St 2 Sarsens', med: 292, lo: 207, hi: 360, p0: 99.9, verdict: 'Definite hiatus (uniform)' },
+      { label: 'St 2 Sarsens → St 3 Ave/WA2448', med: 134, lo: -27, hi: 265, p0: 95.7, verdict: 'Crosses 0 yr at 95%' },
+      { label: 'St 3 → St 4 Final Bluestones', med: 114, lo: -40, hi: 251, p0: 93.7, verdict: 'Crosses 0 yr at 95%' },
+      { label: 'St 4 Bluestones → 5a Z Holes', med: 211, lo: 25, hi: 391, p0: 98.6, verdict: 'Genuine ~210 yr hiatus' },
+      { label: '5a Z Holes → 5b Y Holes', med: 301, lo: 163, hi: 453, p0: 100.0, verdict: 'Definite ~300 yr split' }
     ];
 
     const ORDERING_ROWS = [
@@ -602,7 +507,7 @@
         const maxAll = Math.max(...VIZ.spds.sh_all);
         svg += `<line x1="${left}" y1="${yTop - 2}" x2="${left + plotW}" y2="${yTop - 2}" stroke="var(--border)" />`;
         svg += `<text x="6" y="${yTop + 20}" fill="var(--foreground)" font-weight="600">Unconstrained SPD</text>`;
-        svg += `<text x="6" y="${yTop + 36}" fill="var(--muted-foreground)">Dark=Struct Â· Light=All</text>`;
+        svg += `<text x="6" y="${yTop + 36}" fill="var(--muted-foreground)">Dark=Struct · Light=All</text>`;
         svg += `<g clip-path="url(#clip-m)">`;
         svg += buildAreaPath(VIZ.spds.sh_all, maxAll, left, plotW, yTop + 6, yBot, 'var(--chart-1)', 0.25, true);
         svg += buildAreaPath(VIZ.spds.sh_struct, maxAll, left, plotW, yTop + 6, yBot, 'var(--chart-2)', 0.72, true);
@@ -622,9 +527,9 @@
         const show = () => {
           const m = MODELS_DATA.find(x => x.id === el.dataset.mid);
           const b = m.bars[+el.dataset.bi];
-          document.getElementById('insp-title').textContent = `${m.label} â€” ${b.name}`;
-          const rStr = b.s95 ? `Medians: ${b.s}â†’${b.e} cal BC (95% outer bounds: ${b.s95}â€“${b.e95} cal BC)` : `${b.s}â€“${b.e} cal BC${b.med ? ` (med ${b.med})` : ''}`;
-          document.getElementById('insp-range').textContent = `${rStr} Â· Model Agreement: ${m.agree}`;
+          document.getElementById('insp-title').textContent = `${m.label} — ${b.name}`;
+          const rStr = b.s95 ? `Medians: ${b.s}→${b.e} cal BC (95% outer bounds: ${b.s95}–${b.e95} cal BC)` : `${b.s}–${b.e} cal BC${b.med ? ` (med ${b.med})` : ''}`;
+          document.getElementById('insp-range').textContent = `${rStr} · Model Agreement: ${m.agree}`;
           document.getElementById('insp-desc').textContent = b.note;
         };
         el.addEventListener('mouseenter', show);
@@ -720,7 +625,7 @@
           }
           const x1 = xScale(b.s, left, plotW), x2 = xScale(b.e, left, plotW);
           const bw = Math.max(5, x2 - x1);
-          svg += `<rect class="bar-hit" x="${x1}" y="${y + 24}" width="${bw}" height="20" rx="4" fill="${r.color}" fill-opacity="0.86"><title>${r.site} â€” ${b.name}: ${b.note}</title></rect>`;
+          svg += `<rect class="bar-hit" x="${x1}" y="${y + 24}" width="${bw}" height="20" rx="4" fill="${r.color}" fill-opacity="0.86"><title>${r.site} — ${b.name}: ${b.note}</title></rect>`;
           if (bw > 48) {
             svg += `<text x="${x1 + bw / 2}" y="${y + 38}" text-anchor="middle" fill="var(--background)" font-weight="600" style="pointer-events:none">${b.name}</text>`;
           }
@@ -853,7 +758,7 @@
       if (btn) {
         const sync = () => {
           const dk = document.documentElement.getAttribute('data-theme') === 'dark';
-          btn.textContent = dk ? '☀ Light' : '☾ Dark';
+          btn.textContent = dk ? 'Light' : 'Dark';
         };
         sync();
         btn.addEventListener('click', () => {
@@ -867,4 +772,3 @@
   </script>
 </body>
 </html>
-

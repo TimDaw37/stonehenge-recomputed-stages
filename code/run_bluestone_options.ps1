@@ -2,8 +2,8 @@
 $scratch = $PSScriptRoot
 Add-Type -Path "$scratch\Calibrator.cs", "$scratch\StonehengeMCMC.cs"
 
-$eng = New-Object StonehengeEngine("$scratch\data\intcal20.14c")
-$allDates = Import-Csv "$scratch\data\dates.csv"
+$eng = New-Object StonehengeEngine("$PSScriptRoot\..\inputs\intcal20.14c")
+$allDates = Import-Csv "$PSScriptRoot\..\inputs\dates.csv"
 $dm = @{}
 foreach ($r in $allDates) { if ($r.uncal_age_bp -match '^\d+$') { $dm[$r.lab_code] = $r } }
 
@@ -45,7 +45,7 @@ $pit056   = Comb "AvenuePit056" @('OxA-20011','OxA-20350','SUERC-23205')
 $bshDates = @($bshSF491, (GetRD 'SUERC-32162'), (GetRD 'OxA-21278'), (GetRD 'SUERC-27051'))
 $st3Core  = @((GetRD 'OxA-4839'), (GetRD 'OxA-4838'), $beakerOx, (GetRD 'OxA-4884'), (GetRD 'OxA-4905'), $pit056)
 
-# OPTION A: Parker Pearson (2020/22) — St 2 Sarsens (+Q/R) -> St 3 (BSH Dismantling + Avenue + WA2448 + E; Q-hole slighting TPQ) -> St 4 Bluestone Circle & Horseshoe (OxA-4900 residual TPQ) -> 5a Z -> 5b Y
+# OPTION A: Parker Pearson (2020/22) -- St 2 Sarsens (+Q/R) -> St 3 (BSH Dismantling + Avenue + WA2448 + E; Q-hole slighting TPQ) -> St 4 Bluestone Circle & Horseshoe (OxA-4900 residual TPQ) -> 5a Z -> 5b Y
 $optA = $eng.RunSequencePhases("Option A: PP 2020/22 (BSH -> St 3 Central Setting; OxA-4900 TPQ)", (Make-PhaseList @(
     (Make-Phase "St 2 Sarsens" @((GetRD 'UB-3821'), (GetRD 'OxA-4840')) @((GetRD 'OxA-V-2232-51'))),
     (Make-Phase "St 3 BSH+Ave+WA2448" ($bshDates + $st3Core) @((GetRD 'SUERC-26460'), (GetRD 'OxA-4837'), (GetRD 'OxA-4901'))),

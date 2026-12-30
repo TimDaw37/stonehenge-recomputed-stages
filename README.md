@@ -1,31 +1,31 @@
 # The Recomputed Stages of Stonehenge (IntCal20 · v4.3)
 
-A self-contained, zero-backend static web package containing the full narrative paper, two interactive timeline explorers, six high-DPI publication charts, six open CSV datasets, and the reproducible C#/PowerShell IntCal20 Bayesian MCMC engine—built on **[chronology.sarsen.org](https://chronology.sarsen.org/) Version 4.3**.
+An open, zero-CDN static web package containing the recomputed IntCal20 chronology of Stonehenge's five stages, supported by 20 Preseli and Wessex monuments, two interactive timeline explorers, six 300-DPI PNG charts, six open CSV datasets, raw MCMC output logs, and the C#/PowerShell Bayesian MCMC engine—built on **[chronology.sarsen.org](https://chronology.sarsen.org/) Version 4.3**.
 
 ## Package Contents
-- `index.html` — Web monograph edition of *The Recomputed Stages of Stonehenge* (with sticky TOC, light/dark toggle, click-to-zoom figures, and print-to-PDF layout)
-- `explorer.html` — 20-Monument Preseli & Wessex Interactive Timeline Explorer (with Zero-Curation toggle, Preseli filter, model switches, and Z/Y curation slider)
-- `stonehenge-models.html` — Stonehenge M1–M7 stage comparison & landscape SPD explorer
-- `charts/` — Six 300-DPI publication PNG charts (`fig1`–`fig6`)
-- `data/` — Six open CSV datasets (41 monument posteriors, 36 Preseli v4.3 dates, 7 Stonehenge models, 6 curation tests, 25 ordering probabilities, and two-engine triangulation benchmark)
-- `code/` — `Calibrator.cs`, `StonehengeMCMC.cs`, and PowerShell MCMC scripts
-- `paper/stonehenge_recomputed_stages_paper.md` — Full archival Markdown manuscript
+- `index.html` — Condensed web edition of *The Recomputed Stages of Stonehenge* (zero external requests, responsive mobile layout, click-to-zoom figures, full reference list, and print-to-PDF stylesheet)
+- `explorer.html` — Zero-CDN 20-Monument Preseli & Wessex Interactive Timeline Explorer (Zero-Curation toggle, Preseli filter, Stonehenge/Silbury/West Kennet switches, Z/Y curation slider)
+- `stonehenge-models.html` — Zero-CDN Stonehenge published vs. IntCal20 models (including Option B1), landscape synchronization, and SPD explorer
+- `assets/explorer.css` — Local self-contained stylesheet for both explorers (no Tailwind CDN required)
+- `paper/stonehenge_recomputed_stages_paper.md` — Full archival Markdown manuscript (~5,500 words, 36 references)
+- `charts/` — Six PNG charts (`1720–1760 px` wide, `300 DPI` metadata: `fig1`–`fig6`)
+- `data/` — Six open CSV datasets (41 monument phases, 36 Preseli v4.3 entries, 7 Stonehenge models, 6 curation tests, 25 ordering probabilities, and two-engine triangulation benchmark)
+- `inputs/dates.csv` — Open v4.3 catalogue input (`chronology.sarsen.org`, CC BY 4.0)
+- `code/` — `Calibrator.cs`, `StonehengeMCMC.cs`, and all 8 path-neutralized PowerShell MCMC scripts (`run_models.ps1`, `run_landscape.ps1`, `run_bluestone_options.ps1`, `run_wessex_part1.ps1`, `run_wessex_part2.ps1`, `run_wessex_clean.ps1`, `run_all_fresh.ps1`, `run_preseli_v43.ps1`)
+- `logs/` — All 7 raw MCMC output logs
+- `LICENSE` — CC BY 4.0 licence and source-data attribution notice
 
-## Free Hosting Deploy Options ($0)
+## Reproducing the MCMC Runs
+1. Download the official **IntCal20** curve from `https://intcal.org/curves/intcal20.14c` and save it as `inputs/intcal20.14c` (not redistributed in this repository).
+2. On Windows PowerShell 5.1+ (.NET Framework 4.8), run any script directly from `code/`, for example:
+   ```powershell
+   powershell -NoProfile -ExecutionPolicy Bypass -File .\code\run_bluestone_options.ps1
+   powershell -NoProfile -ExecutionPolicy Bypass -File .\code\run_all_fresh.ps1
+   powershell -NoProfile -ExecutionPolicy Bypass -File .\code\run_preseli_v43.ps1
+   ```
+3. *Note on triangulation:* The Python/Numba benchmark column in `data/triangulation_two_engine.csv` (`python_gibbs_mcmc_intcal20`) summarizes an independent external recalculation not authored inside this repository; all C# posteriors in this study are reproduced directly by the scripts in `code/`.
 
-### Option A: GitHub Pages (Recommended for `*.sarsen.org` alongside `chronology.sarsen.org`)
-1. Push this folder to a GitHub repository (e.g., `TimDaw37/stonehenge-recomputed-stages` or a `/stages/` subfolder of `wessex-neolithic-dates`).
-2. In **Settings → Pages**, set **Source** to `Deploy from a branch` (`main` / `/ (root)`).
-3. Optional: add a `CNAME` file containing `stages.sarsen.org` and point a DNS `CNAME` record to `timdaw37.github.io`.
-
-### Option B: Google Firebase Hosting (Free Spark Tier — Custom Domain + HTTPS)
-```bash
-npm install -g firebase-tools
-firebase login
-firebase init hosting   # select existing/new project, public dir = ".", single-page app = No
-firebase deploy
-```
-*(A ready-to-use `firebase.json` is already included in this folder.)*
-
-### Option C: Local / Offline Preview
-Double-click `index.html` in any browser—all charts, CSV downloads, and navigation work locally with no web server required.
+## Viewing Offline or Deploying ($0 Static Hosting)
+- **Offline / Local:** Double-click `index.html`, `explorer.html`, or `stonehenge-models.html` in any browser. All styling, charts, and downloads work 100% offline with zero external network requests.
+- **GitHub Pages:** Push to a GitHub repository and enable **Settings → Pages → Deploy from `main` / `/ (root)`** (optional `CNAME` for `stages.sarsen.org`).
+- **Google Firebase Hosting (Spark free tier):** A ready-to-use `firebase.json` is included; run `firebase init hosting` (public dir `.`) followed by `firebase deploy`.

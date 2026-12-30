@@ -2,8 +2,8 @@
 $scratch = $PSScriptRoot
 Add-Type -Path "$scratch\Calibrator.cs", "$scratch\StonehengeMCMC.cs"
 
-$eng = New-Object StonehengeEngine("$scratch\data\intcal20.14c")
-$allDates = Import-Csv "$scratch\data_new\dates.csv"
+$eng = New-Object StonehengeEngine("$PSScriptRoot\..\inputs\intcal20.14c")
+$allDates = Import-Csv "$PSScriptRoot\..\inputs\dates.csv"
 $dm = @{}
 foreach ($r in $allDates) {
     if ($r.uncal_age_bp -match '^\d+(\.\d+)?$' -and $r.uncal_error -match '^\d+(\.\d+)?$') {
@@ -68,7 +68,7 @@ function DumpModel($res, [string[]]$keys = $null) {
 }
 
 Log "========================================================================="
-Log "CHRONOLOGY.SARSEN.ORG v4.3 — COMPLETE PRESELI BLUESTONE INTCAL20 MCMC"
+Log "CHRONOLOGY.SARSEN.ORG v4.3 -- COMPLETE PRESELI BLUESTONE INTCAL20 MCMC"
 Log "========================================================================="
 
 # 1. CRAIG RHOS-Y-FELIN:
@@ -129,7 +129,7 @@ $wmSH = $wmDates | Where-Object { $_.context_description -match 'Stonehole' -and
 Log "`n--- Waun Mawn v4.3 Audit Summary ---"
 Log ("Total Waun Mawn dates: {0} | Stonehole dates: {1} | Mound/Pits: {2}" -f $wmDates.Count, $wmSH.Count, ($wmDates.Count - $wmSH.Count))
 $wmMin = ($wmSH | ForEach-Object { [int]$_.uncal_age_bp } | Measure-Object -Minimum -Maximum)
-Log ("Stonehole BP range: {0} BP to {1} BP (7595 cal BC to 20 cal AD — >7,600 yr span!)" -f $wmMin.Maximum, $wmMin.Minimum)
+Log ("Stonehole BP range: {0} BP to {1} BP (7595 cal BC to 20 cal AD -- >7,600 yr span!)" -f $wmMin.Maximum, $wmMin.Minimum)
 
 Log "`n--- v4.3 Pairwise Ordering Tests: Preseli Quarries vs. Stonehenge ---"
 Log ("  CRF Quarry First > SH Stage 1 Ditch (2969)        : " + [PreseliDiffV43]::Order($mCrfAll.Posteriors["CRF Neo All 5 First"], $mSh1.Posteriors["SH St1 Ditch Start"]))

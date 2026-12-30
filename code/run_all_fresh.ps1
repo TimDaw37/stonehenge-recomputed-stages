@@ -2,8 +2,8 @@
 $scratch = $PSScriptRoot
 Add-Type -Path "$scratch\Calibrator.cs", "$scratch\StonehengeMCMC.cs"
 
-$eng = New-Object StonehengeEngine("$scratch\data\intcal20.14c")
-$allDates = Import-Csv "$scratch\data\dates.csv"
+$eng = New-Object StonehengeEngine("$PSScriptRoot\..\inputs\intcal20.14c")
+$allDates = Import-Csv "$PSScriptRoot\..\inputs\dates.csv"
 $dm = @{}
 foreach ($r in $allDates) { if ($r.uncal_age_bp -match '^\d+(\.\d+)?$' -and $r.uncal_error -match '^\d+(\.\d+)?$') { $dm[$r.lab_code] = $r } }
 
@@ -55,7 +55,7 @@ public class FreshDiff {
 Add-Type -TypeDefinition $diffCode
 
 # ============================================================================
-# TEST 1: STONEHENGE DITCH — ALL FRESH (Incl. 4 Ditch-Terminal Cattle/Deer Bones + All 7 UB + 2 BM Antlers!)
+# TEST 1: STONEHENGE DITCH -- ALL FRESH (Incl. 4 Ditch-Terminal Cattle/Deer Bones + All 7 UB + 2 BM Antlers!)
 # ============================================================================
 # Subtest 1A: All 13 primary ditch-base dates (4 ox/deer bones + 9 antlers) in ONE uniform ditch-digging/use phase (NO curation excuse!)
 $shDitchAll13 = @('OxA-4833','OxA-4842','OxA-4834','OxA-4835','UB-3794','BM-1583','UB-3793','BM-1617','UB-3788','UB-3787','UB-3790','UB-3792','UB-3789') | ForEach-Object { GetRD $_ }
@@ -74,7 +74,7 @@ $resSH1B = $eng.RunSequencePhases("TEST 1B: Stonehenge 2-Phase Ditch (Fresh Bone
 )), $false, 40000, 180000)
 Print-Model $resSH1B @('Ditch Dig 1 (Fresh Bones) Start','Ditch Dig 1 (Fresh Bones) End','Ditch Recut (Fresh Antlers) Start','Ditch Recut (Fresh Antlers) End','UB-3794','UB-3789')
 
-# Subtest 1C: All 7 Belfast Antlers ONLY — Fresh episodic digging (no dropping UB-3794 or UB-3789!)
+# Subtest 1C: All 7 Belfast Antlers ONLY -- Fresh episodic digging (no dropping UB-3794 or UB-3789!)
 $shAnt7 = @('UB-3794','UB-3793','UB-3788','UB-3787','UB-3790','UB-3792','UB-3789') | ForEach-Object { GetRD $_ }
 $resSH1C = $eng.RunSequencePhases("TEST 1C: Stonehenge 7 UB Antlers ALL FRESH (Episodic Digging Span)", (Make-PhaseList @(
     (Make-Phase "7 UB Antlers Fresh" $shAnt7)
@@ -83,7 +83,7 @@ Print-Model $resSH1C @('7 UB Antlers Fresh Start','7 UB Antlers Fresh First','7 
 Write-Host ("  => Implied 7-Antler Digging Span (First -> Last)  : " + [FreshDiff]::Span($resSH1C.Posteriors["7 UB Antlers Fresh First"], $resSH1C.Posteriors["7 UB Antlers Fresh Last"]))
 
 # ============================================================================
-# TEST 2: STONEHENGE FULL MONUMENT — ZERO CURATION / ZERO RESIDUALITY ALLOWED!
+# TEST 2: STONEHENGE FULL MONUMENT -- ZERO CURATION / ZERO RESIDUALITY ALLOWED!
 # Every single date placed in its physical context as FRESH (NO TPQs!)
 # - Stage 1a: Ditch Dig 1 (Fresh terminal bones) -> Stage 1b: Ditch Recut/Antlers + AH32/B007
 # - Stage 2: Sarsen Circle (UB-3821) + Trilithon 53/54 (OxA-4840) + Stonehole E (OxA-4837, OxA-4838 BOTH fresh!)
@@ -108,7 +108,7 @@ Print-Model $resSHFresh @('1a Ditch Bones Fresh Start','1a Ditch Bones Fresh End
 Write-Host ("  => Implied Y Hole 30 Open Duration (First -> Last): " + [FreshDiff]::Span($resSHFresh.Posteriors["5b Y Hole 30 Fresh First"], $resSHFresh.Posteriors["5b Y Hole 30 Fresh Last"]))
 
 # ============================================================================
-# TEST 3: WOODHENGE DITCH FLOOR PILE — ALL 6 ANTLERS FRESH (NO CURATION!)
+# TEST 3: WOODHENGE DITCH FLOOR PILE -- ALL 6 ANTLERS FRESH (NO CURATION!)
 # ============================================================================
 $wdhDitchAll6 = @('GrM-21326','GrM-21325','GrM-21327','ETH-103636','ETH-103635','BM-677') | ForEach-Object { GetRD $_ }
 $resWDHFresh = $eng.RunSequencePhases("TEST 3: Woodhenge Ditch Pile ALL FRESH (6 Antlers on Floor, No Curation)", (Make-PhaseList @(
@@ -118,7 +118,7 @@ Print-Model $resWDHFresh @('WDH Ditch Pile Fresh Start','WDH Ditch Pile Fresh Fi
 Write-Host ("  => Implied Woodhenge Ditch Floor Span (First->Last): " + [FreshDiff]::Span($resWDHFresh.Posteriors["WDH Ditch Pile Fresh First"], $resWDHFresh.Posteriors["WDH Ditch Pile Fresh Last"]))
 
 # ============================================================================
-# TEST 4: FUSSELL'S LODGE — ALL BURIALS FRESH (NO CURATED ANCESTRAL FEMURS!)
+# TEST 4: FUSSELL'S LODGE -- ALL BURIALS FRESH (NO CURATED ANCESTRAL FEMURS!)
 # ============================================================================
 $fslA2Rep = Comb "FSL_A2_Rep" @('GrA-23195','OxA-13185')
 $fslDRep  = Comb "FSL_D_Rep" @('GrA-23183','OxA-12281')

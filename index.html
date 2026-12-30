@@ -4,7 +4,8 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>The Recomputed Stages of Stonehenge · IntCal20 Audited Bayesian Chronology</title>
-  <meta name="description" content="An audited IntCal20 Bayesian chronological recomputation of Stonehenge's five stages anchored by the Preseli bluestone quarries, 20 Wessex monuments, a Zero-Curation stress test, and two-engine triangulation." />
+  <meta name="description" content="Condensed web edition of an audited IntCal20 Bayesian chronological recomputation of Stonehenge's five stages, supported by 20 Preseli and Wessex monuments, a Zero-Curation stress test, and two-engine triangulation." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230f766e'/%3E%3Cpath d='M6 12h20v4H6zm3 4h4v10H9zm10 0h4v10h-4z' fill='%23ffffff'/%3E%3C/svg%3E" />
   <style>
     :root {
       --bg: #f7f8f7;
@@ -14,7 +15,6 @@
       --muted: #52606d;
       --border: #d7dfe4;
       --primary: #0f766e;
-      --primary-soft: #e6f4f1;
       --primary-ink: #ffffff;
       --blue: #2563a6;
       --amber: #c26a19;
@@ -32,7 +32,6 @@
       --muted: #98a8b8;
       --border: #2a3646;
       --primary: #2dd4bf;
-      --primary-soft: rgba(45, 212, 191, 0.12);
       --primary-ink: #0a1418;
       --blue: #60a5fa;
       --amber: #fb923c;
@@ -42,46 +41,60 @@
       --code-bg: #1d2734;
       --shadow: 0 2px 16px rgba(0, 0, 0, 0.35);
     }
-    * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; max-width: 100%; overflow-x: hidden; }
     body {
       margin: 0;
+      max-width: 100%;
+      overflow-x: hidden;
       background: var(--bg);
       color: var(--ink);
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
       font-size: 15.5px;
-      line-height: 1.72;
+      line-height: 1.7;
       -webkit-font-smoothing: antialiased;
     }
-    /* Top Nav */
+
+    /* Sticky Top Navigation (Mobile-Safe) */
     .site-nav {
       position: sticky;
       top: 0;
       z-index: 50;
+      width: 100%;
       background: var(--surface);
       border-bottom: 1px solid var(--border);
       box-shadow: var(--shadow);
     }
     .nav-inner {
-      max-width: 1260px;
+      max-width: 1240px;
+      width: 100%;
       margin: 0 auto;
-      padding: 0.65rem 1.25rem;
+      padding: 0.6rem 1rem;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 0.75rem;
-      font-size: 13.5px;
+      gap: 0.5rem 0.75rem;
+      font-size: 13px;
     }
-    .brand { font-weight: 700; display: flex; align-items: center; gap: 0.5rem; color: var(--ink); text-decoration: none; }
-    .brand-dot { width: 10px; height: 10px; border-radius: 999px; background: var(--primary); display: inline-block; }
-    .nav-links { display: flex; flex-wrap: wrap; align-items: center; gap: 0.35rem; }
+    .brand {
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+      color: var(--ink);
+      text-decoration: none;
+      min-width: 0;
+    }
+    .brand-dot { width: 9px; height: 9px; border-radius: 999px; background: var(--primary); flex-shrink: 0; }
+    .nav-links { display: flex; flex-wrap: wrap; align-items: center; gap: 0.3rem; max-width: 100%; }
     .nav-links a {
       color: var(--muted);
       text-decoration: none;
-      padding: 0.32rem 0.7rem;
-      border-radius: 7px;
+      padding: 0.28rem 0.6rem;
+      border-radius: 6px;
       font-weight: 500;
+      white-space: nowrap;
     }
     .nav-links a:hover { color: var(--ink); background: var(--surface-alt); }
     .nav-links a.active { background: var(--primary); color: var(--primary-ink); font-weight: 600; }
@@ -89,9 +102,9 @@
       border: 1px solid var(--border);
       background: var(--surface-alt);
       color: var(--ink);
-      padding: 0.28rem 0.65rem;
-      border-radius: 7px;
-      font-size: 12.5px;
+      padding: 0.25rem 0.6rem;
+      border-radius: 6px;
+      font-size: 12px;
       cursor: pointer;
     }
 
@@ -99,47 +112,48 @@
     .hero {
       background: linear-gradient(135deg, var(--surface) 0%, var(--surface-alt) 100%);
       border-bottom: 1px solid var(--border);
-      padding: 2.6rem 1.25rem 2.2rem;
+      padding: 2.2rem 1rem 2rem;
+      width: 100%;
     }
-    .hero-inner { max-width: 1220px; margin: 0 auto; }
+    .hero-inner { max-width: 1220px; width: 100%; margin: 0 auto; min-width: 0; }
     .kicker {
       font-size: 12px;
       font-weight: 700;
-      letter-spacing: 0.09em;
+      letter-spacing: 0.08em;
       text-transform: uppercase;
       color: var(--primary);
-      margin-bottom: 0.5rem;
+      margin-bottom: 0.45rem;
     }
     h1.paper-title {
       font-family: Georgia, "Times New Roman", serif;
-      font-size: clamp(1.95rem, 3.6vw, 2.85rem);
+      font-size: clamp(1.75rem, 3.6vw, 2.75rem);
       line-height: 1.15;
-      margin: 0 0 0.65rem;
+      margin: 0 0 0.6rem;
       letter-spacing: -0.015em;
     }
     .paper-sub {
-      font-size: clamp(1.02rem, 1.5vw, 1.2rem);
+      font-size: clamp(0.98rem, 1.5vw, 1.15rem);
       color: var(--muted);
       max-width: 56rem;
-      margin: 0 0 1.25rem;
+      margin: 0 0 1.1rem;
     }
-    .meta-pills { display: flex; flex-wrap: wrap; gap: 0.45rem; margin-bottom: 1.4rem; font-size: 12.5px; }
+    .meta-pills { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 1.25rem; font-size: 12px; }
     .pill {
-      padding: 0.25rem 0.65rem;
+      padding: 0.22rem 0.6rem;
       border-radius: 999px;
       background: var(--surface);
       border: 1px solid var(--border);
       font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
       color: var(--ink);
     }
-    .hero-actions { display: flex; flex-wrap: wrap; gap: 0.65rem; margin-bottom: 1.6rem; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 0.55rem; margin-bottom: 1.5rem; }
     .btn {
       display: inline-flex;
       align-items: center;
-      gap: 0.45rem;
-      padding: 0.55rem 1rem;
+      gap: 0.4rem;
+      padding: 0.5rem 0.9rem;
       border-radius: 8px;
-      font-size: 13.5px;
+      font-size: 13px;
       font-weight: 600;
       text-decoration: none;
       border: 1px solid var(--border);
@@ -153,79 +167,87 @@
     /* Five-Stage At-A-Glance Strip */
     .stage-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-      gap: 0.75rem;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 0.7rem;
+      width: 100%;
     }
     .stage-card {
       background: var(--surface);
       border: 1px solid var(--border);
       border-top: 4px solid var(--primary);
       border-radius: 10px;
-      padding: 0.85rem 0.95rem;
+      padding: 0.8rem 0.9rem;
       box-shadow: var(--shadow);
+      min-width: 0;
     }
     .stage-card.s1 { border-top-color: var(--blue); }
     .stage-card.s2 { border-top-color: var(--primary); }
     .stage-card.s3 { border-top-color: var(--amber); }
     .stage-card.s4 { border-top-color: var(--crimson); }
     .stage-card.s5 { border-top-color: var(--plum); }
-    .stage-lbl { font-size: 11.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); }
-    .stage-date { font-family: ui-monospace, Consolas, monospace; font-size: 1.05rem; font-weight: 700; margin: 0.18rem 0; }
+    .stage-lbl { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); }
+    .stage-date { font-family: ui-monospace, Consolas, monospace; font-size: 1rem; font-weight: 700; margin: 0.15rem 0; }
     .stage-desc { font-size: 12.5px; color: var(--muted); line-height: 1.45; margin: 0; }
 
-    /* Two-column layout */
+    /* Two-column Grid (CRITICAL: minmax(0, 1fr) + min-width: 0 prevents phone blow-out!) */
     .layout {
       max-width: 1240px;
+      width: 100%;
       margin: 0 auto;
-      padding: 2rem 1.25rem 4rem;
+      padding: 1.75rem 1rem 3.5rem;
       display: grid;
-      grid-template-columns: 245px minmax(0, 1fr);
-      gap: 2.25rem;
+      grid-template-columns: 240px minmax(0, 1fr);
+      gap: 2rem;
       align-items: start;
     }
+    .layout > * { min-width: 0; max-width: 100%; }
     .toc {
       position: sticky;
-      top: 4.4rem;
+      top: 4.3rem;
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 12px;
-      padding: 1rem 1.05rem;
-      font-size: 13px;
+      padding: 0.95rem 1rem;
+      font-size: 12.8px;
       box-shadow: var(--shadow);
     }
-    .toc-title { font-size: 11.5px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); font-weight: 700; margin: 0 0 0.65rem; }
-    .toc ol { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 0.35rem; }
-    .toc a { color: var(--muted); text-decoration: none; display: block; padding: 0.22rem 0.45rem; border-radius: 6px; line-height: 1.35; }
+    .toc-title { font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); font-weight: 700; margin: 0 0 0.6rem; }
+    .toc ol { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 0.3rem; }
+    .toc a { color: var(--muted); text-decoration: none; display: block; padding: 0.2rem 0.42rem; border-radius: 6px; line-height: 1.35; }
     .toc a:hover { color: var(--ink); background: var(--surface-alt); }
 
-    /* Prose & Typography */
+    /* Prose Article */
     article {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 14px;
-      padding: 2.2rem clamp(1.25rem, 3.2vw, 2.8rem);
+      padding: 2rem clamp(1rem, 3vw, 2.6rem);
       box-shadow: var(--shadow);
+      min-width: 0;
+      max-width: 100%;
+      overflow-wrap: break-word;
     }
     article h2 {
       font-family: Georgia, "Times New Roman", serif;
-      font-size: 1.55rem;
+      font-size: clamp(1.3rem, 2.2vw, 1.55rem);
       line-height: 1.25;
-      margin: 2.6rem 0 0.85rem;
-      padding-bottom: 0.4rem;
+      margin: 2.4rem 0 0.8rem;
+      padding-bottom: 0.38rem;
       border-bottom: 1px solid var(--border);
       scroll-margin-top: 4.5rem;
     }
     article h2:first-of-type { margin-top: 0; }
-    article h3 { font-size: 1.12rem; margin: 1.65rem 0 0.55rem; color: var(--ink); }
-    article p { margin: 0 0 0.95rem; }
-    article ul, article ol { margin: 0 0 1rem; padding-left: 1.4rem; }
-    article li { margin-bottom: 0.45rem; }
+    article h3 { font-size: 1.08rem; margin: 1.5rem 0 0.5rem; color: var(--ink); }
+    article p { margin: 0 0 0.9rem; }
+    article ul, article ol { margin: 0 0 0.95rem; padding-left: 1.35rem; }
+    article li { margin-bottom: 0.42rem; }
     code {
       font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
-      font-size: 0.88em;
+      font-size: 0.86em;
       background: var(--code-bg);
-      padding: 0.12rem 0.36rem;
+      padding: 0.1rem 0.34rem;
       border-radius: 4px;
+      word-break: break-word;
     }
     a { color: var(--primary); }
 
@@ -234,21 +256,28 @@
       background: var(--surface-alt);
       border-left: 4px solid var(--primary);
       border-radius: 0 10px 10px 0;
-      padding: 1rem 1.2rem;
-      margin: 1.25rem 0;
-      font-size: 14.5px;
+      padding: 0.95rem 1.1rem;
+      margin: 1.2rem 0;
+      font-size: 14px;
     }
     .callout.warn { border-left-color: var(--amber); }
-    .callout.alert { border-left-color: var(--crimson); }
-    .callout strong.c-head { display: block; margin-bottom: 0.3rem; font-size: 13px; text-transform: uppercase; letter-spacing: 0.05em; color: var(--primary); }
+    .callout strong.c-head { display: block; margin-bottom: 0.3rem; font-size: 12.5px; text-transform: uppercase; letter-spacing: 0.05em; color: var(--primary); }
     .callout.warn strong.c-head { color: var(--amber); }
-    .callout.alert strong.c-head { color: var(--crimson); }
 
-    /* Tables */
-    .table-wrap { overflow-x: auto; margin: 1.25rem 0 1.45rem; border: 1px solid var(--border); border-radius: 10px; }
-    table { width: 100%; border-collapse: collapse; font-size: 13.5px; line-height: 1.48; }
-    th, td { padding: 0.62rem 0.78rem; text-align: left; border-bottom: 1px solid var(--border); vertical-align: top; }
-    th { background: var(--surface-alt); font-weight: 700; font-size: 12.5px; color: var(--ink); white-space: nowrap; }
+    /* Tables scroll strictly inside their own container */
+    .table-wrap {
+      display: block;
+      width: 100%;
+      max-width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      margin: 1.15rem 0 1.4rem;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+    }
+    table { width: 100%; min-width: 560px; border-collapse: collapse; font-size: 13px; line-height: 1.45; }
+    th, td { padding: 0.58rem 0.72rem; text-align: left; border-bottom: 1px solid var(--border); vertical-align: top; }
+    th { background: var(--surface-alt); font-weight: 700; font-size: 12px; color: var(--ink); }
     tr:last-child td { border-bottom: none; }
     .mono { font-family: ui-monospace, Consolas, monospace; font-weight: 600; }
     .badge-ok { color: var(--forest); font-weight: 700; }
@@ -256,48 +285,52 @@
 
     /* Figures */
     figure {
-      margin: 1.55rem 0 1.75rem;
+      margin: 1.45rem 0 1.65rem;
       background: var(--surface-alt);
       border: 1px solid var(--border);
       border-radius: 12px;
-      padding: 0.8rem;
+      padding: 0.7rem;
+      max-width: 100%;
     }
     figure img {
       width: 100%;
+      max-width: 100%;
       height: auto;
       display: block;
       border-radius: 8px;
       cursor: zoom-in;
       background: #fff;
     }
-    figcaption {
-      font-size: 13px;
-      color: var(--muted);
-      padding: 0.65rem 0.35rem 0.15rem;
-      line-height: 1.48;
-    }
+    figcaption { font-size: 12.8px; color: var(--muted); padding: 0.6rem 0.3rem 0.1rem; line-height: 1.46; }
     figcaption strong { color: var(--ink); }
 
     /* Open Data Grid */
     .data-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-      gap: 0.8rem;
-      margin: 1rem 0 1.4rem;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 0.75rem;
+      margin: 0.9rem 0 1.3rem;
+      width: 100%;
     }
     .data-card {
       border: 1px solid var(--border);
       border-radius: 10px;
-      padding: 0.85rem 1rem;
+      padding: 0.8rem 0.95rem;
       background: var(--surface-alt);
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 0.5rem;
+      gap: 0.45rem;
+      min-width: 0;
     }
-    .data-card h4 { margin: 0; font-size: 14px; }
-    .data-card p { margin: 0; font-size: 12.8px; color: var(--muted); line-height: 1.45; }
+    .data-card h4 { margin: 0; font-size: 13.5px; word-break: break-word; }
+    .data-card p { margin: 0; font-size: 12.5px; color: var(--muted); line-height: 1.42; }
     .data-card a { font-size: 12.5px; font-weight: 600; text-decoration: none; }
+
+    /* References */
+    .ref-list { font-size: 13px; line-height: 1.55; padding-left: 1.2rem; color: var(--muted); }
+    .ref-list li { margin-bottom: 0.42rem; }
+    .ref-list strong { color: var(--ink); }
 
     /* Lightbox */
     .lightbox {
@@ -306,7 +339,7 @@
       inset: 0;
       z-index: 100;
       background: rgba(10, 15, 22, 0.92);
-      padding: 1.5rem;
+      padding: 1rem;
       align-items: center;
       justify-content: center;
       cursor: zoom-out;
@@ -317,19 +350,24 @@
     footer {
       max-width: 1240px;
       margin: 0 auto 2.5rem;
-      padding: 0 1.25rem;
-      font-size: 13px;
+      padding: 0 1rem;
+      font-size: 12.8px;
       color: var(--muted);
       text-align: center;
     }
 
     @media (max-width: 960px) {
-      .layout { grid-template-columns: 1fr; }
+      .layout { grid-template-columns: minmax(0, 1fr); gap: 1.25rem; }
       .toc { position: static; }
+    }
+    @media (max-width: 600px) {
+      .site-nav { position: static; }
+      .brand-sub { display: none; }
+      article { padding: 1.25rem 0.95rem; border-radius: 10px; }
     }
     @media print {
       .site-nav, .toc, .hero-actions, .theme-btn { display: none !important; }
-      body { background: #fff; color: #111; font-size: 11pt; }
+      body { background: #fff; color: #111; font-size: 10.5pt; }
       .layout { display: block; padding: 0; }
       article { border: none; box-shadow: none; padding: 0; }
       figure { break-inside: avoid; }
@@ -338,62 +376,62 @@
 </head>
 <body>
 
-  <nav class="site-nav">
+  <nav class="site-nav" aria-label="Site navigation">
     <div class="nav-inner">
-      <a href="index.html" class="brand"><span class="brand-dot"></span> The Recomputed Stages of Stonehenge <span style="font-weight:400;color:var(--muted);font-size:12px;">(IntCal20 · v4.3)</span></a>
+      <a href="index.html" class="brand"><span class="brand-dot"></span><span>The Recomputed Stages of Stonehenge</span><span class="brand-sub" style="font-weight:400;color:var(--muted);font-size:12px;">(IntCal20 &middot; v4.3)</span></a>
       <div class="nav-links">
-        <a href="index.html" class="active">Narrative Paper</a>
+        <a href="index.html" class="active">Paper (Web Edition)</a>
         <a href="explorer.html">20-Monument Explorer</a>
         <a href="stonehenge-models.html">Stonehenge Models &amp; SPDs</a>
-        <a href="#open-data">Open CSVs &amp; Code</a>
-        <button type="button" id="theme-toggle" class="theme-btn">☾ Dark</button>
+        <a href="#open-data">Open Data &amp; Code</a>
+        <button type="button" id="theme-toggle" class="theme-btn">Dark</button>
       </div>
     </div>
   </nav>
 
   <header class="hero">
     <div class="hero-inner">
-      <div class="kicker">Audited IntCal20 Bayesian Synthesis · chronology.sarsen.org Version 4.3</div>
+      <div class="kicker">Condensed Web Edition &middot; Audited IntCal20 Bayesian Synthesis &middot; chronology.sarsen.org v4.3</div>
       <h1 class="paper-title">The Recomputed Stages of Stonehenge</h1>
       <p class="paper-sub">An Audited IntCal20 Bayesian Chronology Anchored by the Preseli Bluestones, the Wessex Monumental Landscape, a Zero-Curation Stress Test, and Two-Engine Triangulation (3850–1300 cal BC)</p>
       <div class="meta-pills">
         <span class="pill">IntCal20 (Reimer et al. 2020)</span>
-        <span class="pill">1,712 Dates · 166 Sites (v4.3)</span>
-        <span class="pill">158 Preseli Determinations</span>
-        <span class="pill">Preferred Option B1 · A = 117.0%</span>
-        <span class="pill">2-Engine Verified (1–10 yr)</span>
+        <span class="pill">1,712 Dates &middot; 166 Sites (v4.3)</span>
+        <span class="pill">158 Preseli Audited (23 Modelled)</span>
+        <span class="pill">Preferred Option B1 &middot; A = 117.0%</span>
+        <span class="pill">2-Engine Benchmarked (Core 1–10 yr)</span>
       </div>
       <div class="hero-actions">
         <a href="explorer.html" class="btn btn-primary">Open 20-Monument Interactive Explorer &rarr;</a>
         <a href="stonehenge-models.html" class="btn">Stonehenge Models &amp; SPDs</a>
-        <a href="#open-data" class="btn">Download Open CSVs &amp; Code</a>
+        <a href="paper/stonehenge_recomputed_stages_paper.md" class="btn" download>Full Archival Manuscript (.md)</a>
         <button type="button" onclick="window.print()" class="btn">Print / Save PDF</button>
       </div>
 
       <!-- Headline 5-Stage Ribbon -->
       <div class="stage-grid">
         <div class="stage-card s1">
-          <div class="stage-lbl">Stage 1 · Ditch &amp; Cemetery</div>
+          <div class="stage-lbl">Stage 1 &middot; Ditch &amp; Cemetery</div>
           <div class="stage-date">3010–2925 BC <span style="font-size:12px;color:var(--muted)">(med 2969)</span></div>
-          <p class="stage-desc">5 Sound UB antlers (A=118.7%). Follows Flagstones (+229 yr) &amp; Carn Goedog peak (+232 yr); CG ditch closes 2919→2907.</p>
+          <p class="stage-desc">5 Sound UB antlers (A=118.7%). Follows Flagstones (+229 yr) &amp; Carn Goedog peak (+232 yr); CG west ditch closes 3010–2880 BC.</p>
         </div>
         <div class="stage-card s2">
-          <div class="stage-lbl">Stage 2 · Sarsen Monument</div>
-          <div class="stage-date">2564 → 2387 BC <span style="font-size:12px;color:var(--muted)">(Circle 2521)</span></div>
-          <p class="stage-desc">Sarsen Circle &amp; Trilithons rise inside the Wessex mega-henge cascade just before Bell Beakers arrive (med 2434).</p>
+          <div class="stage-lbl">Stage 2 &middot; Sarsen Monument</div>
+          <div class="stage-date">2564 &rarr; 2387 BC <span style="font-size:12px;color:var(--muted)">(Circle 2521)</span></div>
+          <p class="stage-desc">Sarsen Circle &amp; Trilithons rise inside the Wessex mega-henge cascade just before Bell Beaker arrival (med 2434).</p>
         </div>
         <div class="stage-card s3">
-          <div class="stage-lbl">Stage 3a/b · Q/R, Ave &amp; BSH</div>
-          <div class="stage-date">2387 → 2242 BC <span style="font-size:12px;color:var(--muted)">(BSH 2327)</span></div>
-          <p class="stage-desc">Option B1 (A=117%): Bluestonehenge dismantled into Q/R via Avenue (2387→2291), slighted at 2242 (OxA-4901).</p>
+          <div class="stage-lbl">Stage 3a/b &middot; Q/R, Ave &amp; BSH</div>
+          <div class="stage-date">2387 &rarr; 2242 BC <span style="font-size:12px;color:var(--muted)">(BSH 2327)</span></div>
+          <p class="stage-desc">Option B1 (A=117.0%): Bluestonehenge dismantled into Q/R via Avenue (2387&rarr;2291), slighted at 2242 (OxA-4901).</p>
         </div>
         <div class="stage-card s4">
-          <div class="stage-lbl">Stage 4 · Final Bluestones</div>
-          <div class="stage-date">2181 → 2054 BC <span style="font-size:12px;color:var(--muted)">(2112 / 2095)</span></div>
-          <p class="stage-desc">Bluestone Circle (2112) &amp; Horseshoe (2095) fire synchronously with Preseli EBA Pulse 2 (Carn Menyn &amp; CRF L115)!</p>
+          <div class="stage-lbl">Stage 4 &middot; Final Bluestones</div>
+          <div class="stage-date">2181 &rarr; 2054 BC <span style="font-size:12px;color:var(--muted)">(2112 / 2095)</span></div>
+          <p class="stage-desc">Bluestone Circle (2112) &amp; Horseshoe (2095) overlap an EBA Preseli quarry horizon (Carn Menyn &amp; CRF L115, wide 95% CIs).</p>
         </div>
         <div class="stage-card s5">
-          <div class="stage-lbl">Stage 5a/b · Z &amp; Y Holes</div>
+          <div class="stage-lbl">Stage 5a/b &middot; Z &amp; Y Holes</div>
           <div class="stage-date">1843 BC &amp; 1566 BC</div>
           <p class="stage-desc">Z Holes (+301 yr fresh) stay 79–86% likely older than Y Holes (1615–1515) even at 150–200 yr mean antler curation.</p>
         </div>
@@ -405,45 +443,50 @@
     <aside class="toc" aria-label="Table of contents">
       <div class="toc-title">Contents</div>
       <ol>
-        <li><a href="#abstract">Abstract &amp; Key Findings</a></li>
-        <li><a href="#sec1">1. Why Stonehenge Still Has Competing Clocks</a></li>
-        <li><a href="#sec2">2. Recomputed Five Stages (Option B1)</a></li>
-        <li><a href="#sec3">3. Stage 1, Flagstones &amp; Preseli Pulse 1</a></li>
-        <li><a href="#sec4">4. Stage 2 &amp; The Mega-Henge Cascade</a></li>
-        <li><a href="#sec5">5. Stage 3, Beakers &amp; Bluestonehenge</a></li>
-        <li><a href="#sec6">6. Stages 4–5, Preseli Pulse 2 &amp; Z/Y Holes</a></li>
-        <li><a href="#sec7">7. The 20-Monument Regional Backbone</a></li>
-        <li><a href="#sec8">8. Curation vs. Zero-Curation Stress Test</a></li>
-        <li><a href="#sec9">9. Two-Engine Triangulation &amp; Caveats</a></li>
-        <li><a href="#open-data">10. Research Agenda &amp; Open Data</a></li>
+        <li><a href="#abstract">Abstract &amp; Summary</a></li>
+        <li><a href="#sec1">1. Competing Stonehenge Clocks</a></li>
+        <li><a href="#sec2">2. Recomputed Five Stages</a></li>
+        <li><a href="#sec3">3. Stage 1, Flagstones &amp; Preseli</a></li>
+        <li><a href="#sec4">4. Stage 2 &amp; Mega-Henges</a></li>
+        <li><a href="#sec5">5. Stage 3, Beakers &amp; BSH</a></li>
+        <li><a href="#sec6">6. Stages 4–5 &amp; Z/Y Holes</a></li>
+        <li><a href="#sec7">7. 20-Monument Backbone</a></li>
+        <li><a href="#sec8">8. Zero-Curation Stress Test</a></li>
+        <li><a href="#sec9">9. Two-Engine Triangulation</a></li>
+        <li><a href="#open-data">10. Agenda &amp; Open Data</a></li>
+        <li><a href="#references">11. References</a></li>
       </ol>
     </aside>
 
     <article>
+      <div class="callout" style="margin-top:0;">
+        <strong class="c-head">Web Edition Note</strong>
+        This page presents a condensed web edition (~3,500 words) with all six figures, summary tables, and full references. Download the complete ~5,500-word archival Markdown manuscript here: <a href="paper/stonehenge_recomputed_stages_paper.md" download>stonehenge_recomputed_stages_paper.md</a>.
+      </div>
+
       <h2 id="abstract">Abstract &amp; Headline Findings</h2>
-      <p>Stonehenge is the most intensively radiocarbon-dated prehistoric monument in the world, yet published chronologies still disagree on its building stages by <strong>175 to 250 years</strong>—even when drawing from the exact same laboratory measurements. Using the updated open radiocarbon catalogue <a href="https://chronology.sarsen.org/" target="_blank" rel="noopener">chronology.sarsen.org</a> <strong>Version 4.3</strong> (166 sites, 1,712 determinations, 797 claims, 4,404 reliability pairings, including 158 newly curated determinations across six Preseli bluestone sites in west Wales), we recompute <strong>the five construction stages of Stonehenge on IntCal20</strong> with a collapsed continuous-time Bayesian MCMC engine, anchor them against <strong>20 synchronized Preseli and Wessex monuments (3850–1300 cal BC)</strong>, validate our core Stonehenge posteriors against an <strong>independent Python/Numba MCMC implementation</strong>, and subject the prevailing assumption of bone and antler <strong>“curation”</strong> to a quantitative <strong>Zero-Curation (“All Deposited Fresh”) stress test</strong>.</p>
+      <p>Stonehenge is one of the most intensively radiocarbon-dated prehistoric monuments in Europe, yet published chronologies still diverge on its building stages by <strong>175 to 250 years</strong>, even when drawing on largely identical laboratory measurements. Using the open radiocarbon catalogue <a href="https://chronology.sarsen.org/" target="_blank" rel="noopener">chronology.sarsen.org</a> <strong>Version 4.3</strong> (166 sites, 1,712 determinations, 797 claims, and 4,404 reliability pairings, including 158 catalogued determinations across six Preseli sites in west Wales), we recompute <strong>the five construction stages of Stonehenge on IntCal20</strong> with a collapsed continuous-time Bayesian MCMC engine, place them alongside <strong>20 Preseli and Wessex monuments (3850–1300 cal BC)</strong>, benchmark core events against an <strong>independent Python/Numba MCMC recalculation</strong>, and subject the prevailing assumption of bone and antler <strong>curation</strong> to a quantitative <strong>Zero-Curation (“All Deposited Fresh”) stress test</strong>.</p>
 
       <div class="callout">
-        <strong class="c-head">Five Core Conclusions</strong>
-        <ol style="margin:0;padding-left:1.25rem;">
+        <strong class="c-head">Five Main Conclusions</strong>
+        <ol style="margin:0;padding-left:1.2rem;">
           <li><strong>Model Structure Dwarfs Curve Drift:</strong> Updating from IntCal09 to IntCal20 shifts most Stonehenge limits by only <strong>5–10 years</strong>, whereas stratigraphic attribution (such as whether Pit <code>WA 2448</code> dates the Trilithons) shifts medians by <strong>~176 years</strong>.</li>
-          <li><strong>Stage 1 (<code>3010–2925 cal BC</code>, med <code>2969</code>) Follows Flagstones &amp; Preseli Pulse 1:</strong> Aubrey Holes pre-dating the ditch fails on IntCal20 (<code>40–53%</code>). Flagstones leads by <strong>+229 yr (100%)</strong> and Carn Goedog's peak leads by <strong>+232 yr (99.0%)</strong>—yet Carn Goedog's west ditch seals on short-lived hazel (<code>OxA-35154</code>) at <code>2919→2907 cal BC</code> right after Stonehenge Stage 1 opens, while its peak matches Stonehenge's Welsh-isotope cattle jaw (<code>OxA-4834</code>) to within <strong>−32 yr</strong>.</li>
-          <li><strong>Option B1 (A = 117.0%) Solves the Bluestonehenge Paradox:</strong> Placing Q &amp; R Holes into <strong>Stage 3a (<code>2387→2291</code>)</strong> aligns <strong>Bluestonehenge dismantling (<code>SF491</code>, med <code>2327</code>)</strong> directly with the Avenue and Q/R erection—followed by <strong>Q-Hole slighting (<code>OxA-4901</code>, <code>2242</code>)</strong> and <strong>Stage 4 Final Bluestones (<code>2112 &amp; 2095</code>)</strong>, explaining why <code>OxA-4900</code> fails (<code>A = 29–54%</code>) if placed after Q-slighting.</li>
-          <li><strong>Stage 4 Coincides with a Pan-Preseli Early Bronze Age Pulse (<code>2200–1940 cal BC</code>):</strong> Version 4.3 reveals synchronized EBA bluestone activity across <strong>Carn Menyn (<code>2192→1941</code>)</strong>, <strong>Craig Rhos-y-felin Terrace L115 (<code>2114→2051</code>)</strong>, and <strong>Carn Goedog (<code>2130–1895</code>)</strong> right alongside Stonehenge Stage 4.</li>
-          <li><strong>Zero-Curation Stress Test:</strong> Forcing all bones and antlers to be deposited fresh <strong>falsifies zero-curation outright</strong> at Fussell's Lodge (<code>A</code> crashes <code>139% → 49%</code>) and <code>OxA-4900</code> (<code>A=47%</code>), yet reveals two robust alternatives: a two-phase Stonehenge ditch whose first cut (<code>3239→3110</code>, <code>A=90.6%</code>) matches Flagstones and Carn Goedog, and an open/recut Woodhenge ditch (<code>2602→2400</code>, span 208 yr, <code>A=99.9%</code>) that avoids quarrying chalk with brittle 200-yr-old antler picks.</li>
+          <li><strong>Stage 1 (<code>3010–2925 cal BC</code>, med <code>2969</code>) Follows Flagstones &amp; Early Preseli Quarrying:</strong> Placing the Aubrey Holes before the ditch drops agreement below 60% (<code>40–53%</code>). Flagstones leads by <strong>+229 yr (100%)</strong> and Carn Goedog's peak leads by <strong>+232 yr (99.0%)</strong>. At Carn Goedog, short-lived hazel (<code>OxA-35154</code>, calibrated <code>3010–2880 cal BC</code>; 2-phase closing medians <code>2919&rarr;2907</code>) is 96% likely younger than the start of Stonehenge's ditch, while its peak platform overlaps Stonehenge's Welsh-isotope cattle jaw (<code>OxA-4834</code>; <strong>−32 yr</strong>, P=37.4%). All modelled Preseli quarry dates carry v4.3's <code>Usable with a caveat</code> rating rather than <code>Sound</code>.</li>
+          <li><strong>Option B1 (A = 117.0%) Resolves Bluestonehenge–Stonehenge Timing:</strong> Placing Q &amp; R Holes into <strong>Stage 3a (<code>2387&rarr;2291</code>)</strong> connects <strong>Bluestonehenge dismantling (<code>SF491</code>, med <code>2327</code>)</strong> and the Avenue directly to Q/R erection—followed by <strong>Q-Hole slighting (<code>OxA-4901</code>, <code>2242</code>)</strong> and <strong>Stage 4 Final Bluestones (<code>2112 &amp; 2095</code>)</strong>, explaining why <code>OxA-4900</code> falls below threshold (<code>A = 29–54%</code>) if placed after Q-slighting.</li>
+          <li><strong>Stage 4 Overlaps an EBA Preseli Activity Horizon (<code>2200–1940 cal BC</code>):</strong> Version 4.3 records Early Bronze Age dates at <strong>Carn Menyn (<code>2192&rarr;1941</code>, oak)</strong>, <strong>Craig Rhos-y-felin Terrace L115 (<code>2114&rarr;2051</code>)</strong>, and <strong>Carn Goedog (<code>OxA-31681</code>, <code>2130–1895</code>)</strong> whose broad 95% difference intervals overlap Stonehenge Stage 4.</li>
+          <li><strong>Zero-Curation Stress Test:</strong> Forcing all bones and antlers to be deposited fresh creates strong statistical tension at Fussell's Lodge (<code>A</code> drops <code>139% &rarr; 49%</code>) and leaves <code>OxA-4900</code> below threshold (<code>A=47%</code>), yet reveals two viable alternatives: a two-phase Stonehenge ditch whose first cut (<code>3239&rarr;3110</code>, <code>A=90.6%</code>) overlaps Flagstones and Carn Goedog, and an open/recut Woodhenge ditch (<code>2602&rarr;2400</code>, span 208 yr, <code>A=99.9%</code>) avoiding dried, brittle 200-yr-old antler picks.</li>
         </ol>
       </div>
 
       <h2 id="sec1">1. Introduction: Why Stonehenge Still Has Competing Clocks</h2>
-      <p>Since Richard Atkinson's mid-twentieth-century excavations, Stonehenge's chronological framework has been rewritten at least seven times—from Cleal et al. (1995) and Bayliss et al. (1997), through Case (1997), Bronk Ramsey &amp; Bayliss (2000), Marshall et al. (2012, Models 1–3), Darvill et al. (2012), and Willis et al. (2016), to Parker Pearson et al. (2020, 2022). Nearly all draw on the same ~130 radiocarbon determinations from Stonehenge itself.</p>
-      <p>Four structural drivers create almost all of the disagreement: (1) <strong>stratigraphic attribution choices</strong> on contested contexts like Pit <code>WA 2448</code> and Bluestone Circle 40c (<code>OxA-4900</code>); (2) <strong>legacy laboratory and context contamination</strong> (1980–84 British Museum batch errors, Old Land Surface charcoal mixed into ditch builds, and published table misprints); (3) <strong>unexamined taphonomic shortcuts</strong> invoking “curation” or “residuality” without physical weathering proof; and (4) <strong>site-by-site isolation</strong> that conceals cross-regional locks from Preseli, Flagstones, Woodhenge, Durrington Walls, Bluestonehenge, Silbury Hill, Mount Pleasant, and Wessex Bell Beaker burials.</p>
+      <p>Since Richard Atkinson's mid-twentieth-century excavations (Atkinson 1956, 1979), Stonehenge's chronology has been revised repeatedly—from Cleal et al. (1995) and Bayliss et al. (1997), through Case (1997), Bronk Ramsey &amp; Bayliss (2000), Marshall et al. (2012), Darvill et al. (2012), and Willis et al. (2016), to Parker Pearson et al. (2020, 2022). Four structural drivers produce most of the disagreement: stratigraphic attribution choices on contested contexts like Pit <code>WA 2448</code> and Bluestone Circle 40c (<code>OxA-4900</code>); legacy laboratory errors and Old Land Surface charcoal mixed into ditch phases; unexamined assumptions of curation or residuality; and modelling Stonehenge in isolation from Preseli and Wessex.</p>
 
       <h2 id="sec2">2. The Recomputed Five Stages of Stonehenge (IntCal20)</h2>
-      <p>Running all published Stonehenge modelling traditions alongside five head-to-head bluestone architectural hypotheses (<strong>Options A, B1, B2, C1, C2</strong>) and our <strong>Zero-Curation stress test (Test 2)</strong> on one IntCal20 engine yields our <strong>Preferred Audited Sequence (Option B1, A<sub>overall</sub> = 117.0%)</strong>.</p>
+      <p>Comparing published modelling traditions against five bluestone hypotheses (<strong>Options A, B1, B2, C1, C2</strong>) and our <strong>Zero-Curation stress test (Test 2)</strong> yields <strong>Option B1 (A<sub>overall</sub> = 117.0%)</strong> as our preferred stratigraphically complete interpretation—closely followed by Case Option B2 (115.8%) and Parker Pearson Option A (115.4%).</p>
 
       <figure>
-        <img src="charts/fig2_stonehenge_models_bluestones.png" alt="Figure 2: Competing Stonehenge Stage Models and Bluestonehenge Alignment Zoom" loading="lazy" />
-        <figcaption><strong>Figure 2 · Stonehenge Stage Architecture &amp; The Bluestonehenge Paradox.</strong> Top: Full sequence comparison across six modelling frameworks (3450–1450 cal BC). Bottom: Zoom on 2620–1880 cal BC showing how Option B1 aligns Bluestonehenge dismantling (<code>SF491</code>, med 2327 BC) directly with Stage 3a Q/R + Avenue before Q-Hole slighting (<code>OxA-4901</code>, 2242 BC) and Stage 4 Final Bluestones (2112 &amp; 2095 BC). <em>Click figure to zoom.</em></figcaption>
+        <img src="charts/fig2_stonehenge_models_bluestones.png" alt="Figure 2: Competing Stonehenge Stage Models and Bluestonehenge Timing Zoom" loading="lazy" />
+        <figcaption><strong>Figure 2 &middot; Stonehenge Stage Architecture &amp; Bluestonehenge Timing.</strong> Top: Full sequence comparison across six modelling frameworks (3450–1450 cal BC). Bottom: Zoom on 2620–1880 cal BC showing how Option B1 connects Bluestonehenge dismantling (<code>SF491</code>, med 2327 BC) to Stage 3a Q/R + Avenue before Q-Hole slighting (<code>OxA-4901</code>, 2242 BC) and Stage 4 Final Bluestones (2112 &amp; 2095 BC). <em>Click figure to zoom.</em></figcaption>
       </figure>
 
       <div class="table-wrap">
@@ -462,10 +505,10 @@
             <tr>
               <td><strong>Stage 1</strong><br>Ditch &amp; Cemetery</td>
               <td>5 <code>Sound</code> UB antlers + 3 TAQ (4 terminal bones TPQ); 30 cremations incl. <code>OxA-27086</code></td>
-              <td class="mono">Ditch: 3010–2925<br>Crem: 3070–2950 &rarr; 2860–2750</td>
+              <td class="mono">Ditch: 3010–2925<br>Crem: 3070–2950 &rarr; 2860–2750 (95% unif.)</td>
               <td class="mono">2969<br>3003&rarr;2825</td>
               <td class="badge-ok">118.7%</td>
-              <td><strong>Zero-Curation Test 1B (A=90.6%):</strong> Fresh terminal bones = Dig 1 (<code>3239&rarr;3110</code>, coeval w/ Flagstones &amp; Carn Goedog) &rarr; Recut <code>2970</code>. Trapezoid burial end shifts to <code>2570–2345</code>.</td>
+              <td><strong>Zero-Curation Test 1B (A=90.6%):</strong> Fresh terminal bones = Dig 1 (<code>3239&rarr;3110</code>) &rarr; Recut <code>2970</code>. Trapezoid burial closing shifts to <code>2570–2345</code> (92%).</td>
             </tr>
             <tr>
               <td><strong>Stage 2</strong><br>Sarsen Monument</td>
@@ -489,7 +532,7 @@
               <td class="mono">2310–2140</td>
               <td class="mono">2242</td>
               <td class="badge-ok">124%</td>
-              <td><strong>Option C2 Stress Test:</strong> Enforcing <code>OxA-4901</code> before Outer Bluestone Circle causes <code>OxA-4900</code> to <span class="badge-bad">fail (A=54%; 29% in independent run)</span>.</td>
+              <td><strong>Option C2 Stress Test:</strong> Enforcing <code>OxA-4901</code> before Outer Bluestone Circle drops <code>OxA-4900</code> below threshold (<span class="badge-bad">A=54%; 29% independent</span>).</td>
             </tr>
             <tr>
               <td><strong>Stage 4</strong><br>Final Bluestones</td>
@@ -502,7 +545,7 @@
             <tr>
               <td><strong>Stage 5a &amp; 5b</strong><br>Z &amp; Y Holes</td>
               <td>Z Hole 29 (<code>OxA-4836</code>); Y Hole 30 youngest antler (<code>UB-3823</code>; <code>3824/3822</code> TPQ, T'=24.1)</td>
-              <td class="mono">Z: 2015–1745 (fresh)<br>Y: 1615–1515</td>
+              <td class="mono">Z: 2015–1745 (fresh)<br>Y: 1615–1515 (tail 1295)</td>
               <td class="mono">Z: 1843 (1875)<br>Y: 1566</td>
               <td class="badge-ok">114.3%</td>
               <td>Even at 150–200 yr mean antler curation, Z Holes remain <strong>79.1–85.8% likely older</strong> than Y Holes (coeval &le;50 yr &le;12.6%).</td>
@@ -511,17 +554,17 @@
         </table>
       </div>
 
-      <h2 id="sec3">3. Stage 1 (3010–2925 cal BC): The Ditch, Flagstones &amp; Preseli Pulse 1</h2>
-      <h3>3.1 Ditch–Aubrey Hole Order &amp; Flagstones Prototype</h3>
-      <p>On IntCal20 with the high-precision cremation date <code>OxA-27086</code> alongside the five <code>Sound</code> Belfast primary ditch antlers (<code>UB-3787, 3788, 3790, 3792, 3793</code>), Marshall et al.'s (2012) model placing Aubrey Holes <em>before</em> the ditch fails agreement cleanly (<code>AH32</code> 40.1%, <code>Burial 007</code> 52.9%). The audited ditch is cut at <strong>3010–2925 cal BC (med 2969, A=118.7%)</strong>, initiating the cremation cemetery (<code>3003&rarr;2825</code> uniform, A=105.7%), closely accompanied by Bulford South Grooved Ware pits (<code>3040&rarr;2884</code>), Longstones (<code>2931</code>), and Cuckoo Stone (<code>2889</code>).</p>
-      <p>Dorset's circular ditched cemetery at <strong>Flagstones</strong> is confirmed as a true architectural prototype: its unitary ditch build (<strong>3330–3120 cal BC, med 3194</strong>) is <strong>+229 years older</strong> than Stonehenge's ditch (95%: +138 to +368 yr, <strong>P = 100.0%</strong>), and its funerary phase closed at <strong>3235–3045 (med 3125)</strong>—<strong>+160 years before</strong> Stonehenge's ditch was dug (<strong>P = 99.6%</strong>).</p>
+      <h2 id="sec3">3. Stage 1 (3010–2925 cal BC): The Ditch, Flagstones &amp; Early Preseli Quarrying</h2>
+      <h3>3.1 Ditch–Aubrey Hole Order &amp; Flagstones Precedent</h3>
+      <p>On IntCal20 incorporating <code>OxA-27086</code> alongside the five <code>Sound</code> Belfast primary ditch antlers (<code>UB-3787, 3788, 3790, 3792, 3793</code>), Marshall et al.'s (2012) model placing Aubrey Holes <em>before</em> the ditch drops below 60% agreement (<code>AH32</code> 40.1%, <code>Burial 007</code> 52.9%). The audited ditch (<strong>3010–2925 cal BC, med 2969, A=118.7%</strong>) closely accompanies the opening of the cremation cemetery (<code>3003&rarr;2825</code>, 95% uniform, A=105.7%; see Section 9.3 for trapezoid sensitivity), alongside Bulford South Grooved Ware pits (<code>3040&rarr;2884</code>), Longstones (<code>2931</code>), and Cuckoo Stone (<code>2889</code>).</p>
+      <p>Dorset's circular ditched cemetery at <strong>Flagstones</strong> provides an earlier chronological precedent: its unitary ditch build (<strong>3330–3120 cal BC, med 3194</strong>) is <strong>+229 years older</strong> than Stonehenge's ditch (95%: +138 to +368 yr, <strong>P = 100.0%</strong>), and its funerary phase closed at <strong>3235–3045 (med 3125)</strong>—<strong>+160 years before</strong> Stonehenge's ditch (<strong>P = 99.6%</strong>).</p>
 
-      <h3>3.2 The Preseli Bluestone Bridge — Pulse 1 (3470–2907 cal BC) &amp; Waun Mawn</h3>
-      <p>Integrating all <strong>158 Preseli determinations across six Pembrokeshire sites</strong> from <code>chronology.sarsen.org</code> v4.3 demonstrates that Welsh bluestone activity occurred in <strong>two sharply synchronized pulses separated by nearly a millennium</strong> (Figure 6).</p>
+      <h3>3.2 The Preseli Bluestone Bridge (v4.3: 158 Catalogued, 23 Modelled) &amp; Waun Mawn</h3>
+      <p>From the <strong>158 Preseli determinations</strong> catalogued across six Pembrokeshire sites in <code>chronology.sarsen.org</code> v4.3, <strong>23 distinct determinations</strong> directly date the Neolithic quarry/silting and Early Bronze Age stone-working contexts modelled in our MCMC runs (35 radiocarbon dates + 1 OSL summary are tabulated in <code>preseli_bluestones_posteriors.csv</code>). <strong>All modelled Preseli quarry and EBA dates carry v4.3's <code>Usable with a caveat</code> verdict rather than <code>Sound</code></strong> (Figure 6).</p>
 
       <figure>
         <img src="charts/fig6_preseli_to_stonehenge_bridge.png" alt="Figure 6: Two-Pulse Preseli-Wessex Bluestone Bridge and Waun Mawn 7,600-year Charcoal Scatter" loading="lazy" />
-        <figcaption><strong>Figure 6 · The Preseli–Wessex Bluestone Bridge (v4.3, 158 Preseli Determinations).</strong> Top: Two synchronized pulses linking Craig Rhos-y-felin, Carn Goedog, and Carn Menyn directly to Stonehenge Stage 1 (Pulse 1) and Stage 4 (Pulse 2). Bottom: Waun Mawn's 31 stonehole charcoals spanning &gt;7,600 years (7595 cal BC – AD 20) plus debunked Preseli “Neolithic henges” (Bayvil Farm &amp; Castell Mawr).</figcaption>
+        <figcaption><strong>Figure 6 &middot; The Preseli–Wessex Bluestone Bridge (v4.3).</strong> Top: Neolithic quarrying and closing (Pulse 1) and Early Bronze Age quarry activity (Pulse 2) plotted against Stonehenge Stages 1, 3a, and 4. Bottom: Waun Mawn's 31 stonehole charcoals spanning &gt;7,600 years (7595 cal BC – AD 20) plus re-dated Preseli enclosures (Bayvil Farm &amp; Castell Mawr).</figcaption>
       </figure>
 
       <div class="table-wrap">
@@ -529,112 +572,112 @@
           <thead>
             <tr>
               <th>Preseli Site &amp; v4.3 Model</th>
-              <th>Key Lab Determinations (BP)</th>
+              <th>Modelled Lab Codes (all <code>Usable w/ caveat</code>)</th>
               <th>IntCal20 95% HPD</th>
               <th>Median</th>
-              <th>Offset vs. Stonehenge Benchmark</th>
+              <th>Offset vs. Stonehenge (95% CI)</th>
               <th>P(A &gt; B)</th>
             </tr>
           </thead>
           <tbody>
             <tr>
-              <td><strong>Craig Rhos-y-felin Quarry + Silt</strong><br>(CRF-All, A=91.1%)</td>
+              <td><strong>Craig Rhos-y-felin Quarry + Silt</strong><br>(CRF-All, 5 dates, A=91.1%)</td>
               <td><code>OxA-30502</code>, <code>SUERC-46205</code> + hollow-way <code>OxA-35412/35151/35152</code></td>
               <td class="mono">3520–3420 &rarr; 3105–2915</td>
               <td class="mono">3474 &rarr; 3045</td>
-              <td>First <strong>+464 yr</strong> vs SH St 1; Last <strong>+41 yr</strong> (seals at St 1!)</td>
+              <td>First <strong>+464 yr</strong> (+310..+550) vs SH St 1; Last <strong>+41 yr</strong> (−130..+308)</td>
               <td class="mono">99.9% / 67.4%</td>
             </tr>
             <tr>
-              <td><strong>Carn Goedog Peak Platform</strong><br>(CG-Seq Ph 1, A=118.3%)</td>
+              <td><strong>Carn Goedog Peak Platform</strong><br>(CG-Seq Ph 1, 4 dates, A=118.3%)</td>
               <td><code>OxA-31820</code>, <code>31821</code>, <code>31822</code>, <code>35183</code></td>
               <td class="mono">3345–3110 &rarr; 3315–3080</td>
               <td class="mono">3242 &rarr; 3160</td>
-              <td><strong>+232 yr</strong> vs SH St 1; <strong>−32 yr</strong> vs SH Welsh cow jaw!</td>
+              <td><strong>+232 yr</strong> (+54..+365) vs SH St 1; <strong>−32 yr</strong> (−236..+173) vs SH ditch bones</td>
               <td class="mono">99.0% / 37.4%</td>
             </tr>
             <tr>
-              <td><strong>Carn Goedog Closing + West Ditch</strong><br>(CG-Seq Ph 2, A=118.3%)</td>
-              <td><code>OxA-35182</code> oak + hazel <code>OxA-35154</code> (4307&plusmn;30)</td>
+              <td><strong>Carn Goedog Closing + West Ditch</strong><br>(CG-Seq Ph 2, 2 dates, A=118.3%)</td>
+              <td><code>OxA-35182</code> (oak) + hazel <code>OxA-35154</code> (raw 3010–2880)</td>
               <td class="mono">3010–2895 &rarr; 3005–2880</td>
               <td class="mono">2919 &rarr; 2907</td>
-              <td><strong>−92 yr</strong> vs SH St 1 Start (ditch seals right after St 1!)</td>
-              <td class="mono">4.0% (96% later)</td>
+              <td><strong>−92 yr</strong> (−226..+14) vs SH St 1 Start (96% younger)</td>
+              <td class="mono">4.0%</td>
             </tr>
             <tr>
-              <td><strong>Waun Mawn Anchors &amp; Pit 45</strong><br>(v4.3 PRE-WM)</td>
+              <td><strong>Waun Mawn Anchors &amp; Pit 45</strong><br>(3 individual oak dates)</td>
               <td><code>OxA-38433</code> (SH21), <code>OxA-38436</code> (SH37), Pit 45 <code>OxA-39634</code></td>
               <td class="mono">SH21 3497–3346; SH37 3340–3030; Pit 45 3085–2913</td>
               <td class="mono">3456 / 3224 / 2980</td>
-              <td>SH37 <strong>+209 yr</strong> vs SH St 1; Pit 45 <strong>−27 yr</strong> (coeval)</td>
+              <td>SH37 <strong>+209 yr</strong> (+6..+355) vs SH St 1; Pit 45 <strong>−27 yr</strong> (−172..+96)</td>
               <td class="mono">97.8% / 31.5%</td>
             </tr>
             <tr>
-              <td><strong>Carn Menyn EBA F2 &amp; Dolerite C7</strong><br>(PRE-CM-C02, A=94.7%)</td>
+              <td><strong>Carn Menyn EBA F2 &amp; Dolerite C7</strong><br>(PRE-CM-C02, 5 oak + TPQ, A=94.7%)</td>
               <td><code>UBA-23208</code>, <code>22342</code>, <code>22344</code>, <code>21357</code>, <code>22343</code> (<code>22345</code> TPQ)</td>
               <td class="mono">2295–2065 &rarr; 2035–1875</td>
               <td class="mono">2192 &rarr; 1941</td>
-              <td><strong>+46 yr</strong> vs <strong>Stonehenge St 4 Final Bluestones</strong></td>
-              <td class="mono">70.1% (coeval)</td>
+              <td><strong>+46 yr</strong> (−122..+209) vs Stonehenge St 4</td>
+              <td class="mono">70.1%</td>
             </tr>
             <tr>
-              <td><strong>Craig Rhos-y-felin EBA Terrace</strong><br>(PRE-CR-C03, A=108.6%)</td>
-              <td><code>OxA-31779</code>, <code>31780</code> + overlying <code>SUERC-46206</code></td>
+              <td><strong>Craig Rhos-y-felin EBA Terrace</strong><br>(PRE-CR-C03, 3 dates, A=108.6%)</td>
+              <td><code>OxA-31779</code>, <code>31780</code> (hazel) + <code>SUERC-46206</code> (Pomoideae)</td>
               <td class="mono">2200–2040 &rarr; 2130–1970</td>
               <td class="mono">2114 &rarr; 2051</td>
-              <td><strong>−36 yr</strong> vs <strong>Stonehenge St 4 Final Bluestones</strong></td>
-              <td class="mono">31.6% (coeval)</td>
+              <td><strong>−36 yr</strong> (−186..+106) vs Stonehenge St 4</td>
+              <td class="mono">31.6%</td>
             </tr>
             <tr>
-              <td><strong>Carn Goedog EBA Pillar Recess</strong><br>(PRE-CG-C02)</td>
-              <td><code>OxA-31681</code> (3629&plusmn;29, hazel, ctx 119)</td>
+              <td><strong>Carn Goedog EBA Pillar Recess</strong><br>(1 hazel date)</td>
+              <td><code>OxA-31681</code> (3629&plusmn;29, ctx 119)</td>
               <td class="mono">2130–1895</td>
               <td class="mono">2000</td>
-              <td><strong>−157 yr</strong> vs Stonehenge St 4 (late EBA tail)</td>
+              <td><strong>−157 yr</strong> (−312..+17) vs Stonehenge St 4</td>
               <td class="mono">3.5%</td>
             </tr>
           </tbody>
         </table>
       </div>
 
-      <p><strong>The Welsh-Isotope Cattle Jaw Connection:</strong> Carn Goedog's peak extraction (<code>3242&rarr;3160</code>) aligns to within <strong>−32 yr (P=37.4%)</strong> of Stonehenge's four ditch-terminal bones—including cattle jaw <code>SH-3929</code>/<code>OxA-4834</code>, traced isotopically to Wales—and Flagstones (<code>3194</code>). Meanwhile, Waun Mawn's <strong>31 stonehole charcoal dates span &gt;7,600 years (<code>7595 cal BC – AD 20</code>)</strong>: 23 residual Mesolithic/Early Neolithic fragments, 6 intrusive Bronze/Iron Age dates (including Iron Age <code>SUERC-82810</code> inside Stonehole 37's erection fill), and only 2 Middle Neolithic oaks—compounded by revised 2022 OSL (<code>3520–2940 / 3490–2870 BC</code>), Bevins et al.'s (2022) geochemical critique, and Darvill's re-appraisal (<code>PRE-WM-C03</code>).</p>
+      <p><strong>Waun Mawn Taphonomy:</strong> Waun Mawn's <strong>31 stonehole radiocarbon dates</strong> span &gt;7,600 years (<code>7595 cal BC – AD 20</code>). Grouping two Early Neolithic dates (<code>OxA-38432</code> med 3567; <code>OxA-38435</code> med 3575) with older pre-monument charcoal gives 23 older residual fragments, 2 selected Middle Neolithic oaks (<code>OxA-38433</code> erection; <code>OxA-38436</code> removal fill), and 6 Bronze/Iron Age dates (including Iron Age <code>SUERC-82810</code> inside Stonehole 37 erection)—versus v4.3's alternative 21 + 4 + 6 grouping. Along with revised OSL (<code>3520–2940 / 3490–2870 BC</code>; Parker Pearson et al. 2022), Bevins et al.'s (2022) geochemical critique, and Darvill's (2022) re-appraisal, Waun Mawn remains taphonomically fragile compared to Craig Rhos-y-felin and Carn Goedog.</p>
 
       <h2 id="sec4">4. Stage 2 (2564–2387 cal BC): The Sarsen Monument Inside the Wessex Mega-Henge Cascade</h2>
-      <p>In Marshall et al. (2012), Model 1 included Pit <code>WA 2448</code> (<code>OxA-4839</code>, <code>BM-46</code>) inside the Trilithon phase (<strong>2450–2210, med 2327</strong>), whereas Model 3 treated it as later, moving the Trilithons to <strong>2585–2400 (med 2501–2503)</strong>—virtually simultaneous with the Sarsen Circle (<code>UB-3821</code>, med <strong>2521</strong>; <code>P(Circle &gt; Trilithons) = 61%</code>). That <strong>176-year gap</strong> is pure archaeological attribution, unchanged between IntCal09 and IntCal20.</p>
-      <p>Once Old Land Surface TPQs and unreliable BM dates are stripped across Wessex, the third-millennium boom unfolds as a <strong>staggered ~100-year south-to-north cascade</strong> (Figure 3): <strong>Woodhenge Timber Circles</strong> (<code>2615</code>, 97.2% older than Stonehenge Sarsens) &amp; MoD Posts (<code>2633</code>) &rarr; <strong>Mount Pleasant Henge</strong> (<code>2574</code>, 89.0% older) &rarr; <strong>Avebury Ditch</strong> (<code>2532–2527</code>, 71.2% older/coeval) &rarr; synchronous eruption of <strong>Stonehenge Sarsens (<code>2521</code>), Durrington Walls Village (<code>2507&rarr;2480</code>), Marden Henge (<code>2505&rarr;2490</code>), and Hatfield Barrow (<code>2479&rarr;2469</code>, A=145.4%)</strong> &rarr; followed by <strong>Silbury Hill Model B Start (<code>2466</code>, 96.8% after Stonehenge Sarsens, A=143.0%)</strong>.</p>
+      <p>In Marshall et al. (2012), Model 1 included Pit <code>WA 2448</code> (<code>OxA-4839</code>, <code>BM-46</code>) inside the Trilithon phase (<strong>2450–2210, med 2327</strong>), whereas Model 3 treated it as later, moving the Trilithons to <strong>2585–2400 (med 2501–2503)</strong>—nearly simultaneous with the Sarsen Circle (<code>UB-3821</code>, med <strong>2521</strong>; <code>P(Circle &gt; Trilithons) = 61%</code>). That <strong>176-year gap</strong> is purely a question of archaeological attribution, unchanged between IntCal09 and IntCal20.</p>
+      <p>Once Old Land Surface TPQs and unreliable BM dates are screened across Wessex, the third-millennium boom unfolds as a <strong>staggered ~100-year cascade</strong> (Figure 3): <strong>Woodhenge Timber Circles</strong> (<code>2615</code>, 97.2% older than Stonehenge Sarsens; Marshall et al. 2024) &amp; MoD Post Alignments (<code>2633</code>) &rarr; <strong>Mount Pleasant Henge</strong> (<code>2574</code>, 89.0% older) &rarr; <strong>Avebury Ditch</strong> (<code>2532–2527</code>, 71.2% older/coeval) &rarr; tight clustering of <strong>Stonehenge Sarsens (<code>2521</code>), Durrington Walls Village (<code>2507&rarr;2480</code>), Marden Henge (<code>2505&rarr;2490</code>), and Hatfield Barrow (<code>2479&rarr;2469</code>, A=145.4%)</strong> &rarr; followed by <strong>Silbury Hill Model B Start (<code>2466</code>, 96.8% after Stonehenge Sarsens, A=143.0%; Marshall et al. 2013)</strong>.</p>
 
       <figure>
         <img src="charts/fig3_megahenge_beaker_hinge.png" alt="Figure 3: Third-Millennium Wessex Mega-Henge Cascade and Bell Beaker Hinge" loading="lazy" />
-        <figcaption><strong>Figure 3 · The Third-Millennium Boom &amp; Chalcolithic Hinge (2720–2150 cal BC).</strong> Zoomed IntCal20 trajectories showing the staggered mega-henge wave leading into the ~2480–2430 cal BC Bell Beaker arrival hinge and pan-Wessex Chalcolithic remodelling.</figcaption>
+        <figcaption><strong>Figure 3 &middot; The Third-Millennium Boom &amp; Chalcolithic Hinge (2720–2150 cal BC).</strong> Zoomed IntCal20 trajectories showing the staggered mega-henge cascade leading into the ~2480–2430 cal BC Bell Beaker arrival window and Chalcolithic remodelling.</figcaption>
       </figure>
 
-      <h2 id="sec5">5. Stage 3 (2387–2242 cal BC): The Bell Beaker Hinge &amp; Bluestonehenge Paradox</h2>
-      <p>Our audited 16-individual Wessex Bell Beaker model (A=95.5%) places Beaker arrival at <strong>2535–2345 cal BC (68%: 2480–2380, med 2434)</strong>—94.4% <em>after</em> Stonehenge's Sarsens and 89.4% <em>before</em> Bluestonehenge dismantling (with Amesbury Archer med <code>2350</code>, Stonehenge Archer <code>2286</code>, Companion <code>2278</code>, and Boscombe Bowmen primary <code>2414&rarr;2256</code>). Across Wessex, the same Chalcolithic hinge drives Silbury Hill Model B completion (<code>2344</code>, duration 119 yr, 55.9% coeval with Bluestonehenge), Mount Pleasant Layer 5 sarsen-burning (<code>2443&rarr;2401</code>), Durrington Pit Circle 8A (<code>2322</code>, 99.9% after Durrington village), and (under Marshall et al.'s curated model) Woodhenge's Ditch (<code>2388</code>).</p>
-      <p>Bluestonehenge's dismantling (<code>SF491</code> med <strong>2327</strong>, A=109.6%) sits ~200 yr after Stage 2 Sarsens yet ~200 yr before Stage 4 Final Bluestones. Testing five architectural models head-to-head proves <strong>Option B1 (A<sub>overall</sub> = 117.0%)</strong> is the highest-scoring stratigraphically complete solution: bluestones pulled down at Bluestonehenge around <strong>2327 cal BC</strong> moved up the newly cut <strong>Avenue</strong> directly into Stonehenge's <strong>Q &amp; R Double Circle (Stage 3a, <code>2387&rarr;2291</code>)</strong>, stood ~50–100 yr, and were slighted at <strong>2242 cal BC (<code>OxA-4901</code>, Stage 3b)</strong> prior to Stage 4. Forcing <code>OxA-4900</code> into Stage 4 after Q-slighting causes <code>OxA-4900</code> to <strong>fail (A = 54% ours; A = 29% independent engine)</strong>.</p>
+      <h2 id="sec5">5. Stage 3 (2387–2242 cal BC): The Bell Beaker Hinge &amp; Bluestonehenge Timing</h2>
+      <p>Our audited 16-individual Wessex Bell Beaker model (A=95.5%) places Beaker arrival at <strong>2535–2345 cal BC (68%: 2480–2380, med 2434)</strong>—94.4% <em>after</em> Stonehenge's Sarsens and 89.4% <em>before</em> Bluestonehenge dismantling (Amesbury Archer med <code>2350</code>, Stonehenge Archer <code>2286</code>, Companion <code>2278</code>, Boscombe Bowmen primary <code>2414&rarr;2256</code>). The same window sees Silbury Hill Model B completion (<code>2344</code>, 119 yr, 55.9% coeval with Bluestonehenge), Mount Pleasant Layer 5 sarsen-burning (<code>2443&rarr;2401</code>), Durrington Pit Circle 8A (<code>2322</code>, 99.9% after Durrington village; Gaffney et al. 2020), and (under Marshall et al.'s curated model) Woodhenge's Ditch (<code>2388</code>).</p>
+      <p>Bluestonehenge's dismantling (<code>SF491</code> med <strong>2327</strong>, A=109.6%; Allen et al. 2016) falls <strong>~194 yr after</strong> the Sarsen Circle (<code>2521</code>) yet <strong>~215 yr before</strong> Stage 4 Final Bluestones (<code>2112</code>). Testing five models head-to-head shows <strong>Option B1 (A<sub>overall</sub> = 117.0%)</strong> is the preferred stratigraphically complete interpretation: bluestones removed from Bluestonehenge around <strong>2327 cal BC</strong> overlap the Avenue and <strong>Q &amp; R Double Circle (Stage 3a, <code>2387&rarr;2291</code>)</strong>, standing ~50–100 yr before slighting at <strong>2242 cal BC (<code>OxA-4901</code>, Stage 3b)</strong>. Forcing <code>OxA-4900</code> into Stage 4 after Q-slighting causes it to fall below threshold (<strong>A = 54% ours; A = 29% independent engine</strong>).</p>
 
-      <h2 id="sec6">6. Stages 4 &amp; 5 (2200–1500 cal BC): Final Bluestones, Preseli Pulse 2 &amp; Z/Y Holes</h2>
-      <p>Stonehenge's permanent <strong>Stage 4 Outer Bluestone Circle (<code>OxA-4878</code>, med 2112)</strong> and <strong>Inner Horseshoe (<code>OxA-4877</code>, med 2095)</strong> emerge at <strong>2181 &rarr; 2054 cal BC</strong>—precisely synchronized with <strong>Preseli Pulse 2 (<code>2200–1940 cal BC</code>)</strong> revealed by v4.3 across <strong>Carn Menyn</strong> (socket F2 &amp; dolerite C7: <code>2192&rarr;1941</code>, +46 yr, P=70.1%), <strong>Craig Rhos-y-felin Terrace L115</strong> (<code>2114&rarr;2051</code>, −36 yr, P=31.6%), and <strong>Carn Goedog's pillar recess</strong> (<code>OxA-31681</code>, <code>2130–1895</code>).</p>
-      <p>In <strong>Stage 5</strong>, Z Hole 29 (<code>OxA-4836</code>, fresh med <strong>1875</strong>; modelled <strong>1843</strong>) sits <strong>+301 years older</strong> than Y Hole 30 (<code>UB-3823</code>, <strong>1615–1515, med 1566</strong>). Convolving <code>OxA-4836</code> with an exponential antler curation prior <code>C ~ Exp(1/&tau;)</code> across <code>&tau; = 0–200 yr</code> (Figure 5, Panel A) proves that even under extreme 150–200 yr average curation, <strong>Z Holes remain 79.1–85.8% likely older than Y Holes</strong> (contemporaneity within 50 yr stays &le;12.6%).</p>
+      <h2 id="sec6">6. Stages 4 &amp; 5 (2200–1500 cal BC): Final Bluestones, EBA Preseli &amp; Z/Y Holes</h2>
+      <p>Stonehenge's permanent <strong>Stage 4 Outer Bluestone Circle (<code>OxA-4878</code>, med 2112)</strong> and <strong>Inner Horseshoe (<code>OxA-4877</code>, med 2095)</strong> span <strong>2181 &rarr; 2054 cal BC</strong>. Version 4.3 documents an Early Bronze Age horizon across three Preseli quarries—<strong>Carn Menyn</strong> (5 oak dates in socket F2 &amp; C7: <code>2192&rarr;1941</code>, +46 yr, 95% −122..+209), <strong>Craig Rhos-y-felin Terrace L115</strong> (<code>2114&rarr;2051</code>, −36 yr, 95% −186..+106), and <strong>Carn Goedog pillar recess</strong> (<code>OxA-31681</code>, <code>2130–1895</code>, −157 yr). Given their wide credible intervals, oak-wood caveats at Carn Menyn, and <code>Usable with a caveat</code> ratings, this overlap is suggestive rather than definitive.</p>
+      <p>In <strong>Stage 5</strong>, Z Hole 29 (<code>OxA-4836</code>, fresh med <strong>1875</strong>; modelled <strong>1843</strong>) sits <strong>+301 years older</strong> than Y Hole 30 (<code>UB-3823</code>, <strong>1615–1515, med 1566</strong>). Convolving <code>OxA-4836</code> with an exponential curation prior <code>C ~ Exp(1/&tau;)</code> across <code>&tau; = 0–200 yr</code> (Figure 5, Panel A) shows that even under 150–200 yr average curation, <strong>Z Holes remain 79.1–85.8% likely older than Y Holes</strong> (coeval &le;50 yr stays &le;12.6%).</p>
 
       <figure>
         <img src="charts/fig5_zy_curation_and_conundrums.png" alt="Figure 5: Z/Y Curation Sensitivity Curve and Cross-Regional Ordering Probabilities" loading="lazy" />
-        <figcaption><strong>Figure 5 · Sensitivity &amp; Ordering Synthesis (IntCal20, v4.3).</strong> Left: Effect of assumed mean antler curation &tau; (0–200 yr) on Stonehenge Z vs. Y Holes. Right: Exact Monte Carlo posterior ordering probabilities P(Event A older than Event B) across Preseli and Wessex.</figcaption>
+        <figcaption><strong>Figure 5 &middot; Sensitivity &amp; Ordering Synthesis (IntCal20, v4.3).</strong> Left: Effect of assumed mean antler curation &tau; (0–200 yr) on Stonehenge Z vs. Y Holes. Right: Monte Carlo posterior ordering probabilities P(Event A older than Event B) across Preseli and Wessex.</figcaption>
       </figure>
 
       <h2 id="sec7">7. The Wider Regional Backbone: Twenty Preseli &amp; Wessex Monuments (3850–1300 cal BC)</h2>
-      <p>Placing Stonehenge inside the full 20-monument audited panorama (Figure 1) highlights three foundational bookends: (1) Early Neolithic long barrows—<strong>Fussell's Lodge</strong> (clean Model 3, A=139.0%, barrow <code>3655–3630</code>, 98.6% older than Hambledon Main) and Hambledon SLB—preceding synchronous causewayed enclosures at <strong>Windmill Hill</strong> (<code>3648&rarr;3393</code>) and <strong>Hambledon Main</strong> (<code>3610&rarr;3511</code>) and the <strong>Stonehenge Cursuses</strong> (<code>3483–3375</code>); (2) v4.3 debunking of <strong>Bayvil Farm</strong> (LBA ring-fort, <code>1260–840 BC</code>) and <strong>Castell Mawr</strong> (EIA–MIA hillfort, <code>775–105 BC</code>) as Neolithic Preseli henges; and (3) Britain's single largest unresolved chronological split at <strong>West Kennet Palisades (+915 yr, P=99.9%)</strong> between Bayliss et al.'s (2017) 21 oak sapwood dates (<code>3406&rarr;3180</code>, A=71.3%) and Pollard et al.'s (2020) 7 primary packing bone/antler dates (<code>2491&rarr;2197</code>, A=87.0%).</p>
+      <p>The 20-monument panorama (Figure 1, plotted 3900–1400 cal BC; Stage 5b Y Holes' 95% end tail reaches 1295 cal BC) provides three key bookends: (1) Early Neolithic long barrows—<strong>Fussell's Lodge</strong> (clean Model 3, A=139.0%, barrow <code>3655–3630</code>, 98.6% older than Hambledon Main; Wysocki et al. 2007)—preceding synchronous causewayed enclosures at <strong>Windmill Hill</strong> (<code>3648&rarr;3393</code>) and <strong>Hambledon Main</strong> (<code>3610&rarr;3511</code>) and the <strong>Stonehenge Cursuses</strong> (<code>3483–3375</code>); (2) v4.3 confirmation that <strong>Bayvil Farm</strong> (<code>1260–840 BC</code>) is a Late Bronze Age ring-fort and <strong>Castell Mawr</strong> (<code>775–105 BC</code>) an Iron Age hillfort rather than Neolithic henges; and (3) the widest unresolved chronological split in our 20-monument audit at <strong>West Kennet Palisades (+915 yr, P=99.9%)</strong> between Bayliss et al.'s (2017) 21 oak sapwood dates (<code>3406&rarr;3180</code>, A=71.3%) and Pollard et al.'s (2020) 7 primary packing bone/antler dates (<code>2491&rarr;2197</code>, A=87.0%).</p>
 
       <figure>
         <img src="charts/fig1_wessex_master_timeline.png" alt="Figure 1: Master Audited Preseli-Wessex Chronology across 20 Monuments" loading="lazy" />
-        <figcaption><strong>Figure 1 · Master Audited Preseli–Wessex Chronology (3850–1450 cal BC, v4.3).</strong> Twenty monuments across five epochs showing posterior median spans (bars) and 95.4% HPD outer boundaries (whiskers), including the unresolved 900-year West Kennet Palisades rift.</figcaption>
+        <figcaption><strong>Figure 1 &middot; Master Audited Preseli–Wessex Chronology (3850–1400 cal BC, v4.3).</strong> Twenty monuments across five epochs showing posterior median spans (bars) and 95.4% HPD outer boundaries (whiskers), including the unresolved 900-year West Kennet Palisades split.</figcaption>
       </figure>
 
       <h2 id="sec8">8. Stress-Testing the Assumptions: Curation vs. Zero-Curation (“All Deposited Fresh”)</h2>
-      <p>Freshly shed red deer antler is elastic and tough, whereas <strong>dried antler turns brittle within a few years</strong> and cannot quarry solid Wessex chalk. To test where “curation” is genuinely forced by the data versus where it conceals viable alternatives, we re-ran four key sequences forbidding all curation and TPQ downgrades (Figure 4).</p>
+      <p>Experimental studies of Neolithic chalk-mining tools note that while freshly shed red deer antler is elastic and tough, seasoned or dried antler becomes markedly more brittle, limiting its working life as a percussive chalk pick unless re-soaked (Clutton-Brock 1984; Worley &amp; Serjeantson 2014). Re-running four key sequences with all curation and TPQ downgrades forbidden separates statistically forced curation from competitive open-feature alternatives (Figure 4).</p>
 
       <figure>
         <img src="charts/fig4_curation_vs_fresh.png" alt="Figure 4: Audited Curated vs Zero-Curation All Deposited Fresh Diagnostic" loading="lazy" />
-        <figcaption><strong>Figure 4 · Curation Audit: Audited TPQ Models vs. Zero-Curation (“All Deposited Fresh”).</strong> Left: Overall Bayesian Agreement Index (A<sub>overall</sub>; 60% OxCal threshold dashed). Right: Chronological shifts and implied open-feature durations when every bone and antler is treated as deposited fresh.</figcaption>
+        <figcaption><strong>Figure 4 &middot; Curation Audit: Audited TPQ Models vs. Zero-Curation (“All Deposited Fresh”).</strong> Left: Overall Bayesian Agreement Index (A<sub>overall</sub>; 60% OxCal threshold dashed). Right: Chronological shifts and implied open-feature durations when every bone and antler is treated as freshly deposited.</figcaption>
       </figure>
 
       <div class="table-wrap">
@@ -646,17 +689,17 @@
               <th>All-Fresh A</th>
               <th>All-Fresh Dates (cal BC)</th>
               <th>Implied Span</th>
-              <th>Diagnostic Verdict</th>
+              <th>Assessment</th>
             </tr>
           </thead>
           <tbody>
             <tr>
               <td><strong>Test 4: Fussell's Lodge</strong></td>
               <td class="badge-ok">139.0%</td>
-              <td class="badge-bad">49.0% CRASH</td>
+              <td class="badge-bad">49.0% (&lt;60%)</td>
               <td class="mono">3805–3660 &rarr; 3685–3630</td>
               <td>69 yr</td>
-              <td><strong>Hard falsification:</strong> 3 weathered ancestral femurs fail (8%, 30%, 42%). Curation proven.</td>
+              <td><strong>High tension:</strong> 3 weathered femurs fall sharply (8%, 30%, 42%), strongly supporting curation or prolonged mortuary use.</td>
             </tr>
             <tr>
               <td><strong>Test 1A: SH Ditch (1 Phase)</strong></td>
@@ -664,15 +707,15 @@
               <td><strong>63.9%</strong></td>
               <td class="mono">3235–2945 &rarr; 3005–2870</td>
               <td>125 yr</td>
-              <td><strong>Strained:</strong> <code>OxA-4833</code> fails (39%). Single fresh digging event untenable.</td>
+              <td><strong>Marginal:</strong> <code>OxA-4833</code> falls below threshold (39%). Single fresh digging event fits poorly.</td>
             </tr>
             <tr>
               <td><strong>Test 1B: SH Ditch (2 Phases)</strong></td>
               <td class="badge-ok">118.7%</td>
-              <td class="badge-ok">90.6% PASS</td>
+              <td class="badge-ok">90.6%</td>
               <td class="mono">Dig1: 3239&rarr;3110<br>Recut: 3007&rarr;2944</td>
               <td>~130 yr gap</td>
-              <td><strong>Major alternative:</strong> Aligns Dig 1 with Carn Goedog &amp; Flagstones—though bone weathering &amp; <code>OxA-4842</code> silt cut still favour curation.</td>
+              <td><strong>Viable statistical alternative:</strong> Overlaps Carn Goedog &amp; Flagstones—though bone weathering (Serjeantson 1995) &amp; <code>OxA-4842</code> silt cut still favour curation.</td>
             </tr>
             <tr>
               <td><strong>Test 1C: SH 7 UB Antlers</strong></td>
@@ -680,30 +723,30 @@
               <td><strong>75.6%</strong></td>
               <td class="mono">3110–2930 &rarr; 3005–2860</td>
               <td>59 yr</td>
-              <td><strong>Viable:</strong> Episodic digging/cleaning over ~60 yr avoids dropping <code>UB-3794/3789</code>.</td>
+              <td><strong>Viable:</strong> Episodic digging/maintenance over ~60 yr avoids dropping <code>UB-3794/3789</code>.</td>
             </tr>
             <tr>
               <td><strong>Test 2: SH Full Sequence</strong></td>
               <td class="badge-ok">117.0%</td>
               <td><strong>76.6%</strong></td>
-              <td class="mono">1a 3244&rarr;3116 · St4 2217&rarr;2111 · Y 1751&rarr;1535</td>
+              <td class="mono">1a 3244&rarr;3116 &middot; St4 2217&rarr;2111 &middot; Y 1751&rarr;1535</td>
               <td>Y30 open 137 yr</td>
-              <td><code>OxA-4900</code> <strong>still fails (47%)</strong> against Q-slighting; Y30 open 137 yr clashes w/ clean chalk floor.</td>
+              <td><code>OxA-4900</code> <strong>remains below threshold (47%)</strong> against Q-slighting; Y30 open 137 yr clashes w/ clean chalk base.</td>
             </tr>
             <tr>
               <td><strong>Test 3: Woodhenge Ditch Pile</strong></td>
               <td class="badge-ok">97.4%</td>
-              <td class="badge-ok">99.9% PASS!</td>
+              <td class="badge-ok">99.9%</td>
               <td class="mono">First 2602 &rarr; Last 2400</td>
               <td><strong>208 yr</strong></td>
-              <td><strong>Reverses Marshall 2024:</strong> Ditch opens w/ timber rings (~2615) &amp; stays open/recut ~208 yr—no brittle 200-yr picks!</td>
+              <td><strong>Competitive alternative to Marshall 2024:</strong> Ditch opens w/ timber rings (~2615) &amp; stays open/recut ~208 yr, avoiding dried 200-yr picks.</td>
             </tr>
           </tbody>
         </table>
       </div>
 
       <h2 id="sec9">9. Independent Two-Engine Triangulation &amp; Provenance Caveats</h2>
-      <p>To ensure our recomputed Stonehenge stages are engine-invariant, we triangulated our C# collapsed continuous-time sampler (<code>StonehengeMCMC.cs</code>, 150k–300k iterations, 2-chain median diff &le;4 yr) against a wholly independent Python/Numba Gibbs+MH engine (<code>chronoengine.py</code>, benchmarked on IntCal09 against 48 printed limits of Marshall et al. 2012 to 5 yr median / 10 yr max).</p>
+      <p>We benchmarked our C# collapsed continuous-time sampler (<code>StonehengeMCMC.cs</code>, 150k–300k iterations, 2-chain median diff &le;4 yr) against an independent Python/Numba Gibbs+MH recalculation (itself validated on IntCal09 against 48 printed limits of Marshall et al. 2012 to 5 yr median / 10 yr max). Determinations flagged <code>Not reliable</code> in v4.3 are excluded from primary likelihoods; two (<code>SUERC-26460</code> and <code>UBA-22345</code>) are retained solely as conservative TPQ constraints.</p>
 
       <div class="table-wrap">
         <table>
@@ -712,106 +755,127 @@
               <th>Event / Parameter (IntCal20)</th>
               <th>This Study (C# MCMC)</th>
               <th>Independent Python/Numba MCMC</th>
-              <th>Triangulation Finding</th>
+              <th>Triangulation Assessment</th>
             </tr>
           </thead>
           <tbody>
             <tr><td><strong>Sarsen Circle (<code>UB-3821</code>)</strong></td><td class="mono">2575–2450 (med 2521)</td><td class="mono">2580–2470 (med 2519–2520)</td><td class="badge-ok">1–2 yr match.</td></tr>
             <tr><td><strong>Sarsen Trilithons (M3 vs M1)</strong></td><td class="mono">M3 2501 vs M1 ~2330</td><td class="mono">M3 2503 vs M1 2327</td><td class="badge-ok">2–3 yr match (176-yr model shift).</td></tr>
-            <tr><td><strong>Stonehole E · Z · Y Holes</strong></td><td class="mono">2446 · 1875 · 1566</td><td class="mono">2448 · 1875 · 1568</td><td class="badge-ok">0–2 yr match.</td></tr>
-            <tr><td><strong>Woodhenge Timbers &amp; Ditch</strong></td><td class="mono">2615 (97.2%) · 2388 (90.1%)</td><td class="mono">2624 (99.5%) · 2398 (98.3%)</td><td class="badge-ok">9–10 yr match (curated model).</td></tr>
-            <tr><td><strong>Durrington Settlement (35)</strong></td><td class="mono">2575–2540 / 2510–2475</td><td class="mono">2575–2540 / 2510–2470</td><td class="badge-ok">Identical bimodal wiggle.</td></tr>
-            <tr><td><strong>Bluestonehenge Dismantling</strong></td><td class="mono">SF491 2327 (~200 yr pre-St 4)</td><td class="mono">Removed 2361 (99.99% pre-Circle)</td><td class="badge-ok">Confirms exact paradox.</td></tr>
-            <tr><td><strong>Stage 1 Ditch (Divergence)</strong></td><td class="mono">3010–2925 (med 2969)</td><td class="mono">2980–2750 (med 2878–2909)</td><td>Explained: post-boundary node + failing <code>3789/3794</code>.</td></tr>
-            <tr><td><strong>Bluestone Circle (<code>OxA-4900</code>)</strong></td><td class="mono">Opt B1: 2112 (A=117%)</td><td class="mono">Joint: 2145 (4900 fails A=29%)</td><td class="badge-ok">Independently validates Option B1!</td></tr>
+            <tr><td><strong>Stonehole E &middot; Z &middot; Y Holes</strong></td><td class="mono">2446 &middot; 1875 &middot; 1566</td><td class="mono">2448 &middot; 1875 &middot; 1568</td><td class="badge-ok">0–2 yr match.</td></tr>
+            <tr><td><strong>Woodhenge Timbers &amp; Ditch</strong></td><td class="mono">2615 (97.2%) &middot; 2388 (90.1%)</td><td class="mono">2624 (99.5%) &middot; 2398 (98.3%)</td><td class="badge-ok">9–10 yr match (curated model).</td></tr>
+            <tr><td><strong>Durrington Settlement (35)</strong></td><td class="mono">2575–2540 / 2510–2475</td><td class="mono">2575–2540 / 2510–2470</td><td>Matching bimodal split (start diff 34 yr; end 2 yr).</td></tr>
+            <tr><td><strong>Bluestonehenge Dismantling</strong></td><td class="mono">SF491 2327 (2460–2210)</td><td class="mono">Removed 2361 (99.99% pre-Circle)</td><td>15–34 yr diff; confirms timing mismatch.</td></tr>
+            <tr><td><strong>Stage 1 Ditch (Divergence)</strong></td><td class="mono">3010–2925 (med 2969)</td><td class="mono">2980–2750 (med 2878–2909)</td><td>Explained 60–91 yr gap: post-boundary node + failing <code>3789/3794</code>.</td></tr>
+            <tr><td><strong>Bluestone Circle (<code>OxA-4900</code>)</strong></td><td class="mono">Opt B1: 2112 (A=117.0%)</td><td class="mono">Joint: 2145 (4900 A=29%)</td><td class="badge-ok">Independently confirms Option C2 diagnosis.</td></tr>
           </tbody>
         </table>
       </div>
 
       <div class="callout warn">
         <strong class="c-head">Four Mandatory Data-Provenance &amp; Prior Caveats</strong>
-        <ol style="margin:0;padding-left:1.25rem;">
-          <li><strong>Durrington Walls <code>p3k14c</code> Context Deficit:</strong> 30 of the 35 settlement dates in the portal derive solely from the <code>p3k14c</code> compilation (Bird et al. 2022) without published excavation contexts.</li>
-          <li><strong>Published Table Misprints:</strong> Marshall et al. (2012) prints ditch antler <code>UB-3789</code> as <code>4430&plusmn;18 BP</code> in its text table while modelling <code>4330&plusmn;18 BP</code>; a misprinted <code>OxA-4840</code> shifts Trilithons by ~89 yr (<code>2503 &rarr; 2414</code>).</li>
-          <li><strong>Last Stonehenge Cremation Burial Is Prior-Sensitive:</strong> Closing shifts from <code>2845–2705</code> (69%, uniform) to <code>2570–2345</code> (92%, trapezoid, Willis et al. 2016).</li>
-          <li><strong>Stage Order Is a Prior:</strong> Dropping inter-stage ordering widens Stage 2–4 outer limits by 60–150 yr while leaving individual monument medians unchanged.</li>
+        <ol style="margin:0;padding-left:1.2rem;">
+          <li><strong>Durrington Walls <code>p3k14c</code> Context Deficit:</strong> 30 of the 35 settlement dates in the portal derive solely from <code>p3k14c</code> (Bird et al. 2022) without published excavation contexts.</li>
+          <li><strong>Published Table Misprints:</strong> Marshall et al. (2012) prints ditch antler <code>UB-3789</code> as <code>4430&plusmn;18 BP</code> in its text table while modelling <code>4330&plusmn;18 BP</code>; substituting a misprinted <code>OxA-4840</code> shifts Trilithons by ~89 yr (<code>2503 &rarr; 2414</code>).</li>
+          <li><strong>Last Stonehenge Cremation Burial Is Prior-Sensitive:</strong> Uniform closing gives <code>2860–2750</code> (95%, our model) or <code>2845–2705</code> (69%, independent run), whereas Willis et al.'s (2016) trapezoid prior shifts closing to <code>2570–2345</code> (92%, med <code>2500</code>).</li>
+          <li><strong>Stage Order Is a Prior:</strong> Dropping inter-stage ordering widens Stage 2–4 outer limits by 60–150 yr while leaving individual monument medians largely stable.</li>
         </ol>
       </div>
 
-      <h2 id="open-data">10. Targeted Research Agenda &amp; Companion Open Data Package</h2>
-      <p>Three focused laboratory/field tests would resolve the remaining open questions: (1) compound-specific AMS &amp; dendro-wiggle-matching at <strong>West Kennet Palisades</strong> to break the 900-yr rift; (2) micro-wear and diagenetic screening on stacked antler piles from <strong>Woodhenge Layer 8</strong> and <strong>Stonehenge Y Hole 30</strong>; and (3) non-charcoal dating of Preseli ceremonial contexts plus testing whether Stonehenge Stage 4 drew fresh EBA rock during <strong>Preseli Pulse 2 (<code>2200–1940 cal BC</code>)</strong>.</p>
+      <h2 id="open-data">10. Research Agenda &amp; Companion Open Data Package</h2>
+      <p>Three focused tests would address the remaining uncertainties: (1) compound-specific AMS &amp; dendro-wiggle-matching at <strong>West Kennet Palisades</strong>; (2) micro-wear and diagenetic screening on stacked antler piles from <strong>Woodhenge Layer 8</strong> and <strong>Stonehenge Y Hole 30</strong>; and (3) non-charcoal dating of Preseli ceremonial contexts alongside closer scrutiny of the EBA quarry horizon (<code>2200–1940 cal BC</code>).</p>
 
-      <h3>Interactive Explorers &amp; Manuscript</h3>
+      <h3>Interactive Explorers &amp; Full Archival Manuscript</h3>
       <div class="data-grid">
         <div class="data-card">
           <h4>20-Monument Interactive Explorer</h4>
-          <p>Live Preseli + Wessex SVG timeline with Zero-Curation toggle, model switches, and Z/Y curation slider.</p>
+          <p>Zero-CDN Preseli + Wessex SVG timeline with Zero-Curation toggle, model switches, and Z/Y curation slider.</p>
           <a href="explorer.html">Launch explorer.html &rarr;</a>
         </div>
         <div class="data-card">
-          <h4>Stonehenge M1–M7 &amp; SPDs</h4>
-          <p>3-tab interactive comparison of published Stonehenge models, landscape SPDs, and gap diagnostics.</p>
+          <h4>Stonehenge Models &amp; SPDs</h4>
+          <p>3-tab comparison of published Stonehenge models, Option B1, landscape SPDs, and gap diagnostics.</p>
           <a href="stonehenge-models.html">Launch stonehenge-models.html &rarr;</a>
         </div>
         <div class="data-card">
-          <h4>Full Markdown Manuscript</h4>
-          <p>Plain-text archival Markdown version of this paper with complete tables and metadata.</p>
+          <h4>Full Archival Manuscript (.md)</h4>
+          <p>Complete ~5,500-word Markdown paper with full tables, caveats, and 36-entry reference list.</p>
           <a href="paper/stonehenge_recomputed_stages_paper.md" download>Download .md manuscript &darr;</a>
         </div>
       </div>
 
-      <h3>Six Open CSV Datasets (IntCal20 · v4.3)</h3>
+      <h3>Six Open CSV Datasets (IntCal20 &middot; v4.3)</h3>
+      <div class="data-grid">
+        <div class="data-card"><h4>stonehenge_models_comparison.csv</h4><p>Stonehenge M1–M3, Options B1/B2/C1/C2, and Zero-Curation Test 2.</p><a href="data/stonehenge_models_comparison.csv" download>Download CSV &darr;</a></div>
+        <div class="data-card"><h4>wessex_master_posteriors.csv</h4><p>41 audited monument-phase IntCal20 posteriors across 20 Preseli &amp; Wessex sites.</p><a href="data/wessex_master_posteriors.csv" download>Download CSV &darr;</a></div>
+        <div class="data-card"><h4>preseli_bluestones_posteriors.csv</h4><p>36 audited Preseli determinations from chronology.sarsen.org v4.3.</p><a href="data/preseli_bluestones_posteriors.csv" download>Download CSV &darr;</a></div>
+        <div class="data-card"><h4>curation_vs_fresh_comparison.csv</h4><p>Audited Curated/TPQ vs. Zero-Curation (“All Deposited Fresh”) tests.</p><a href="data/curation_vs_fresh_comparison.csv" download>Download CSV &darr;</a></div>
+        <div class="data-card"><h4>key_ordering_probabilities.csv</h4><p>25 pairwise Monte Carlo ordering tests P(A &gt; B) and 95% credible intervals.</p><a href="data/key_ordering_probabilities.csv" download>Download CSV &darr;</a></div>
+        <div class="data-card"><h4>triangulation_two_engine.csv</h4><p>C# collapsed MCMC vs. independent Python/Numba IntCal20 benchmark.</p><a href="data/triangulation_two_engine.csv" download>Download CSV &darr;</a></div>
+      </div>
+
+      <h3>Reproducible C# / PowerShell Engine, Inputs &amp; Raw Logs</h3>
       <div class="data-grid">
         <div class="data-card">
-          <h4>stonehenge_models_comparison.csv</h4>
-          <p>Head-to-head comparison of Stonehenge M1–M3, Options B1/B2/C1/C2, and Zero-Curation Test 2.</p>
-          <a href="data/stonehenge_models_comparison.csv" download>Download CSV &darr;</a>
+          <h4>MCMC Engine &amp; v4.3 Input</h4>
+          <p>IntCal20 calibrator, collapsed continuous-time MCMC sampler, and v4.3 catalogue input (supply <code>intcal20.14c</code> from intcal.org).</p>
+          <div><a href="code/Calibrator.cs" download>Calibrator.cs</a> &middot; <a href="code/StonehengeMCMC.cs" download>StonehengeMCMC.cs</a> &middot; <a href="inputs/dates.csv" download>dates.csv</a></div>
         </div>
         <div class="data-card">
-          <h4>wessex_master_posteriors.csv</h4>
-          <p>All 41 audited monument-phase IntCal20 posteriors across 20 Preseli &amp; Wessex sites.</p>
-          <a href="data/wessex_master_posteriors.csv" download>Download CSV &darr;</a>
+          <h4>All 8 MCMC Run Scripts</h4>
+          <p>Path-neutralized scripts covering Stonehenge, landscape, Bluestone options, Wessex conundrums, Zero-Curation, and v4.3 Preseli.</p>
+          <div><a href="code/run_models.ps1" download>models</a> &middot; <a href="code/run_bluestone_options.ps1" download>bluestone</a> &middot; <a href="code/run_wessex_part1.ps1" download>wessex1</a> &middot; <a href="code/run_wessex_clean.ps1" download>wessex_clean</a> &middot; <a href="code/run_all_fresh.ps1" download>all_fresh</a> &middot; <a href="code/run_preseli_v43.ps1" download>preseli_v43</a></div>
         </div>
         <div class="data-card">
-          <h4>preseli_bluestones_posteriors.csv</h4>
-          <p>36 audited key determinations across all 6 Preseli sites from chronology.sarsen.org v4.3.</p>
-          <a href="data/preseli_bluestones_posteriors.csv" download>Download CSV &darr;</a>
-        </div>
-        <div class="data-card">
-          <h4>curation_vs_fresh_comparison.csv</h4>
-          <p>Quantitative audit of Audited Curated/TPQ vs. Zero-Curation (“All Deposited Fresh”) tests.</p>
-          <a href="data/curation_vs_fresh_comparison.csv" download>Download CSV &darr;</a>
-        </div>
-        <div class="data-card">
-          <h4>key_ordering_probabilities.csv</h4>
-          <p>25 pairwise Monte Carlo ordering probabilities P(A &gt; B) and 95% credible intervals.</p>
-          <a href="data/key_ordering_probabilities.csv" download>Download CSV &darr;</a>
-        </div>
-        <div class="data-card">
-          <h4>triangulation_two_engine.csv</h4>
-          <p>Independent C# vs. Python/Numba IntCal20 triangulation benchmark table.</p>
-          <a href="data/triangulation_two_engine.csv" download>Download CSV &darr;</a>
+          <h4>Raw MCMC Output Logs</h4>
+          <p>Full text outputs including 2-chain convergence diagnostics, agreement indices, and posterior summaries.</p>
+          <div><a href="logs/bluestone_options_results.txt" download>bluestone</a> &middot; <a href="logs/all_fresh_results.txt" download>all_fresh</a> &middot; <a href="logs/preseli_v43_results.txt" download>preseli_v43</a> &middot; <a href="logs/wessex_part1_results.txt" download>wessex1</a> &middot; <a href="logs/wessex_clean_results.txt" download>wessex_clean</a></div>
         </div>
       </div>
 
-      <h3>Reproducible C# / PowerShell MCMC Engine</h3>
-      <div class="data-grid">
-        <div class="data-card">
-          <h4>Calibrator.cs &amp; StonehengeMCMC.cs</h4>
-          <p>Exact IntCal20 calibration and collapsed continuous-time Metropolis–Hastings + Gibbs engine.</p>
-          <div><a href="code/Calibrator.cs" download>Calibrator.cs &darr;</a> &middot; <a href="code/StonehengeMCMC.cs" download>StonehengeMCMC.cs &darr;</a></div>
-        </div>
-        <div class="data-card">
-          <h4>Audited Run Scripts (PowerShell)</h4>
-          <p>Reproducible scripts for Bluestone Options, Zero-Curation stress tests, and v4.3 Preseli models.</p>
-          <div><a href="code/run_bluestone_options.ps1" download>bluestone</a> &middot; <a href="code/run_all_fresh.ps1" download>all_fresh</a> &middot; <a href="code/run_preseli_v43.ps1" download>preseli_v43</a></div>
-        </div>
-      </div>
+      <h2 id="references">11. References</h2>
+      <ol class="ref-list">
+        <li><strong>Allen, M.J. et al.</strong> (2016). Stonehenge's Avenue and 'Bluestonehenge'. <em>Antiquity</em> 90(352): 991–1008.</li>
+        <li><strong>Atkinson, R.J.C.</strong> (1956; rev. 1979). <em>Stonehenge</em>. London: Hamish Hamilton / Harmondsworth: Penguin.</li>
+        <li><strong>Bayliss, A., Bronk Ramsey, C. &amp; McCormac, F.G.</strong> (1997). Dating Stonehenge. <em>Proceedings of the British Academy</em> 92: 39–59.</li>
+        <li><strong>Bayliss, A., McAvoy, F. &amp; Whittle, A.</strong> (2007). The world recreated: redating Silbury Hill in its monumental landscape. <em>Antiquity</em> 81(311): 26–53.</li>
+        <li><strong>Bayliss, A. et al.</strong> (2017). Rings of fire and Grooved Ware settlement at West Kennet, Wiltshire. In P. Bickle et al. (eds), <em>The Neolithic of Europe: Papers in Honour of Alasdair Whittle</em>, pp. 249–278. Oxford: Oxbow Books.</li>
+        <li><strong>Bevins, R.E., Pearce, N.J.G., Parker Pearson, M. &amp; Ixer, R.A.</strong> (2022). Identification of the source of dolerites used at the Waun Mawn stone circle in the Mynydd Preseli, west Wales and implications for the proposed link with Stonehenge. <em>Journal of Archaeological Science: Reports</em> 45: 103556.</li>
+        <li><strong>Bird, D. et al.</strong> (2022). p3k14c, a synthetic global database of archaeological radiocarbon dates. <em>Scientific Data</em> 9: 27.</li>
+        <li><strong>Bronk Ramsey, C.</strong> (2009a). Bayesian analysis of radiocarbon dates. <em>Radiocarbon</em> 51(1): 337–360.</li>
+        <li><strong>Bronk Ramsey, C. &amp; Bayliss, A.</strong> (2000). Dating Stonehenge. In K. Lockyear et al. (eds), <em>CAA 96</em>, BAR S845, pp. 29–39. Oxford: Archaeopress.</li>
+        <li><strong>Case, H.</strong> (1997). Stonehenge revisited. <em>Wiltshire Archaeological and Natural History Magazine</em> 90: 161–168.</li>
+        <li><strong>Cleal, R.M.J., Walker, K.E. &amp; Montague, R.</strong> (1995). <em>Stonehenge in its Landscape: Twentieth-Century Excavations</em>. English Heritage Archaeological Report 10. London: English Heritage.</li>
+        <li><strong>Clutton-Brock, J.</strong> (1984). <em>Excavations at Grimes Graves, Norfolk, 1972–1976. Fascicule 1: Neolithic Antler Picks from Grimes Graves, Norfolk, and Durrington Walls, Wiltshire</em>. London: British Museum Publications.</li>
+        <li><strong>Craig, O.E. et al.</strong> (2015). Feeding Stonehenge: cuisine and consumption at the Late Neolithic site of Durrington Walls. <em>Antiquity</em> 89(347): 1096–1109.</li>
+        <li><strong>Darvill, T.</strong> (2022). Mythical rings? Waun Mawn and Stonehenge Stage 1. <em>Antiquity</em> 96(390): 1515–1529.</li>
+        <li><strong>Darvill, T., Marshall, P., Parker Pearson, M. &amp; Wainwright, G.</strong> (2012). Stonehenge remodelled. <em>Antiquity</em> 86(334): 1021–1040.</li>
+        <li><strong>Daw, T.</strong> (2026). <em>Wessex Neolithic Dates</em> (Version 4.3). Open radiocarbon and luminescence catalogue. https://chronology.sarsen.org/ (CC BY 4.0).</li>
+        <li><strong>Evans, J., Parker Pearson, M., Madgwick, R. et al.</strong> (2025). Isotope evidence for the Welsh origin of cattle remains deposited in Stonehenge's ditch terminals. <em>Journal of Archaeological Science</em> (2025).</li>
+        <li><strong>Gaffney, V. et al.</strong> (2020). A massive, Late Neolithic pit structure associated with Durrington Walls Henge. <em>Internet Archaeology</em> 55. https://doi.org/10.11141/ia.55.4.</li>
+        <li><strong>Marshall, P., Darvill, T., Parker Pearson, M. &amp; Wainwright, G.</strong> (2012). <em>Stonehenge, Amesbury, Wiltshire: Chronological Modelling</em>. English Heritage Research Report Series 1-2012.</li>
+        <li><strong>Marshall, P. et al.</strong> (2013). The Silbury chronology. In J. Leary, D. Field &amp; G. Campbell (eds), <em>Silbury Hill: The Largest Prehistoric Mound in Europe</em>, pp. 97–116. Swindon: English Heritage.</li>
+        <li><strong>Marshall, P., Chadburn, A., Hajdas, I., Dee, M. &amp; Pollard, J.</strong> (2024). <em>Woodhenge, Durrington, Wiltshire: Radiocarbon Dating and Chronological Modelling</em>. Historic England Research Report Series 94/2024.</li>
+        <li><strong>Nicholls, G. &amp; Jones, M.</strong> (2001). Radiocarbon dating with temporal order constraints. <em>Journal of the Royal Statistical Society: Series C</em> 50(4): 503–521.</li>
+        <li><strong>Parker Pearson, M. et al.</strong> (2007). The age of Stonehenge. <em>Antiquity</em> 81(313): 617–639.</li>
+        <li><strong>Parker Pearson, M. et al.</strong> (2009). Who was buried at Stonehenge? <em>Antiquity</em> 83(319): 23–39.</li>
+        <li><strong>Parker Pearson, M. et al.</strong> (2015). Craig Rhos-y-felin: a Welsh bluestone megalith quarry for Stonehenge. <em>Antiquity</em> 89(348): 1331–1352.</li>
+        <li><strong>Parker Pearson, M. et al.</strong> (2019). Megalith quarries for Stonehenge's bluestones. <em>Antiquity</em> 93(367): 45–62.</li>
+        <li><strong>Parker Pearson, M. et al.</strong> (2020). <em>Stonehenge for the Ancestors, Part 1: Landscape and Monuments</em>. Leiden: Sidestone Press.</li>
+        <li><strong>Parker Pearson, M. et al.</strong> (2021). The original Stonehenge? A dismantled stone circle in the Preseli Hills of west Wales. <em>Antiquity</em> 95(379): 85–103.</li>
+        <li><strong>Parker Pearson, M. et al.</strong> (2022). <em>Stonehenge for the Ancestors, Part 2: Synthesis</em> (and Waun Mawn revised OSL chronology, <em>Antiquity</em> 96). Leiden: Sidestone Press.</li>
+        <li><strong>Pollard, J. et al.</strong> (2020). Re-assessing the chronology of the West Kennet palisade enclosures (see <code>WKP-C09</code> in <code>chronology.sarsen.org</code> v4.3).</li>
+        <li><strong>Reimer, P.J. et al.</strong> (2020). The IntCal20 Northern Hemisphere radiocarbon age calibration curve (0–55 cal kBP). <em>Radiocarbon</em> 62(4): 725–757.</li>
+        <li><strong>Serjeantson, D.</strong> (1995). Animal bone. In R.M.J. Cleal et al., <em>Stonehenge in its Landscape</em>, pp. 437–451. London: English Heritage.</li>
+        <li><strong>Ward, G.K. &amp; Wilson, S.R.</strong> (1978). Procedures for comparing and combining radiocarbon age determinations: a critique. <em>Archaeometry</em> 20(1): 19–31.</li>
+        <li><strong>Willis, C. et al.</strong> (2016). The dead of Stonehenge. <em>Antiquity</em> 90(350): 337–356.</li>
+        <li><strong>Worley, F. &amp; Serjeantson, D.</strong> (2014). Red deer antlers in Neolithic Britain and their use in the construction of monuments. In K. Baker et al. (eds), <em>Deer and People</em>, pp. 119–131. Oxford: Windgather Press.</li>
+        <li><strong>Wysocki, M., Bayliss, A. &amp; Whittle, A.</strong> (2007). Serious mortality: the date of the Fussell's Lodge long barrow. <em>Cambridge Archaeological Journal</em> 17(S1): 65–84.</li>
+      </ol>
     </article>
   </div>
 
   <footer>
-    <p><strong>The Recomputed Stages of Stonehenge</strong> &middot; Audited IntCal20 synthesis built from <a href="https://chronology.sarsen.org/" target="_blank" rel="noopener">chronology.sarsen.org</a> Version 4.3 (CC BY 4.0) &middot; Open static research package (zero backend required).</p>
+    <p><strong>The Recomputed Stages of Stonehenge</strong> &middot; Original text, figures &amp; code licensed <a href="LICENSE">CC BY 4.0</a> &middot; Source radiocarbon data from <a href="https://chronology.sarsen.org/" target="_blank" rel="noopener">chronology.sarsen.org</a> Version 4.3 (CC BY 4.0; CBA Radiocarbon Index entries under CBA Index terms) &middot; Zero external runtime requests.</p>
   </footer>
 
   <div class="lightbox" id="lightbox" role="dialog" aria-label="Enlarged figure">
@@ -825,7 +889,7 @@
       const btn = document.getElementById('theme-toggle');
       const sync = () => {
         const dk = document.documentElement.getAttribute('data-theme') === 'dark';
-        btn.textContent = dk ? '☀ Light' : '☾ Dark';
+        btn.textContent = dk ? 'Light' : 'Dark';
       };
       sync();
       btn.addEventListener('click', () => {

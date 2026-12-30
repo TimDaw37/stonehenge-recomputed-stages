@@ -1,8 +1,8 @@
-﻿model_id,model_name,a_overall_pct,stage1_ditch_med,stage2_sarsens_med,stage3_bluestone_ave_med,stage3b_qslight_med,stage4_final_blue_med,stage5a_z_med,stage5b_y_med,key_diagnostic
-M1,Cleal/Bayliss 1995-97 (IntCal20),114.3,2969,2521,2344,2242,2112,1843,1566,Classic baseline; Q/R undated inside St 2
-M2,Case 1997 Residual Sarsens (Opt B2),115.8,2969,2322,2322,2247,2114,1843,1566,UB-3821 & OxA-4840 as TPQs; fuses Sarsens+Q/R+BSH into Chalcolithic surge
-M3,Parker Pearson 2020-22 (Opt A),115.4,2969,2501,2319,NA,2117,1843,1566,BSH dismantled -> St 3 Central Setting; OxA-4900 TPQ
-Opt_B1,Audited Preferred (Option B1),117.0,2969,2521,2327,2242,2112,1843,1566,Highest complete stratigraphic fit; Q/R built St 3a from BSH -> slighted 2242 -> St 4
-Opt_C1,OxA-4900 Dates Circle w/ BSH,118.8,2969,2501,2324,OMITTED,2120,1843,1566,Highest raw A only by omitting Q-slighting OxA-4901 constraint
-Opt_C2,Stratigraphic Stress Test (C2),98.1,2969,2501,2294,2266,2157,1843,1566,Enforcing OxA-4901 before OxA-4900 causes OxA-4900 to fail (A=54%)
-Test_2,Zero-Curation All Fresh (Test 2),76.6,3244/2970,2492,2305,2276,2164,1897,1643,No TPQs anywhere: Dig 1 bones=3244->3116 (coeval w/ Carn Goedog!); OxA-4900 fails (A=47%); Y30 open 137 yr
+model_id,model_name,a_overall_pct,stage1_ditch_bc,stage2_sarsens_bc,stage3_bluestone_ave_bc,stage3b_qslight_bc,stage4_final_blue_bc,stage5a_z_bc,stage5b_y_bc,key_diagnostic
+M1_Audited,Cleal/Bayliss 1995-97 Audited (IntCal20),114.3,2969,2521,2344,2242,2112,1843,1566,Audited 5-stage baseline (standalone unscreened Cleal M1 A=68.5%)
+M2_OptB2,Case 1997 Residual Sarsens (Option B2),115.8,2969,2322,2322,2247,2114,1843,1566,UB-3821 & OxA-4840 as TPQs (standalone unscreened Case M2 A=92.9%)
+M3_OptA,Parker Pearson 2020-22 (Option A),115.4,2969,2501,2319,NA,2117,1843,1566,BSH dismantled -> St 3 Central Setting; OxA-4900 TPQ
+Opt_B1,Preferred Complete Model (Option B1),117.0,2969,2521,2327,2242,2112,1843,1566,Preferred stratigraphically complete fit; Q/R in St 3a from BSH -> slighted 2242 -> St 4
+Opt_C1,OxA-4900 Dates Circle w/ BSH (Option C1),118.8,2969,2501,2324,OMITTED,2120,1843,1566,Higher raw A only because Q-slighting constraint OxA-4901 is omitted
+Opt_C2,Stratigraphic Stress Test (Option C2),98.1,2969,2501,2294,2266,2157,1843,1566,Enforcing OxA-4901 before OxA-4900 causes OxA-4900 to fall below threshold (A=54%)
+Test_2,Zero-Curation All Fresh (Test 2; boundary medians),76.6,1a:3244->3116 / 1b:3007->2932,2571->2414,2335->2276,2276,2217->2111,1953->1841,1751->1535,No TPQs anywhere: OxA-4900 falls below threshold (A=47%); Y30 spans 137 yr
