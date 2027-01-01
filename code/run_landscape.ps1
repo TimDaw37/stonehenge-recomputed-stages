@@ -78,16 +78,17 @@ $resCuckoo = $eng.RunSequencePhases("Cuckoo Stone Pits (2 dates, IntCal20)", (Ma
 Print-Model $resCuckoo @('Cuckoo Stone Start','Cuckoo Stone First','Cuckoo Stone Last','Cuckoo Stone End','OxA-18940','SUERC-46473')
 
 # 2. WOODHENGE (Marshall et al. 2024 on IntCal20)
-# Timber Circle (6 oak sapwood posts: A10, B10, B11, C6, C10, C15) -> Henge Bank & Ditch (curated older antlers + SUERC-32161 as TPQs; ETH-103635 + BM-677 dating ditch, BM-678 silting)
+# Timber Circle (6 oak sapwood posts: A10, B10, B11, C6, C10, C15) -> Henge Bank & Ditch (curated older antlers + SUERC-32161 as TPQs; ETH-103635 dating ditch)
+# BM-677 and BM-678 removed (1 January 2027): both are Not reliable for this claim for the Woodhenge ditch claim WDH-C08 in Wessex Neolithic Dates v4.3.
+# BM-678 was the only date in the Primary Silt phase, so that phase is omitted.
 $wdhPosts = @($wdhA10, (Get-RD 'ETH-104542'), $wdhB11, $wdhC6, $wdhC10, $wdhC15)
 $wdhDitchTPQ = @((Get-RD 'GrM-21326'), (Get-RD 'GrM-21325'), (Get-RD 'GrM-21327'), (Get-RD 'ETH-103636'), (Get-RD 'SUERC-32161'))
 $resWDH = $eng.RunSequencePhases("Woodhenge (Timber Rings A-C -> Henge Ditch & Silting, IntCal20)", (Make-PhaseList @(
     (Make-Phase "WDH Timber Rings" $wdhPosts),
     (Make-Phase "WDH C14 Cremation" @((Get-RD 'OxA-19047'))),
-    (Make-Phase "WDH Henge Ditch" @((Get-RD 'ETH-103635'), (Get-RD 'BM-677')) $wdhDitchTPQ),
-    (Make-Phase "WDH Primary Silt" @((Get-RD 'BM-678')))
+    (Make-Phase "WDH Henge Ditch" @((Get-RD 'ETH-103635')) $wdhDitchTPQ)
 )), $false, 50000, 200000)
-Print-Model $resWDH @('WDH Timber Rings Start','WDH Timber Rings End','OxA-19047','WDH Henge Ditch Start','WDH Henge Ditch End','ETH-103635','BM-677','BM-678')
+Print-Model $resWDH @('WDH Timber Rings Start','WDH Timber Rings End','OxA-19047','WDH Henge Ditch Start','WDH Henge Ditch End','ETH-103635')
 
 # Also unitary timber felling estimate (Ditch-like model where all 6 sapwood posts precede felling boundary, constrained by C14 cremation TAQ!)
 $wdhPostList = New-Object 'System.Collections.Generic.List[RDate]'
@@ -243,7 +244,7 @@ $shStructList = @(
 )
 $shAllList = $shStructList + $cremAll + @($combBeakerOx, (Get-RD 'OxA-V-2232-51'), (Get-RD 'OxA-V-2232-50'), (Get-RD 'SUERC-32164'), (Get-RD 'SUERC-32160'))
 $durSpdList = ($durSrpCodes + $durModCodes + @('BM-400','BM-399','BM-398','BM-396','BM-395','BM-397','NPL-240','SUERC-92470','BM-286','BM-285','OxA-V-2232-43','OxA-V-2232-44')) | ForEach-Object { Get-RD $_ }
-$wdhSpdList = $wdhPosts + @((Get-RD 'OxA-19047'), (Get-RD 'SUERC-32161'), (Get-RD 'GrM-21326'), (Get-RD 'GrM-21325'), (Get-RD 'GrM-21327'), (Get-RD 'ETH-103636'), (Get-RD 'ETH-103635'), (Get-RD 'BM-677'), (Get-RD 'BM-678'))
+$wdhSpdList = $wdhPosts + @((Get-RD 'OxA-19047'), (Get-RD 'SUERC-32161'), (Get-RD 'GrM-21326'), (Get-RD 'GrM-21325'), (Get-RD 'GrM-21327'), (Get-RD 'ETH-103636'), (Get-RD 'ETH-103635'))
 $bshSpdList = @($bshSF491, (Get-RD 'SUERC-32162'), (Get-RD 'OxA-21278'), (Get-RD 'SUERC-27051'), (Get-RD 'SUERC-26460'))
 
 $vizObj = @{

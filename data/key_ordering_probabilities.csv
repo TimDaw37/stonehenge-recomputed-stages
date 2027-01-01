@@ -18,7 +18,7 @@
 17,Woodhenge Timber Circles,Stonehenge Stage 2 Sarsens,94,10,185,97.2,Timber prelude precedes sarsen architecture
 18,Stonehenge Stage 2 Sarsens,Silbury Hill Start (Model B),61,5,135,96.8,Silbury Hill begins only after SH Sarsens stand
 19,Stonehenge Stage 2 Sarsens,Wessex Bell Beaker Start,94,-12,210,94.4,Sarsens erected just prior to Beaker arrival hinge
-20,Durrington Walls Village,Woodhenge Henge Ditch,115,5,235,90.1,Woodhenge ditch (curated model) postdates Durrington village
+20,Durrington Walls Village,Woodhenge Henge Ditch,115,5,235,84.5,Woodhenge ditch (curated model) postdates Durrington village; probability rerun without BM-677 and BM-678; median gap and interval not recomputed
 21,Wessex Bell Beaker Start,Bluestonehenge Dismantling,98,-30,220,89.4,Beakers arrive before/at start of BSH dismantling
 22,Mount Pleasant Henge Ditch,Stonehenge Stage 2 Sarsens,54,-25,130,89.0,Dorset mega-henge leads the Salisbury Plain boom
 23,Avebury Henge Ditch,Stonehenge Stage 2 Sarsens,20,-65,105,71.2,Avebury leads or fires synchronously with SH Sarsens
