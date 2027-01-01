@@ -108,13 +108,14 @@ Print-Model $resSHFresh @('1a Ditch Bones Fresh Start','1a Ditch Bones Fresh End
 Write-Host ("  => Implied Y Hole 30 Open Duration (First -> Last): " + [FreshDiff]::Span($resSHFresh.Posteriors["5b Y Hole 30 Fresh First"], $resSHFresh.Posteriors["5b Y Hole 30 Fresh Last"]))
 
 # ============================================================================
-# TEST 3: WOODHENGE DITCH FLOOR PILE -- ALL 6 ANTLERS FRESH (NO CURATION!)
+# TEST 3: WOODHENGE DITCH FLOOR PILE -- ALL 5 ANTLERS FRESH (NO CURATION!)
+# BM-677 removed from Test 3 (1 January 2027) so the fresh comparison uses the same ditch-floor antlers as the curated model.
 # ============================================================================
-$wdhDitchAll6 = @('GrM-21326','GrM-21325','GrM-21327','ETH-103636','ETH-103635','BM-677') | ForEach-Object { GetRD $_ }
-$resWDHFresh = $eng.RunSequencePhases("TEST 3: Woodhenge Ditch Pile ALL FRESH (6 Antlers on Floor, No Curation)", (Make-PhaseList @(
+$wdhDitchAll6 = @('GrM-21326','GrM-21325','GrM-21327','ETH-103636','ETH-103635') | ForEach-Object { GetRD $_ }
+$resWDHFresh = $eng.RunSequencePhases("TEST 3: Woodhenge Ditch Pile ALL FRESH (5 Antlers on Floor, No Curation; BM-677 excluded)", (Make-PhaseList @(
     (Make-Phase "WDH Ditch Pile Fresh" $wdhDitchAll6)
 )), $false, 40000, 180000)
-Print-Model $resWDHFresh @('WDH Ditch Pile Fresh Start','WDH Ditch Pile Fresh First','WDH Ditch Pile Fresh Last','WDH Ditch Pile Fresh End','GrM-21326','ETH-103635','BM-677')
+Print-Model $resWDHFresh @('WDH Ditch Pile Fresh Start','WDH Ditch Pile Fresh First','WDH Ditch Pile Fresh Last','WDH Ditch Pile Fresh End','GrM-21326','GrM-21325','GrM-21327','ETH-103636','ETH-103635')
 Write-Host ("  => Implied Woodhenge Ditch Floor Span (First->Last): " + [FreshDiff]::Span($resWDHFresh.Posteriors["WDH Ditch Pile Fresh First"], $resWDHFresh.Posteriors["WDH Ditch Pile Fresh Last"]))
 
 # ============================================================================

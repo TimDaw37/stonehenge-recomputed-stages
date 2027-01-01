@@ -62,17 +62,19 @@ A_overall = 76.6% | Max 2-chain median diff = 2 yr
   => Implied Y Hole 30 Open Duration (First -> Last): med=137 yr (95%: 42 to 245 yr)
 
 ======================================================================
-MODEL: TEST 3: Woodhenge Ditch Pile ALL FRESH (6 Antlers on Floor, No Curation)
-A_overall = 99.9% | Max 2-chain median diff = 1 yr
+MODEL: TEST 3: Woodhenge Ditch Pile ALL FRESH (5 Antlers on Floor, No Curation; BM-677 excluded)
+A_overall = 107.3% | Max 2-chain median diff = 1 yr
 ----------------------------------------------------------------------
-  WDH Ditch Pile Fresh Start         : 95%: 2950-2500 (96%) | 68%: 2725-2570 (63%) or 2545-2520 (6%) | med: 2647
-  WDH Ditch Pile Fresh First         : 95%: 2740-2730 (1%) or 2700-2500 (95%) | 68%: 2660-2645 (6%) or 2640-2570 (59%) or 2520-2510 (4%) | med: 2602
-  WDH Ditch Pile Fresh Last          : 95%: 2490-2200 (95%) | 68%: 2470-2385 (54%) or 2380-2350 (15%) | med: 2400
-  WDH Ditch Pile Fresh End           : 95%: 2490-1985 (95%) | 68%: 2460-2275 (68%) | med: 2347
-  GrM-21326                          : 95%: 2745-2730 (1%) or 2700-2560 (69%) or 2540-2490 (25%) | 68%: 2630-2570 (50%) or 2520-2500 (18%) | med: 2592 [A=97%]
-  ETH-103635                         : 95%: 2560-2535 (5%) or 2490-2345 (91%) | 68%: 2470-2405 (64%) or 2375-2365 (5%) | med: 2443 [A=105%]
-  BM-677                             : 95%: 2570-2525 (5%) or 2500-2205 (90%) | 68%: 2470-2360 (63%) or 2350-2325 (6%) | med: 2418 [A=81%]
-  => Implied Woodhenge Ditch Floor Span (First->Last): med=208 yr (95%: 66 to 453 yr)
+  WDH Ditch Pile Fresh Start         : 95%: 2960-2495 (95%) | 68%: 2715-2565 (62%) or 2560-2550 (2%) or 2545-2525 (4%) | med: 2644
+  WDH Ditch Pile Fresh First         : 95%: 2830-2820 (1%) or 2740-2730 (1%) or 2695-2500 (94%) | 68%: 2660-2645 (6%) or 2640-2570 (59%) or 2520-2510 (4%) | med: 2601
+  WDH Ditch Pile Fresh Last          : 95%: 2555-2530 (5%) or 2525-2395 (80%) or 2385-2350 (10%) | 68%: 2490-2480 (4%) or 2475-2405 (66%) | med: 2457
+  WDH Ditch Pile Fresh End           : 95%: 2560-2130 (95%) | 68%: 2480-2325 (68%) | med: 2408
+  GrM-21326                          : 95%: 2830-2820 (1%) or 2745-2730 (1%) or 2700-2560 (69%) or 2540-2490 (25%) | 68%: 2630-2570 (50%) or 2520-2500 (18%) | med: 2592 [A=97%]
+  GrM-21325                          : 95%: 2625-2470 (96%) | 68%: 2620-2605 (8%) or 2585-2565 (16%) or 2535-2490 (44%) | med: 2533 [A=108%]
+  GrM-21327                          : 95%: 2620-2470 (96%) | 68%: 2580-2560 (16%) or 2540-2490 (48%) or 2485-2475 (5%) | med: 2529 [A=107%]
+  ETH-103636                         : 95%: 2570-2515 (41%) or 2500-2440 (52%) or 2420-2405 (2%) | 68%: 2560-2535 (30%) or 2490-2460 (42%) | med: 2488 [A=106%]
+  ETH-103635                         : 95%: 2565-2530 (15%) or 2495-2395 (72%) or 2385-2350 (9%) | 68%: 2560-2540 (11%) or 2475-2435 (49%) or 2420-2405 (9%) | med: 2459 [A=99%]
+  => Implied Woodhenge Ditch Floor Span (First->Last): med=152 yr (95%: 28 to 348 yr)
 
 ======================================================================
 MODEL: TEST 4: Fussell's Lodge ALL FRESH (No Curated Femurs -> Barrow Build)
